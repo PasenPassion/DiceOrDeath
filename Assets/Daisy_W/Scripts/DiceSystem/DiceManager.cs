@@ -232,6 +232,15 @@ namespace Daisy.DiceSystem
 
 
         }
+        /// <summary>
+        /// 构筑添加效果
+        /// </summary>
+        /// <param name="diceSideIndex"></param>
+        /// <param name="effectType"></param>
+        public void AddEffect(int diceSideIndex, DiceEffectType effectType)
+        {
+            //读取该索引（子物体序号）对应的骰子面
+        }
         void RollRight()
         {
             //动画
