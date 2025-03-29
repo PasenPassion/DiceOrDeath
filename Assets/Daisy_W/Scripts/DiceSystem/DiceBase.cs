@@ -15,9 +15,14 @@ namespace Daisy.DiceSystem
     }
     public enum PointAddMode
     {
-        Addition,
-        Replace,
+        Replace,//ºÏ²¢
         None
+    }
+    public enum UpdateType
+    {
+        Multiply2,
+
+        NextMultiply3,
     }
     public class DiceBase : MonoBehaviour, IPointerEnterHandler
     {

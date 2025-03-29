@@ -10,7 +10,8 @@ public enum ProcessState
     FirstConstruction,//初始构筑
     LevelCompletion,//关卡结算
     DiceConstruction,//骰子构筑
-    GridConstruction,//格子构筑
+    GridEffectConstruction,//格子效果构筑
+    GridProbabilityConstruction,//格子概率构筑
     EndGame,//游戏结束
     ChangeLevel//切换关卡
 }

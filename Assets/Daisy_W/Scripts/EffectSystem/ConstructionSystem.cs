@@ -6,20 +6,18 @@ public enum DiceEffectType
 {
 
 }
-public enum GridEffectType
-{
 
-}
 public enum ConstructionType
 {
     Dice,
-    Grid,
-    Both
+    GridEffect,//格子效果
+    GridProbability//格子概率
+
 }
 public class ConstructionSystem : MonoBehaviour
 {
     ProcessManager processManager;
-    ConstructionType constructionType = ConstructionType.Both;
+    //ConstructionType constructionType = ConstructionType.GridEffect;
     int money;
     [Header("当前刷新次数")]
     public int updateTimes = 0;
