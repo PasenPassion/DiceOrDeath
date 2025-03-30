@@ -6,28 +6,75 @@ using UnityEngine;
 public class EffectCalculation : MonoBehaviour
 {
     ProcessManager processManager;
+    GridManager gridManager;
+    DiceManager diceManager;
+
+    [Tooltip("是否有下一面3倍加成效果")]
     bool have_NextMultiply3_Effect = false;
     float Multiply_Value = 0;
 
-    //从地图类获取格子类型
+    [Tooltip("是否有格子底分加成效果")]
+    bool have_AddGridValue = false;
+    float Add_Grid_Value = 0;
+
+    //TODO:从地图类获取坐标与格子类型的对应关系
     Dictionary<Vector2Int, GridType> grids;
 
 
     void Start()
     {
         processManager = FindObjectOfType<ProcessManager>();
+        gridManager = FindObjectOfType<GridManager>();
+        diceManager = FindObjectOfType<DiceManager>();
     }
     /// <summary>
-    /// 计算效果
+    /// 计算最终效果
     /// </summary>
     /// <param name="dice">骰子面</param>
     /// <param name="coordinate">坐标</param>
-    public float CalculateEffect(DiceBase dice, Vector2Int coordinate)
+    public float CalculateFinalEffect(DiceBase dice, Vector2Int coordinate)
+    {
+        float result = 0;
+
+        have_AddGridValue = false;
+
+        var addMode = dice.AddMode;
+        var points = dice.Points;
+        switch (addMode)
+        {
+            //合并点数时需要分开算
+            case PointAddMode.Coexist:
+                foreach (var point in points)
+                {
+                    result = Mathf.Max(result, CalculateSingleDicePointEffect(dice, point, coordinate));
+                }
+                break;
+            case PointAddMode.None:
+                result = CalculateSingleDicePointEffect(dice, points[0], coordinate);
+                break;
+            default:
+                break;
+        }
+
+        //总分叠加效果
+        if (have_NextMultiply3_Effect)
+        {
+            result *= Multiply_Value;
+            have_NextMultiply3_Effect = false;
+        }
+        return result;
+
+    }
+    /// <summary>
+    /// 计算单个骰子点数的效果
+    /// </summary>
+    float CalculateSingleDicePointEffect(DiceBase dice, int point, Vector2Int coordinate)
     {
         float result = 0;
         float diceScore = 0, gridScore = 0;
 
-        diceScore = CalculateDiceScore(dice);
+        //先算骰子分数(有的可能对格子分数有影响)
+        diceScore = CalculateDiceScore(dice, point);
 
         //通过坐标获取格子类型
         GridType gridType = GridType.Native;
@@ -36,7 +83,8 @@ public class EffectCalculation : MonoBehaviour
             gridType = grids[coordinate];
 
         }
-        gridScore = CalculateGridScore(gridType);
+        //算格子分数
+        gridScore = CalculateGridScore(gridType, point);
 
         //先列出特殊情况
         if (gridType == GridType.Mechanism_3)
@@ -44,23 +92,52 @@ public class EffectCalculation : MonoBehaviour
             result = gridScore;
             return result;
         }
-        //最后再算得分
+
+        //最后算得分
         result = diceScore * gridScore;
+
         return result;
     }
 
-    float CalculateDiceScore(DiceBase dice)
+    float CalculateDiceScore(DiceBase dice, int point)
     {
-        float result = 0;
-        var addMode = dice.AddMode;
-        var points = dice.Points;
-        switch (addMode)
+        float result = point;
+
+        var seal = dice.Seal;
+        var material = dice.Material;
+        switch (seal)
         {
-            case PointAddMode.Coexist:
-
+            case Seal.CoinAdd2:
+                {
+                    processManager.coins += 2;
+                }
                 break;
-            case PointAddMode.None:
-
+            case Seal.NextMultiply3:
+                {
+                    Multiply_Value = 3;
+                    have_NextMultiply3_Effect = true;
+                }
+                break;
+            default:
+                break;
+        }
+        switch (material)
+        {
+            case DiceMaterial.ScoreMultiply2:
+                {
+                    result *= 2f;
+                }
+                break;
+            case DiceMaterial.PointAdd2:
+                {
+                    result += 2f;
+                }
+                break;
+            case DiceMaterial.GridAdd40:
+                {
+                    Add_Grid_Value = 40;
+                    have_AddGridValue = true;
+                }
                 break;
             default:
                 break;
@@ -68,21 +145,91 @@ public class EffectCalculation : MonoBehaviour
         return result;
 
     }
-    float CalculateGridScore(GridType gridType)
+    float CalculateGridScore(GridType gridType, int point)
     {
         float result = 0;
+        var grid = gridManager.AllActiveGrids[gridType];
+        int level = grid.level;
+        var effect = grid.effectType;
+        int touchCount = grid.touchCount;
 
-        //TODO:调用格子不同效果的计算方法
         switch (gridType)
         {
             case GridType.Native:
-                result = 1;
+                result = Native_Effect(level);
                 break;
-
+            case GridType.HolyMother:
+                result = HolyMother(level, point);
+                break;
+            case GridType.Partial:
+                result = Partial(level, point, effect);
+                break;
+            case GridType.Devoted:
+                result = Devoted(level, point, effect);
+                break;
+            case GridType.Coin:
+                result = Coin(level);
+                break;
+            case GridType.Mechanism_1:
+                result = Mechanism_1(level);
+                break;
+            case GridType.Mechanism_2:
+                result = Mechanism_2(level, touchCount);
+                break;
+            case GridType.Mechanism_3:
+                result = Mechanism_3(level);
+                break;
             default:
                 break;
         }
         return result;
+    }
+    float Native_Effect(int level)
+    {
+        return level * 5 + 5;
+    }
+    float HolyMother(int level, int point)
+    {
+        return (level * 5 + 20) * (1 + point) + (have_AddGridValue ? Add_Grid_Value : 0);
+    }
+    float Partial(int level, int point, GridEffectType effectType)
+    {
+        if ((point % 2 == 1 && effectType == GridEffectType.PartialOddAdd)
+            || (point % 2 == 0 && effectType == GridEffectType.PartialEvenAdd))
+        {
+            return (level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0)) * (1.5f + 0.25f * level);
+        }
+        return level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+    }
+    float Devoted(int level, int point, GridEffectType effectType)
+    {
+        if (point == 1 && effectType == GridEffectType.Devoted_1Add)
+        {
+            return (level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0)) * (2 + 0.5f * level);
+        }
+        else if (point == 2 && effectType == GridEffectType.Devoted_2Add)
+        {
+            return (level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0)) * (2.5f + 0.25f * level);
+        }
+        return level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+    }
+    float Coin(int level)
+    {
+        processManager.coins += 2;
+        return level * 5 + 10 + (have_AddGridValue ? Add_Grid_Value : 0);
+    }
+    float Mechanism_1(int level)
+    {
+        int steps = diceManager.currentRightMoveSteps;
+        return ((level * 0.5f + 5) * steps + (have_AddGridValue ? Add_Grid_Value : 0)) + (level * 0.5f + 5) * steps;
+    }
+    float Mechanism_2(int level, int touchCount)
+    {
+        return (5 * level + (have_AddGridValue ? Add_Grid_Value : 0)) * touchCount * 2;
+    }
+    float Mechanism_3(int level)
+    {
+        return 100 * level + (have_AddGridValue ? Add_Grid_Value : 0);
     }
 
 }

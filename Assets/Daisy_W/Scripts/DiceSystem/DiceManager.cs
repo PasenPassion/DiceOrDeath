@@ -10,7 +10,8 @@ namespace Daisy.DiceSystem
         public int index;
         public List<int> points;
         public PointAddMode addMode;
-        public bool isUpgraded;
+        public DiceMaterial material;
+        public Seal seal;
     }
     public enum InputType
     {
@@ -25,17 +26,19 @@ namespace Daisy.DiceSystem
     {
         [Header("进程管理属性")]
         public ProcessManager processManager;
+        [Header("效果计算脚本")]
+        public EffectCalculation effectCalculation;
         [Header("剩余可移动步数")]
         public int RemainingMoveSteps = 21;
 
         //初始化骰子数据包，索引与子物体排序相同
         public static List<DiceSideData> DiceSideDatas = new List<DiceSideData>() {
-            new DiceSideData() { index = 0, points = new List<int>() { 1 }, addMode = PointAddMode.None, isUpgraded = false },
-            new DiceSideData() { index = 1, points = new List<int>() { 2 }, addMode = PointAddMode.None, isUpgraded = false },
-            new DiceSideData() { index = 2, points = new List<int>() { 3 }, addMode = PointAddMode.None, isUpgraded = false },
-            new DiceSideData() { index = 3, points = new List<int>() { 4 }, addMode = PointAddMode.None, isUpgraded = false },
-            new DiceSideData() { index = 4, points = new List<int>() { 5 }, addMode = PointAddMode.None, isUpgraded = false },
-            new DiceSideData() { index = 5, points = new List<int>() { 6 }, addMode = PointAddMode.None, isUpgraded = false },
+            new DiceSideData() { index = 0, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 1, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 2, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 3, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 4, points = new List<int>() { 3 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 5, points = new List<int>() { 4 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
             };
 
         [Header("骰子相关属性")]
@@ -47,6 +50,11 @@ namespace Daisy.DiceSystem
         Vector2Int dicePos = new Vector2Int(0, 0);
         public float gridSize = 1.2f;
         [Header("坐标和移动相关属性")]
+        [Tooltip("当前右移步数")]
+        public int currentRightMoveSteps = 0;
+        [Tooltip("当前前移步数")]
+        public int currentfrontMoveSteps = 0;
+
         Vector2Int currentPos = new Vector2Int(0, 0);
         [SerializeField] float xCameraMove = 0.5f;
         [SerializeField] float zCameraMove = 0.5f;
@@ -73,6 +81,7 @@ namespace Daisy.DiceSystem
         void Start()
         {
             processManager = ProcessManager.Instance;
+            effectCalculation = FindObjectOfType<EffectCalculation>();
             CurrentInputType = InputType.None;
             //初始时随机旋转骰子
             ApplyRandomRotation();
@@ -92,8 +101,7 @@ namespace Daisy.DiceSystem
                     diceSides.Add(side, child);
                     //读取数据包
                     var sideData = DiceSideDatas[i];
-                    child.GetComponent<DiceBase>().Initialize(this, side, sideData.index, sideData.points, sideData.addMode, sideData.isUpgraded);
-                    diceSidesScripts.Add(child.GetComponent<DiceBase>());
+                    child.GetComponent<DiceBase>().Initialize(this, side, sideData.index, sideData.points, sideData.addMode, sideData.material, sideData.seal);
                 }
             }
             //游戏中途旋转后的更新
@@ -277,6 +285,7 @@ namespace Daisy.DiceSystem
         }
         void RollRight()
         {
+            currentRightMoveSteps++;
             //先保留原先下面骰子的位置
             var bottomSide = diceSides[DiceSide.Bottom];
             //再更新各个面的位置
@@ -296,6 +305,7 @@ namespace Daisy.DiceSystem
         }
         void RollFront()
         {
+            currentfrontMoveSteps++;
             //先保留原先下面骰子的位置
             var bottomSide = diceSides[DiceSide.Bottom];
             //再更新各个面的位置
@@ -343,7 +353,9 @@ namespace Daisy.DiceSystem
                 MoveAnimation(pendingMoveDirections[0]);
                 pendingMoveDirections.RemoveAt(0);
             }
-            //TODO:读取地图信息，处理效果叠加和拾取金币
+            //TODO:读取地图信息，拾取金币
+            var dice = diceSides[DiceSide.Bottom].GetComponent<DiceBase>();
+            effectCalculation.CalculateFinalEffect(dice, currentPos);
         }
         void DisplayDiceBackOrNot(bool isDisplay)
         {

@@ -4,16 +4,16 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+//结算达标后先进入新关卡，在进入新关卡后出现构筑界面
 public enum ProcessState
 {
     StartGame,//开始新流程
-    FirstConstruction,//初始构筑
-    LevelCompletion,//关卡结算
     DiceConstruction,//骰子构筑
     GridEffectConstruction,//格子效果构筑
     GridProbabilityConstruction,//格子概率构筑
+    GenerateMap,//生成地图
+    LevelCompletion,//关卡结算
     EndGame,//游戏结束
-    ChangeLevel//切换关卡
 }
 
 public enum ConstructionType
@@ -46,7 +46,7 @@ public class ProcessManager : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(gameObject);
 
-            SceneManager.sceneLoaded += OnSceneLoad;
+            SceneManager.sceneLoaded += ChangeLevel;
         }
         else
         {
@@ -73,8 +73,6 @@ public class ProcessManager : MonoBehaviour
                 DisplayDiceConstructionWindow();
                 break;
             case ProcessState.LevelCompletion:
-                break;
-            case ProcessState.ChangeLevel:
                 break;
             case ProcessState.EndGame:
                 break;
@@ -109,7 +107,7 @@ public class ProcessManager : MonoBehaviour
     {
 
     }
-    void OnSceneLoad(Scene scene, LoadSceneMode mode)
+    void ChangeLevel(Scene scene, LoadSceneMode mode)
     {
         currentLevel++;
         //新关卡开启时重置格子的触摸次数

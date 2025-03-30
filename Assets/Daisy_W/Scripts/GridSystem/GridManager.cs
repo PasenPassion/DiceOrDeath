@@ -2,11 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//格子效果类型
-public enum GridEffectType
-{
-    None
-}
+
 /// <summary>
 /// 格子管理器
 /// </summary>
