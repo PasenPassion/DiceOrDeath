@@ -25,8 +25,8 @@ namespace Daisy.DiceSystem
     {
         [Header("进程管理属性")]
         public ProcessManager processManager;
-        [Header("玩家步数")]
-        public int maxMoveTimes = 21;
+        [Header("剩余可移动步数")]
+        public int RemainingMoveSteps = 21;
 
         //初始化骰子数据包，索引与子物体排序相同
         public static List<DiceSideData> DiceSideDatas = new List<DiceSideData>() {
@@ -184,7 +184,7 @@ namespace Daisy.DiceSystem
             {
                 CurrentInputType = InputType.RightMove;
             }
-            else if (Input.GetKeyDown(KeyCode.S))
+            else if (Input.GetKey(KeyCode.S))
             {
                 CurrentInputType = InputType.DisplayDiceBack;
             }
@@ -196,25 +196,31 @@ namespace Daisy.DiceSystem
             {
                 CurrentInputType = InputType.RollDice;
             }
+            else
+            {
+                CurrentInputType = InputType.None;
+            }
         }
         void Update()
         {
             CheckInput();
             if (CurrentInputType != InputType.None && !isRolling)
             {
+                DisplayDiceBackOrNot(false);
                 switch (CurrentInputType)
                 {
                     //TODO:需要先判断能否移动
                     case InputType.FrontMove:
-                        RollFront();
+                        Move(Vector3.back);
                         CurrentInputType = InputType.None;
                         break;
                     case InputType.RightMove:
-                        RollRight();
+                        Move(Vector3.right);
                         CurrentInputType = InputType.None;
                         break;
                     case InputType.DisplayDiceBack:
                         DisplayDiceBackOrNot(true);
+                        CurrentInputType = InputType.None;
                         break;
                     case InputType.DontDisplayDiceBack:
                         DisplayDiceBackOrNot(false);
@@ -228,6 +234,7 @@ namespace Daisy.DiceSystem
                     default:
                         break;
                 }
+
             }
 
 
@@ -241,18 +248,35 @@ namespace Daisy.DiceSystem
         {
             //读取该索引（子物体序号）对应的骰子面
         }
-        void RollRight()
+        void Move(Vector3 direction)
         {
+            //先判断是否可以移动
+            RemainingMoveSteps--;
+            if (RemainingMoveSteps < 0)
+            {
+                return;
+            }
+
             //动画
             if (!isMoving)
             {
-                MoveAnimation(Vector3.right);
+                MoveAnimation(direction);
             }
             else
             {
-                pendingMoveDirections.Add(Vector3.right);
+                pendingMoveDirections.Add(direction);
             }
-
+            if (direction == Vector3.right)
+            {
+                RollRight();
+            }
+            else if (direction == Vector3.back)
+            {
+                RollFront();
+            }
+        }
+        void RollRight()
+        {
             //先保留原先下面骰子的位置
             var bottomSide = diceSides[DiceSide.Bottom];
             //再更新各个面的位置
@@ -272,16 +296,6 @@ namespace Daisy.DiceSystem
         }
         void RollFront()
         {
-            //动画
-            if (!isMoving)
-            {
-                MoveAnimation(Vector3.back);
-            }
-            else
-            {
-                pendingMoveDirections.Add(Vector3.back);
-            }
-
             //先保留原先下面骰子的位置
             var bottomSide = diceSides[DiceSide.Bottom];
             //再更新各个面的位置
@@ -350,20 +364,12 @@ namespace Daisy.DiceSystem
                 {
                     side.SetActive(false);
                 }
-                foreach (var side in backSides)
-                {
-                    side.SetActive(true);
-                }
             }
             else
             {
                 foreach (var side in frontSides)
                 {
                     side.SetActive(true);
-                }
-                foreach (var side in backSides)
-                {
-                    side.SetActive(false);
                 }
             }
         }

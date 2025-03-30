@@ -23,15 +23,17 @@ public class GridBase
     public GridEffectType effectType { get; set; }//效果，只有一种
     public int level { get; set; } = 1;//格子等级
     public float probability { get; set; } = 0.1f;//格子触发概率
+    public int touchCount { get; set; } = 0;//一关内格子被触碰次数
     public static GridBase NativeGrid;
     //构造函数，初始化实例，在格子被激活后调用
-    public GridBase(GridType gridType, bool isActivated, GridEffectType effectType,float probability)
+    public GridBase(GridType gridType, bool isActivated, GridEffectType effectType, float probability)
     {
         this.gridType = gridType;
         this.isActivated = isActivated;
         this.effectType = effectType;
         this.level = 1;//默认等级为1
         this.probability = probability;
+        this.touchCount = 0;
     }
 
 }

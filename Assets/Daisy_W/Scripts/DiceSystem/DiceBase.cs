@@ -15,7 +15,7 @@ namespace Daisy.DiceSystem
     }
     public enum PointAddMode
     {
-        Replace,//合并
+        Coexist,//合并
         None
     }
     public enum UpdateType

@@ -5,9 +5,18 @@ using UnityEngine;
 
 public class EffectCalculation : MonoBehaviour
 {
-    //地图里需要声明并赋值的变量
+    ProcessManager processManager;
+    bool have_NextMultiply3_Effect = false;
+    float Multiply_Value = 0;
+
+    //从地图类获取格子类型
     Dictionary<Vector2Int, GridType> grids;
 
+
+    void Start()
+    {
+        processManager = FindObjectOfType<ProcessManager>();
+    }
     /// <summary>
     /// 计算效果
     /// </summary>
@@ -29,6 +38,13 @@ public class EffectCalculation : MonoBehaviour
         }
         gridScore = CalculateGridScore(gridType);
 
+        //先列出特殊情况
+        if (gridType == GridType.Mechanism_3)
+        {
+            result = gridScore;
+            return result;
+        }
+        //最后再算得分
         result = diceScore * gridScore;
         return result;
     }
@@ -40,7 +56,7 @@ public class EffectCalculation : MonoBehaviour
         var points = dice.Points;
         switch (addMode)
         {
-            case PointAddMode.Replace:
+            case PointAddMode.Coexist:
 
                 break;
             case PointAddMode.None:
