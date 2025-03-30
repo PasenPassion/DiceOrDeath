@@ -18,11 +18,18 @@ namespace Daisy.DiceSystem
         Coexist,//合并
         None
     }
-    public enum UpdateType
+    public enum Seal
     {
-        Multiply2,
-
+        CoinAdd2,
         NextMultiply3,
+        None
+    }
+    public enum DiceMaterial
+    {
+        ScoreMultiply2,
+        PointAdd2,
+        GridAdd40,
+        None
     }
     public class DiceBase : MonoBehaviour, IPointerEnterHandler
     {
@@ -31,17 +38,18 @@ namespace Daisy.DiceSystem
         //每个面对应的点数不变
         [SerializeField] private List<int> points;
         [SerializeField] private PointAddMode addMode;
-        [SerializeField] protected bool isUpgraded;
+        [SerializeField] private Seal seal;
+        [SerializeField] private DiceMaterial material;
         private DiceManager diceManager;
-        public void Initialize(DiceManager diceManager, DiceSide side, int index, List<int> points, PointAddMode addMode, bool isUpgraded)
+        public void Initialize(DiceManager diceManager, DiceSide side, int index, List<int> points, PointAddMode addMode, DiceMaterial material = DiceMaterial.None, Seal seal = Seal.None)
         {
             this.diceManager = diceManager;
             currentSide = side;
             this.index = index;
             this.points = points;
             this.addMode = addMode;
-            this.isUpgraded = isUpgraded;
-
+            this.material = material;
+            this.seal = seal;
         }
         public DiceSide CurrentSide
         {
@@ -64,10 +72,15 @@ namespace Daisy.DiceSystem
             get => addMode;
             set => addMode = value;
         }
-        public bool IsUpgrade
+        public DiceMaterial Material
         {
-            get => isUpgraded;
-            set => isUpgraded = value;
+            get => material;
+            set => material = value;
+        }
+        public Seal Seal
+        {
+            get => seal;
+            set => seal = value;
         }
 
 

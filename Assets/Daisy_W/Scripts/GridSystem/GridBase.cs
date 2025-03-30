@@ -13,6 +13,14 @@ public enum GridType
     Mechanism_2,//机制2
     Mechanism_3,//机制3
 }
+public enum GridEffectType
+{
+    None,//无效果或只有一种效果
+    PartialOddAdd,//偏心奇数格子加分
+    PartialEvenAdd,//偏心偶数格子加分
+    Devoted_1Add,//专一点数为1加分
+    Devoted_2Add//专一点数为2加分
+}
 /// <summary>
 /// 格子基类
 /// </summary>
@@ -25,7 +33,20 @@ public class GridBase
     public float probability { get; set; } = 0.1f;//格子触发概率
     public int touchCount { get; set; } = 0;//一关内格子被触碰次数
     public static GridBase NativeGrid;
-    //构造函数，初始化实例，在格子被激活后调用
+    public static GridBase HolyMotherGrid;
+    public static GridBase PartialGrid;
+    public static GridBase DevotedGrid;
+    public static GridBase CoinGrid;
+    public static GridBase Mechanism1Grid;
+    public static GridBase Mechanism2Grid;
+    public static GridBase Mechanism3Grid;
+    /// <summary>
+    /// 构造函数，初始化实例，在格子被激活后调用
+    /// </summary>
+    /// <param name="gridType">格子类型</param>
+    /// <param name="isActivated">是否激活</param>
+    /// <param name="effectType">效果类型，只有一种效果就用None</param>
+    /// <param name="probability">刷出概率</param>
     public GridBase(GridType gridType, bool isActivated, GridEffectType effectType, float probability)
     {
         this.gridType = gridType;
