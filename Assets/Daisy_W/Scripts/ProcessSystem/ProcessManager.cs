@@ -111,7 +111,7 @@ public class ProcessManager : MonoBehaviour
     {
         currentLevel++;
         //新关卡开启时重置格子的触摸次数
-        foreach (var grid in gridManager.AllActiveGrids)
+        foreach (var grid in GridManager.AllActiveGrids)
         {
             grid.Value.touchCount = 0;
         }
