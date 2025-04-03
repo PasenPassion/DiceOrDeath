@@ -20,8 +20,9 @@ public class GridEffectCS : MonoBehaviour
         {
             this.Name = Name;
             this.Effect = Effect;
+            this.CurrentEffect = Effect[0];
             this.Cost = 0;
-            
+            this.IsBuy= IsBuy;
         }
         
     }
@@ -71,7 +72,7 @@ public class GridEffectCS : MonoBehaviour
         HolyMotherGrids = new("HolyMother", HolyMotherGridsEffect,10,false);
         PartialGrids = new("Partial", PartialGridsEffect, 10,false);
         DevotedGrids = new("Devoted", DevotedGridsEffect, 10, false);
-        CoinGrids = new("Coin", CoinGridsEffect,15  , true);
+        CoinGrids = new("Coin", CoinGridsEffect,15  , false);
         Mechanism_1Grids = new("Mechanism_1", Mechanism_1GridsEffect, 10    , false);
         Mechanism_2Grids = new("Mechanism_2", Mechanism_2GridsEffect, 10, false);
         Mechanism_3Grids = new("Mechanism_3", Mechanism_3GridsEffect, 10, false);
@@ -101,6 +102,8 @@ public class GridEffectCS : MonoBehaviour
         ButtonList.Add(ButtonText1);
         ButtonList.Add(ButtonText2);
         ButtonList.Add(ButtonText3);
+        GridBase.NativeGrid = new GridBase(GridType.Native, true, GridEffectType.None, 1);
+        GridManager.AllActiveGrids.Add(GridType.Native, GridBase.NativeGrid);
         Create();
     }
     public void Create()
@@ -187,101 +190,47 @@ public class GridEffectCS : MonoBehaviour
                 return gridEffectType;
         }
     }
-    public void Buy1()
+    void Buy(int ButtonID)
     {
-       
-        GridEffectType effectType = EffectChange(TempGrids[0].CurrentEffect);
-        GridType gridType = Change(TempGrids[0].Name);
-        float multiplier = 0.15f * (TempGrids[0].N+1);
-        total += multiplier;
-        ButtonList[0].text = "Qianghua";
-       
-        GridBase gridBase = new GridBase(gridType, true, effectType, multiplier);
+        ButtonList[ButtonID].text = "Qianghua";
 
-        if (!TempGrids[0].IsBuy)
+        if (!TempGrids[ButtonID].IsBuy)
         {
+            GridType gridType = Change(TempGrids[ButtonID].Name);
+            GridBase gridBase = new GridBase(gridType, true, EffectChange(TempGrids[ButtonID].CurrentEffect), 0.15f);
+            total += 0.15f;
             GridManager.AllActiveGrids.Add(gridType, gridBase);
-            GridManager.AllActiveGrids[gridType].effectType = effectType;
-            //TODO:第一次购买花费 TempGrids[0].Cost
+
+            //TODO:第一次购买花费 TempGrids[ButtonID].Cost
         }
         else
         {
-            if (TempGrids[0].Name == "Mechanism_3")
+            if (TempGrids[ButtonID].Name == "Mechanism_3")
             {
                 //TODO:强化花费 5*TempGrids[1].N+5
             }
             //TODO:强化花费 2*TempGrids[0].N+4
         }
-        TempGrids[0].N++;
-        TempGrids[0].IsBuy = true;
+        TempGrids[ButtonID].N++;
+        TempGrids[ButtonID].IsBuy = true;
+    }
+    public void Buy1()
+    {
+        Buy(0);
     }
     public void Buy2()
     {
-        
-        GridEffectType effectType = EffectChange(TempGrids[1].CurrentEffect);
-        GridType gridType = Change(TempGrids[1].Name);
-        float multiplier = 0.15f * (TempGrids[1].N+1);
-        ButtonList[1].text = "Qianghua";
-        total += multiplier;
-        GridBase gridBase = new GridBase(gridType, true, effectType, multiplier);
-
-        if (!TempGrids[1].IsBuy)
-        {
-            GridManager.AllActiveGrids.Add(gridType, gridBase);
-            GridManager.AllActiveGrids[gridType].effectType = effectType;
-            //TODO:第一次购买花费 TempGrids[1].Cost
-        }
-        else
-        {
-            if(TempGrids[1].Name== "Mechanism_3")
-            {
-                //TODO:强化花费 5*TempGrids[1].N+5
-            }
-            //TODO:强化花费 2*TempGrids[1].N+4
-        }
-        TempGrids[1].N++;
-        TempGrids[1].IsBuy = true;
+        Buy(1);
     }
 
     public void Buy3()
     {
-        
-        GridEffectType effectType = EffectChange(TempGrids[2].CurrentEffect);
-        GridType gridType = Change(TempGrids[2].Name);
-        float multiplier = 0.15f * (TempGrids[2].N+1);
-        GridBase gridBase = new GridBase(gridType, true, effectType, multiplier);
-        ButtonList[2].text = "Qianghua";
-        total += multiplier;
-        if (!TempGrids[2].IsBuy)
-        {
-            GridManager.AllActiveGrids.Add(gridType, gridBase);
-            GridManager.AllActiveGrids[gridType].effectType = effectType;
-            //TODO:第一次购买花费 TempGrids[2].Cost
-        }
-        else
-        {
-            if (TempGrids[2].Name == "Mechanism_3")
-            {
-                //TODO:强化花费 5*TempGrids[1].N+5
-            }
-            //TODO:强化花费 2*TempGrids[2].N+4
-        }
-        TempGrids[2].N++;
-        TempGrids[2].IsBuy = true;
+        Buy(2);
     }
     public void NextState()
     {
-        if (1 - total > 0)
-        {
-            GridBase.NativeGrid = new GridBase(GridType.Native, true, GridEffectType.None, 1 - total);
-            GridManager.AllActiveGrids.Add(GridType.Native, GridBase.NativeGrid);
-            GridManager.AllActiveGrids[GridType.Native].effectType = GridEffectType.None;
-        }
-        else
-        {
-            GridBase.NativeGrid = new GridBase(GridType.Native, false, GridEffectType.None, 1 - total);
-        }
-        this.gameObject.SetActive(false);
+        GridBase.NativeGrid.probability = Mathf.Max(1 - total, 0);
+        this.gameObject.SetActive(false); //TODO:为了测试写的一次性
         NextPanel.SetActive(true);
     }
     void Update()
