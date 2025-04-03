@@ -429,8 +429,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8202323872125125141}
+  - component: {fileID: -2888958330685384519}
   m_Layer: 0
-  m_Name: OriginalGrids
+  m_Name: Native
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -457,6 +458,18 @@ Transform:
   - {fileID: 4886938674823921111}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-2888958330685384519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8029960052131204263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a406cb553f413f48b4f654dc88ed82d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8365171891853724434
 GameObject:
   m_ObjectHideFlags: 0

@@ -147,7 +147,7 @@ public class EffectCalculation : MonoBehaviour
     float CalculateGridScore(GridType gridType, int point)
     {
         float result = 0;
-        var grid = gridManager.AllActiveGrids[gridType];
+        var grid = GridManager.AllActiveGrids[gridType];
         int level = grid.level;
         var effect = grid.effectType;
         int touchCount = grid.touchCount;
