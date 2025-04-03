@@ -1,4 +1,3 @@
-using Daisy.DiceSystem;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -109,7 +108,7 @@ public class EffectCalculation : MonoBehaviour
         {
             case Seal.CoinAdd2:
                 {
-                    processManager.coins += 2;
+                    processManager.ChangeCoinsNumber(2);
                 }
                 break;
             case Seal.NextMultiply3:
@@ -156,7 +155,7 @@ public class EffectCalculation : MonoBehaviour
         switch (gridType)
         {
             case GridType.Native:
-                result = Native_Effect(level);
+                result = Native_Effect(level); 
                 break;
             case GridType.HolyMother:
                 result = HolyMother(level, point);
@@ -215,7 +214,7 @@ public class EffectCalculation : MonoBehaviour
     }
     float Coin(int level)
     {
-        processManager.coins += 2;
+        processManager.ChangeCoinsNumber(2);
         return level * 5 + 10 + (have_AddGridValue ? Add_Grid_Value : 0);
     }
     float Mechanism_1(int level)
