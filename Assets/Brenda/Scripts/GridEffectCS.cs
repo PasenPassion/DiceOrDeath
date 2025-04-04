@@ -229,10 +229,12 @@ public class GridEffectCS : MonoBehaviour
                 }
                 processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
                 TempGrids[ButtonID].Cost = 2 * TempGrids[ButtonID].N + 4;
+                
             }
             Debug.Log("name: " + TempGrids[ButtonID].Name + "n: " + TempGrids[ButtonID].N + "cost: " + TempGrids[ButtonID].Cost);
             spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost);
         }
+        TempGrids[ButtonID].N++;
         ButtonImageList[ButtonID].sprite = QiangHuaImg;
         TempGrids[ButtonID].IsBuy = true;
     }
