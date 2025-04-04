@@ -306,7 +306,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &89956394
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6733,6 +6733,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GridEffectConstructionPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 7348871542847184916, guid: b021d5390d5b2914fbb7c3c91ca65572, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7714194869077521906, guid: b021d5390d5b2914fbb7c3c91ca65572, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -6922,7 +6926,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1875440068933116602, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8463186461320762172, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
       propertyPath: m_Pivot.x
