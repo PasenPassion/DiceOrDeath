@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using DG.Tweening;
 
-public class EffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler
+public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler
 {
     DiceConstructionSystem constructionSystem;
     DiceManager diceManager;
@@ -14,7 +14,6 @@ public class EffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPointer
     public DiceEffectType effectType;
     public string description;
 
-    public TextMeshProUGUI costText;
     public Image detailImage;
     TextMeshProUGUI detailText;
     public Image highlightGrid;
@@ -111,6 +110,11 @@ public class EffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPointer
 
             // Apply effect and animate card return
             ApplyEffectAndAnimate(targetUIWithMaxOverlap);
+        }
+        else
+        {
+            //回到原位
+            transform.DOMove(originalPosition, 0.4f);
         }
     }
 

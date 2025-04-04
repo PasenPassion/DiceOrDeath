@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 5897680985785856515}
   - component: {fileID: 5139004541459801610}
   - component: {fileID: 8143497196820694749}
-  - component: {fileID: 2586827037270109631}
+  - component: {fileID: 6941913869315075781}
+  - component: {fileID: 5790559915276098022}
   m_Layer: 0
   m_Name: right
   m_TagString: Untagged
@@ -29,8 +30,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0.5, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5562016536342811227}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
@@ -75,8 +76,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.5849056, g: 0.50213593, b: 0.50213593, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 030d87c88d69d614ca2b333187b79093, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -104,7 +105,7 @@ MonoBehaviour:
   addMode: 0
   seal: 0
   material: 0
---- !u!65 &2586827037270109631
+--- !u!65 &6941913869315075781
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -123,8 +124,22 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0000002, y: 1, z: 0}
+  m_Size: {x: 2, y: 2, z: 0}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5790559915276098022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2824744154901980466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  detailImage: {fileID: 0}
+  offset: {x: 0, y: 0}
 --- !u!1 &4014760704471461897
 GameObject:
   m_ObjectHideFlags: 0
@@ -136,7 +151,8 @@ GameObject:
   - component: {fileID: 4350940380204671049}
   - component: {fileID: 3811935364489068073}
   - component: {fileID: 8829001816206920108}
-  - component: {fileID: 8681415885016423930}
+  - component: {fileID: 6444203517217879512}
+  - component: {fileID: 4242810537254406548}
   m_Layer: 0
   m_Name: left
   m_TagString: Untagged
@@ -154,8 +170,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
   m_LocalPosition: {x: -0.5, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5562016536342811227}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
@@ -200,8 +216,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.5849056, g: 0.50213593, b: 0.50213593, a: 1}
+  m_Sprite: {fileID: 21300000, guid: cd31ac2abb557f44dbc9bc8c3491dee8, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -229,7 +245,7 @@ MonoBehaviour:
   addMode: 0
   seal: 0
   material: 0
---- !u!65 &8681415885016423930
+--- !u!65 &6444203517217879512
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -248,8 +264,22 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0000002, y: 1, z: 0}
+  m_Size: {x: 2, y: 2, z: 0}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4242810537254406548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4014760704471461897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  detailImage: {fileID: 0}
+  offset: {x: 0, y: 0}
 --- !u!1 &5007796311356845394
 GameObject:
   m_ObjectHideFlags: 0
@@ -320,7 +350,8 @@ GameObject:
   - component: {fileID: 8612765587923777412}
   - component: {fileID: 1105242019087586228}
   - component: {fileID: 2065943299721846551}
-  - component: {fileID: 6900975246780039829}
+  - component: {fileID: 7975128728277512215}
+  - component: {fileID: 4367739524347900251}
   m_Layer: 0
   m_Name: back
   m_TagString: Untagged
@@ -338,8 +369,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5562016536342811227}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -384,8 +415,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.26383433, g: 0.72955966, b: 0.65519404, a: 1}
+  m_Sprite: {fileID: 21300000, guid: aa67a6ed1bda81142bc1ac3fb0e3927c, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -413,7 +444,7 @@ MonoBehaviour:
   addMode: 0
   seal: 0
   material: 0
---- !u!65 &6900975246780039829
+--- !u!65 &7975128728277512215
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -432,8 +463,22 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 0}
+  m_Size: {x: 2, y: 2, z: 0}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4367739524347900251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5397445539138201571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  detailImage: {fileID: 0}
+  offset: {x: 0, y: 0}
 --- !u!1 &5987571799600152038
 GameObject:
   m_ObjectHideFlags: 0
@@ -445,7 +490,8 @@ GameObject:
   - component: {fileID: 7004788441048105426}
   - component: {fileID: 8206635954264047420}
   - component: {fileID: 5602953445047169561}
-  - component: {fileID: 481417631924408035}
+  - component: {fileID: 5719276678652850062}
+  - component: {fileID: 4940390271605391388}
   m_Layer: 0
   m_Name: front
   m_TagString: Untagged
@@ -463,8 +509,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -0.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5562016536342811227}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -509,8 +555,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.26383433, g: 0.72955966, b: 0.65519404, a: 1}
+  m_Sprite: {fileID: 21300000, guid: aa67a6ed1bda81142bc1ac3fb0e3927c, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -538,7 +584,7 @@ MonoBehaviour:
   addMode: 0
   seal: 0
   material: 0
---- !u!65 &481417631924408035
+--- !u!65 &5719276678652850062
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -557,8 +603,22 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 0}
+  m_Size: {x: 2, y: 2, z: 0}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4940390271605391388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5987571799600152038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  detailImage: {fileID: 0}
+  offset: {x: 0, y: 0}
 --- !u!1 &7006161986577576508
 GameObject:
   m_ObjectHideFlags: 0
@@ -570,7 +630,8 @@ GameObject:
   - component: {fileID: 115447357569877572}
   - component: {fileID: 2639307799153425935}
   - component: {fileID: 3164231272604739037}
-  - component: {fileID: 4685656488781281226}
+  - component: {fileID: 8792947403362826680}
+  - component: {fileID: 801134666630086427}
   m_Layer: 0
   m_Name: bottom
   m_TagString: Untagged
@@ -588,8 +649,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: -0.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5562016536342811227}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
@@ -634,8 +695,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.9056604, g: 0.8683084, b: 0.5211818, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 95c4e1d107944d64b96299ba4ea81eae, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -663,7 +724,7 @@ MonoBehaviour:
   addMode: 0
   seal: 0
   material: 0
---- !u!65 &4685656488781281226
+--- !u!65 &8792947403362826680
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -682,8 +743,22 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1.0000002, z: 0}
+  m_Size: {x: 2, y: 2, z: 0}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &801134666630086427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7006161986577576508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  detailImage: {fileID: 0}
+  offset: {x: 0, y: 0}
 --- !u!1 &8092105028087786684
 GameObject:
   m_ObjectHideFlags: 0
@@ -695,7 +770,8 @@ GameObject:
   - component: {fileID: 1143959934366026628}
   - component: {fileID: 4757057232906982505}
   - component: {fileID: 2376454937763346230}
-  - component: {fileID: 3973353074570468610}
+  - component: {fileID: 4635065274374594970}
+  - component: {fileID: 7173203028281362789}
   m_Layer: 0
   m_Name: top
   m_TagString: Untagged
@@ -713,8 +789,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5562016536342811227}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
@@ -759,8 +835,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.9056604, g: 0.8683084, b: 0.5211818, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 95c4e1d107944d64b96299ba4ea81eae, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -788,7 +864,7 @@ MonoBehaviour:
   addMode: 0
   seal: 0
   material: 0
---- !u!65 &3973353074570468610
+--- !u!65 &4635065274374594970
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -807,5 +883,19 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1.0000002, z: 0}
+  m_Size: {x: 2, y: 2, z: 0}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7173203028281362789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8092105028087786684}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  detailImage: {fileID: 0}
+  offset: {x: 0, y: 0}

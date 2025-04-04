@@ -39,9 +39,14 @@ public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         Seal seal = dice.Seal;
         DiceMaterial material = dice.Material;
 
-        string str = "当前点数";
-        foreach (var p in points)
-            str += p;
+        string str = "当前点数:";
+        for (int i = 0; i < points.Count; i++)
+        {
+            if (i == 0)
+                str += points[i].ToString();
+            else
+                str += "." + points[i].ToString();
+        }
         str += "\n加点方式:" + addMode.ToString();
         str += "\n印章:" + seal.ToString();
         str += "\n材质:" + material.ToString();

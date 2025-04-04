@@ -68,7 +68,7 @@ public class DiceConstructionSystem : MonoBehaviour
 
     public TextAsset effectDescriptionText;
     Dictionary<DiceEffect, string> effectDescription = new Dictionary<DiceEffect, string>();
-    List<EffectCard> randomEffectTypeList = new();
+    List<DiceEffectCard> randomEffectTypeList = new();
     int updateTimes = 0;
     ProcessState nextProcessState;
     void Start()
@@ -78,7 +78,7 @@ public class DiceConstructionSystem : MonoBehaviour
 
         foreach (Transform child in effectParent)
         {
-            EffectCard effectCard = child.GetComponent<EffectCard>();
+            DiceEffectCard effectCard = child.GetComponent<DiceEffectCard>();
             if (effectCard != null)
             {
                 randomEffectTypeList.Add(effectCard);
@@ -154,7 +154,7 @@ public class DiceConstructionSystem : MonoBehaviour
         for (int i = 0; i < 3; i++)
         {
             int effectIndex = temp[Random.Range(0, temp.Count)];
-            //TODO: 添加效果对应的sprite
+            //TODO: 添加骰子效果对应的sprite
             //effectParent.GetChild(i).GetComponent<Image>().sprite = effectSprite[effectIndex];
             DiceEffect effect = (DiceEffect)effectIndex;
             randomEffectTypeList[i].effect = effect;
@@ -172,7 +172,6 @@ public class DiceConstructionSystem : MonoBehaviour
     {
         AudioManager.Instance.PlaySfx("click");
         gameObject.SetActive(false);
-        Debug.Log(nextProcessState);
         processManager.changeState(nextProcessState, ProcessState.GenerateMap);
     }
 }

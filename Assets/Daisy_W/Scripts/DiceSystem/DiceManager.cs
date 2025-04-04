@@ -195,39 +195,42 @@ public class DiceManager : MonoBehaviour
     }
     void CheckInput()
     {
-        //游戏开始后检测输入
-        if (processManager.processState != ProcessState.GameStart)
+
+        if (Input.GetKeyDown(KeyCode.A))
         {
-            if (Input.GetKeyDown(KeyCode.A))
-            {
-                CurrentInputType = InputType.FrontMove;
-            }
-            else if (Input.GetKeyDown(KeyCode.D))
-            {
-                CurrentInputType = InputType.RightMove;
-            }
-            else if (Input.GetKey(KeyCode.S))
-            {
-                CurrentInputType = InputType.DisplayDiceBack;
-            }
-            else if (Input.GetKeyUp(KeyCode.S))
-            {
-                CurrentInputType = InputType.DontDisplayDiceBack;
-            }
-            else if (Input.GetKeyDown(KeyCode.W))
-            {
-                CurrentInputType = InputType.RollDice;
-            }
-            else
-            {
-                CurrentInputType = InputType.None;
-            }
+            CurrentInputType = InputType.FrontMove;
         }
+        else if (Input.GetKeyDown(KeyCode.D))
+        {
+            CurrentInputType = InputType.RightMove;
+        }
+        else if (Input.GetKey(KeyCode.S))
+        {
+            CurrentInputType = InputType.DisplayDiceBack;
+        }
+        else if (Input.GetKeyUp(KeyCode.S))
+        {
+            CurrentInputType = InputType.DontDisplayDiceBack;
+        }
+        else if (Input.GetKeyDown(KeyCode.W))
+        {
+            CurrentInputType = InputType.RollDice;
+        }
+        else
+        {
+            CurrentInputType = InputType.None;
+        }
+
 
     }
     void Update()
     {
-        CheckInput();
+        //游戏开始后检测输入
+        if (processManager.processState == ProcessState.GameStart)
+        {
+            CheckInput();
+        }
+        //处理输入
         if (CurrentInputType != InputType.None && !isRolling)
         {
             DisplayDiceBackOrNot(false);
@@ -436,12 +439,6 @@ public class DiceManager : MonoBehaviour
                 diceSides[DiceSide.Front].gameObject,
                 diceSides[DiceSide.Top].gameObject,
                 diceSides[DiceSide.Right].gameObject,
-            };
-
-        List<GameObject> backSides = new() {
-                diceSides[DiceSide.Back].gameObject,
-                diceSides[DiceSide.Bottom].gameObject,
-                diceSides[DiceSide.Left].gameObject,
             };
         if (isDisplay)
         {
