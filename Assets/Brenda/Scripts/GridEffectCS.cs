@@ -9,33 +9,36 @@ public class GridEffectCS : MonoBehaviour
 {
     public ProcessManager processManager;
     ProcessState nextProcessState;
-    public GameObject NextPanel;
     public class Grids
     {
         public string Name { get; set; }
         public List<string> Effect { get; set; }
-        public int N { get; set; } = 0;
+        public int N { get; set; } = 2;
         public string CurrentEffect { get; set; }
         public bool IsBuy { get; set; }
         public int Cost { get; set; }
-        public Grids(string Name, List<string> Effect, int Cost, bool IsBuy)
+        public Grids(string Name, List<string> Effect,int Cost, bool IsBuy)
         {
             this.Name = Name;
             this.Effect = Effect;
             this.CurrentEffect = Effect[0];
-            this.Cost = 0;
+            this.Cost = Cost;
             this.IsBuy = IsBuy;
         }
-
     }
     int XianShiNumber = 3;
     //Dictionary<string,string> EffectDiscription=new Dictionary<string, string>();
     List<Grids> TempGrids = new List<Grids>();
     List<Grids> AllGrids = new List<Grids>();
     public List<Grids> BuyGrids = new List<Grids>();
-    List<Image> XianShiImageList = new List<Image>();
-    List<Image> ButtonList = new List<Image>();
-    List<TextMeshProUGUI> XianShiTextList = new List<TextMeshProUGUI>();
+    [Header("地块图片")]
+    public List<Image> GridImageList = new List<Image>();
+    [Header("按钮的切换图片（初始为购买")]
+    public List<Image> ButtonImageList = new List<Image>();
+    [Header("地块效果名")]
+    public List<TextMeshProUGUI> GridTypeTextList = new List<TextMeshProUGUI>();
+    [Header("地块激活强化金币Text")]
+    public List<TextMeshProUGUI> GridMoneyCostTextList = new List<TextMeshProUGUI>();
     List<string> NativeGridsEffect = new List<string>() { "NativeGridsEffect" };
     List<string> HolyMotherGridsEffect = new List<string>() { "HolyMotherGridsEffect" };
     List<string> PartialGridsEffect = new List<string>() { "PartialOddAdd", "PartialEvenAdd" };
@@ -52,36 +55,24 @@ public class GridEffectCS : MonoBehaviour
     Grids Mechanism_1Grids;
     Grids Mechanism_2Grids;
     Grids Mechanism_3Grids;
-    Image GridImage1;
-    Image GridImage2;
-    Image GridImage3;
-    Image BuyImg;
-    Image QiangHuaImg;
-    TextMeshProUGUI GridText1;
-    TextMeshProUGUI GridText2;
-    TextMeshProUGUI GridText3;
-    TextMeshProUGUI GridEffectText1;
-    TextMeshProUGUI GridEffectText2;
-    TextMeshProUGUI GridEffectText3;
-    public TextMeshProUGUI updateMoneyText;
-    public TextMeshProUGUI buy1Text;
-    public TextMeshProUGUI buy2Text;
-    public TextMeshProUGUI buy3Text;
-    Image button1Image;
-    Image button2Image;
-    Image button3Image;
-    int ShuaXinCount = -1;
-    int ShuaXinCost;
+    [Header("购买图片")]
+    public Sprite BuyImg;
+    [Header("强化图片")]
+    public Sprite QiangHuaImg;
+    [Header("刷新金币Text")]
+    public TextMeshProUGUI ShuaXinMoneyCostText;
+    bool isFirst=true;
+    int ShuaXinCount = 0;
     float total = 0;
     void Start()
     {
         processManager = FindObjectOfType<ProcessManager>();
 
-        NativeGrids = new("Native", NativeGridsEffect, 0, true);
+        NativeGrids = new("Native", NativeGridsEffect, 6, true);
         HolyMotherGrids = new("HolyMother", HolyMotherGridsEffect, 10, false);
         PartialGrids = new("Partial", PartialGridsEffect, 10, false);
         DevotedGrids = new("Devoted", DevotedGridsEffect, 10, false);
-        CoinGrids = new("Coin", CoinGridsEffect, 15, false);
+        CoinGrids = new("Coin", CoinGridsEffect,15, false);
         Mechanism_1Grids = new("Mechanism_1", Mechanism_1GridsEffect, 10, false);
         Mechanism_2Grids = new("Mechanism_2", Mechanism_2GridsEffect, 10, false);
         Mechanism_3Grids = new("Mechanism_3", Mechanism_3GridsEffect, 10, false);
@@ -93,29 +84,11 @@ public class GridEffectCS : MonoBehaviour
         AllGrids.Add(Mechanism_1Grids);
         AllGrids.Add(Mechanism_2Grids);
         AllGrids.Add(Mechanism_3Grids);
-        GridImage1 = transform.Find("GridPanel1/GridImage").gameObject.GetComponent<Image>();
-        GridImage2 = transform.Find("GridPanel2/GridImage").gameObject.GetComponent<Image>();
-        GridImage3 = transform.Find("GridPanel3/GridImage").gameObject.GetComponent<Image>();
-        button1Image = transform.Find("GridPanel1/Button/_BuyImg").gameObject.GetComponent<Image>();
-        button2Image = transform.Find("GridPanel2/Button/_BuyImg").gameObject.GetComponent<Image>();
-        button3Image = transform.Find("GridPanel3/Button/_BuyImg").gameObject.GetComponent<Image>();
-        BuyImg = Resources.Load<Image>("Arts/Buy");
-        QiangHuaImg = Resources.Load<Image>("Arts/Qianghua");
-        GridText1 = transform.Find("GridPanel1/GridTypeText").gameObject.GetComponent<TextMeshProUGUI>();
-        GridText2 = transform.Find("GridPanel2/GridTypeText").gameObject.GetComponent<TextMeshProUGUI>();
-        GridText3 = transform.Find("GridPanel3/GridTypeText").gameObject.GetComponent<TextMeshProUGUI>();
-        XianShiImageList.Add(GridImage1);
-        XianShiImageList.Add(GridImage2);
-        XianShiImageList.Add(GridImage3);
-        XianShiTextList.Add(GridText1);
-        XianShiTextList.Add(GridText2);
-        XianShiTextList.Add(GridText3);
-        ButtonList.Add(button1Image);
-        ButtonList.Add(button2Image);
-        ButtonList.Add(button3Image);
+       
         GridBase.NativeGrid = new GridBase(GridType.Native, true, GridEffectType.None, 1);
         GridManager.AllActiveGrids.Add(GridType.Native, GridBase.NativeGrid);
         Create();
+        isFirst=false;
     }
     public void IdentifyNextProcess(ProcessState state)
     {
@@ -123,6 +96,13 @@ public class GridEffectCS : MonoBehaviour
     }
     public void Create()
     {
+        if (!isFirst) {
+            if (!processManager.isEnoughCoins(2 * ShuaXinCount + 4))
+            {
+                return;
+            }
+            processManager.ChangeCoinsNumber(-(2 * ShuaXinCount + 4));
+        }
         TempGrids.Clear();
         while (TempGrids.Count < XianShiNumber)
         {
@@ -132,29 +112,25 @@ public class GridEffectCS : MonoBehaviour
                 TempGrids.Add(AllGrids[a]);
             }
         }
-        for (int i = 0; i < XianShiNumber; i++)
+        for (int i = 0; i < GridImageList.Count; i++)
         {
-            XianShiImageList[i].sprite = Resources.Load<Sprite>("Arts/" + TempGrids[i].Name);
-
-            int spendMoney = TempGrids[i].Cost;
-            TextMeshProUGUI showText = i == 0 ? buy1Text : i == 1 ? buy2Text : buy3Text;
-            spendMoneyAndUpdateText(showText, spendMoney);
-
+            GridImageList[i].sprite = Resources.Load<Sprite>("Arts/" + TempGrids[i].Name);
+            spendMoneyAndUpdateText(GridMoneyCostTextList[i], TempGrids[i].Cost);
             if (!TempGrids[i].IsBuy)
             {
                 int a = Random.Range(0, TempGrids[i].Effect.Count);
                 TempGrids[i].CurrentEffect = TempGrids[i].Effect[a];
-                ButtonList[i] = BuyImg;
+                ButtonImageList[i].sprite = BuyImg;
             }
             else
             {
-                ButtonList[i] = QiangHuaImg;
+                ButtonImageList[i].sprite = QiangHuaImg;
             }
-            XianShiTextList[i].text = TempGrids[i].CurrentEffect;
+            GridTypeTextList[i].text = TempGrids[i].CurrentEffect;
         }
-        ShuaXinCount++;
-        ShuaXinCost = 3 * ShuaXinCount + 1;
-        spendMoneyAndUpdateText(updateMoneyText, ShuaXinCost);
+            ShuaXinCount++;
+            spendMoneyAndUpdateText(ShuaXinMoneyCostText, 2 * ShuaXinCount + 4);
+        Debug.Log("shuaxin: " + 2 * ShuaXinCount + 4);
     }
     GridType Change(string GridTypeName)
     {
@@ -213,51 +189,53 @@ public class GridEffectCS : MonoBehaviour
     }
     void Buy(int ButtonID)
     {
-        ButtonList[ButtonID] = QiangHuaImg;
         if (!TempGrids[ButtonID].IsBuy)
         {
+            if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
+            {
+                return;
+            }
+            processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
             GridType gridType = Change(TempGrids[ButtonID].Name);
             GridBase gridBase = new GridBase(gridType, true, EffectChange(TempGrids[ButtonID].CurrentEffect), 0.15f);
             total += 0.15f;
             GridManager.AllActiveGrids.Add(gridType, gridBase);
-            int spendMoney = TempGrids[ButtonID].Cost;
-            //买不起
-            if (!processManager.isEnoughCoins(spendMoney))
-            {
-                return;
-            }
-            processManager.ChangeCoinsNumber(-spendMoney);
-            TextMeshProUGUI showText = ButtonID == 0 ? buy1Text : ButtonID == 1 ? buy2Text : buy3Text;
-            spendMoneyAndUpdateText(showText, spendMoney);
-        }
-        else
-        {
-            TextMeshProUGUI showText;
-            int spendMoney;
+            TempGrids[ButtonID].N++;
             if (TempGrids[ButtonID].Name == "Mechanism_3")
             {
-                spendMoney = 5 * TempGrids[1].N + 5;
-                if (!processManager.isEnoughCoins(spendMoney))
-                {
-                    return;
-                }
-                processManager.ChangeCoinsNumber(-spendMoney);
-                showText = ButtonID == 0 ? buy1Text : ButtonID == 1 ? buy2Text : buy3Text;
-                spendMoneyAndUpdateText(showText, spendMoney);
+                TempGrids[ButtonID].Cost = 5 * TempGrids[ButtonID].N + 5;
             }
             else
             {
-                spendMoney = 2 * TempGrids[0].N + 4;
-                if (!processManager.isEnoughCoins(spendMoney))
+                TempGrids[ButtonID].Cost = 2 * TempGrids[ButtonID].N + 4;
+            }
+            spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost);
+        }
+        else
+        {
+            TempGrids[ButtonID].N++;
+            if (TempGrids[ButtonID].Name == "Mechanism_3")
+            {
+                if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
                 {
                     return;
                 }
-                processManager.ChangeCoinsNumber(-spendMoney);
-                showText = ButtonID == 0 ? buy1Text : ButtonID == 1 ? buy2Text : buy3Text;
-                spendMoneyAndUpdateText(showText, spendMoney);
+                processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
+                TempGrids[ButtonID].Cost = 5 * TempGrids[ButtonID].N + 5;
             }
+            else
+            {
+                if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
+                {
+                    return;
+                }
+                processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
+                TempGrids[ButtonID].Cost = 2 * TempGrids[ButtonID].N + 4;
+            }
+            Debug.Log("name: " + TempGrids[ButtonID].Name + "n: " + TempGrids[ButtonID].N + "cost: " + TempGrids[ButtonID].Cost);
+            spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost);
         }
-        TempGrids[ButtonID].N++;
+        ButtonImageList[ButtonID].sprite = QiangHuaImg;
         TempGrids[ButtonID].IsBuy = true;
     }
     void spendMoneyAndUpdateText(TextMeshProUGUI text, int cost)
@@ -267,7 +245,6 @@ public class GridEffectCS : MonoBehaviour
         foreach (char c in moneyStr)
         {
             moneytext = moneytext + "<sprite=" + c + ">";
-
         }
         text.text = moneytext;
     }

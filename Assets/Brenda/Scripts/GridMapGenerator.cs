@@ -6,7 +6,7 @@ public class GridMapGenerator : MonoBehaviour
 {
     ProcessManager processManager;
     ProcessState nextState;
-
+    Dictionary<Vector2Int, GridType> grids = new Dictionary<Vector2Int, GridType>();
     private int xSteps, ySteps;
     int targetSteps = 21; // 总步数
     private int[,] grid; // 地图网格
@@ -18,18 +18,19 @@ public class GridMapGenerator : MonoBehaviour
         new Vector2Int(3,3), new Vector2Int(3,4),new Vector2Int(2,4),new Vector2Int(2,3)
     };
     List<Vector2Int> occupiedPositions = new List<Vector2Int>();
-    public static GridMapGenerator Instance;
+    int CoinNumber = 4;
+    List<Vector2Int> selectedPositions = new List<Vector2Int>();
+    public GameObject CoinPrefab;
+    Dictionary<Vector2Int, GameObject> tileInstances = new Dictionary<Vector2Int, GameObject>(); // 用于查找tile上金币
 
-    void Awake()
-    {
-        Instance = this;
-    }
     private void Start()
     {
         processManager = FindObjectOfType<ProcessManager>();
     }
+
     public void StartGenerate(ProcessState nextState)
     {
+
         LoadPrefabs();
         GenerateMap();
         PrintGrid();
@@ -39,7 +40,9 @@ public class GridMapGenerator : MonoBehaviour
         ShuffleGridTypes();
         PrintGrid();
         InstantiateGridObjects();
+
     }
+
     void LoadPrefabs()
     {
         IntToObj.Add(1, Resources.Load<GameObject>("Prefabs/Grids/Native"));
@@ -51,11 +54,12 @@ public class GridMapGenerator : MonoBehaviour
         IntToObj.Add(7, Resources.Load<GameObject>("Prefabs/Grids/Mechanism_2"));
         IntToObj.Add(8, Resources.Load<GameObject>("Prefabs/Grids/Mechanism_3"));
     }
+
     void GenerateMap()
     {
         ySteps = UnityEngine.Random.Range(10, 12);
         xSteps = targetSteps - ySteps;
-        grid = new int[ySteps + 1, xSteps + 1]; // 确保不会越界
+        grid = new int[ySteps + 1, xSteps + 1];
 
         Vector2Int finalStartPos = new Vector2Int(0, 0);
         Vector2Int startPos = new Vector2Int(0, 0);
@@ -73,45 +77,27 @@ public class GridMapGenerator : MonoBehaviour
         while (endPos.x < finalStartPos.x && endPos.y < finalStartPos.y)
         {
             Vector2Int rectSize = rectSizes[UnityEngine.Random.Range(0, rectSizes.Count)];
-
-            // **防止越界**
             endPos = new Vector2Int(startPos.y + rectSize.y - 1, startPos.x + rectSize.x - 1);
             endPos.y = Mathf.Min(endPos.y, ySteps);
             endPos.x = Mathf.Min(endPos.x, xSteps);
             FillRectangle(startPos, endPos);
-
-            // **更新下一块矩形的起点**
             startPos = FindNextPosition(startPos, endPos);
         }
+
         if (endPos.x >= finalStartPos.x && endPos.y < finalStartPos.y)
         {
             startPos = endPos;
-            if (endPos.x < xSteps)
-            {
-                endPos.x += 1;
-            }
-            else
-            {
-                endPos.x = xSteps;
-            }
+            endPos.x = Mathf.Min(endPos.x + 1, xSteps);
             endPos.y = finalStartPos.y;
             FillRectangle(startPos, endPos);
         }
         else if (endPos.x < finalStartPos.x && endPos.y >= finalStartPos.y)
         {
             startPos = endPos;
-            if (endPos.y < ySteps)
-            {
-                endPos.y += 1;
-            }
-            else
-            {
-                endPos.y = ySteps;
-            }
+            endPos.y = Mathf.Min(endPos.y + 1, ySteps);
             endPos.x = finalStartPos.x;
             FillRectangle(startPos, endPos);
         }
-
     }
 
     Vector2Int FindNextPosition(Vector2Int startPos, Vector2Int endPos)
@@ -121,18 +107,17 @@ public class GridMapGenerator : MonoBehaviour
         return new Vector2Int(newX, newY);
     }
 
-    // **填充矩形**
     void FillRectangle(Vector2Int start, Vector2Int endPos)
     {
         for (int i = start.x; i <= endPos.x; i++)
         {
             for (int j = start.y; j <= endPos.y; j++)
             {
-                grid[j, i] = 1; // 确保按照[y, x]的顺序填充
+                grid[j, i] = 1;
             }
         }
-
     }
+
     void InitializeMapData()
     {
         for (int i = 0; i < grid.GetLength(0); i++)
@@ -143,17 +128,13 @@ public class GridMapGenerator : MonoBehaviour
                     occupiedPositions.Add(new Vector2Int(i, j));
             }
         }
-        Debug.Log("path: " + occupiedPositions.Count);
+
         foreach (var kvp in GridManager.AllActiveGrids)
         {
             NeedCreate.Add(GetNeedCreateID(kvp.Key), (int)(kvp.Value.probability * occupiedPositions.Count));
-
-        }
-        foreach (var kvp in NeedCreate)
-        {
-            Debug.Log($"GridID: {kvp.Key}, Count: {kvp.Value}");
         }
     }
+
     void ReplaceOnesWithGridTypes()
     {
         int Num = 0;
@@ -169,18 +150,17 @@ public class GridMapGenerator : MonoBehaviour
 
     void ShuffleGridTypes()
     {
-
         for (int i = occupiedPositions.Count - 1; i > 0; i--)
         {
             int j = UnityEngine.Random.Range(0, i + 1);
             Vector2Int pos1 = occupiedPositions[i];
             Vector2Int pos2 = occupiedPositions[j];
-
             int temp = grid[pos1.x, pos1.y];
             grid[pos1.x, pos1.y] = grid[pos2.x, pos2.y];
             grid[pos2.x, pos2.y] = temp;
         }
     }
+
     void InstantiateGridObjects()
     {
         for (int i = 0; i < grid.GetLength(0); i++)
@@ -190,58 +170,100 @@ public class GridMapGenerator : MonoBehaviour
                 if (grid[i, j] == 0) continue;
 
                 Vector3 position = new Vector3(j * gridSpacing, 0, -i * gridSpacing);
+                Vector2Int gridPos = new Vector2Int(j, i);
+
                 if (IntToObj.ContainsKey(grid[i, j]))
                 {
-                    GameObject gridObject = Instantiate(IntToObj[grid[i, j]], position, Quaternion.identity, this.transform);
+                    GridType type = GetNeedGridType(grid[i, j]);
+                    grids.Add(gridPos, type);
 
-                    GridPostCard postCard = gridObject.GetComponent<GridPostCard>();
-                    if (postCard != null)
-                    {
-                        postCard.Setup(new Vector2Int(j, i), grid[i, j]);
-                    }
-                    else
-                    {
-                        Debug.LogWarning($"GridPostCard script missing on {gridObject.name}");
-                    }
+                    GameObject gridObject = Instantiate(IntToObj[grid[i, j]], position, Quaternion.identity, this.transform);
+                    tileInstances.Add(gridPos, gridObject);
+                }
+            }
+        }
+
+        List<Vector2Int> availablePositions = new List<Vector2Int>(grids.Keys);
+        while (selectedPositions.Count < CoinNumber && availablePositions.Count > 0)
+        {
+            int index = UnityEngine.Random.Range(0, availablePositions.Count);
+            Vector2Int pos = availablePositions[index];
+            selectedPositions.Add(pos);
+            availablePositions.RemoveAt(index);
+        }
+
+        foreach (var pos in selectedPositions)
+        {
+            GameObject parentTile = tileInstances[pos];
+            Vector3 coinPosition = parentTile.transform.position + Vector3.up * 0.5f;
+            GameObject coin = Instantiate(CoinPrefab, coinPosition, Quaternion.identity, parentTile.transform);
+            coin.name = "Coin";
+        }
+
+        Debug.Log("金币已成功生成！");
+    }
+
+    public bool HasTileAtPosition(Vector2Int pos)
+    {
+        if (grid == null) return false;
+        int height = grid.GetLength(0);
+        int width = grid.GetLength(1);
+        if (pos.x < 0 || pos.x >= width || pos.y < 0 || pos.y >= height)
+            return false;
+        return grid[pos.y, pos.x] != 0;
+    }
+
+    public void CheckAndCollectCoin(Vector2Int pos)
+    {
+        if (selectedPositions.Contains(pos))
+        {
+            GameObject tile;
+            if (tileInstances.TryGetValue(pos, out tile))
+            {
+                Transform coin = tile.transform.Find("Coin");
+                if (coin != null)
+                {
+                    Destroy(coin.gameObject);
+                    processManager.ChangeCoinsNumber(1);
+                    selectedPositions.Remove(pos);
+                    Debug.Log("金币被拾取！");
                 }
             }
         }
     }
-    public bool HasTileAtPosition(Vector2Int pos)
-    {
-        if (grid == null) return false;
 
-        int height = grid.GetLength(0);
-        int width = grid.GetLength(1);
-
-        if (pos.x < 0 || pos.x >= width || pos.y < 0 || pos.y >= height)
-            return false;
-
-        return grid[pos.y, pos.x] != 0; // 注意：grid[y, x] 存储顺序
-    }
     int GetNeedCreateID(GridType type)
     {
         switch (type)
         {
-            case GridType.Native:
-                return 1;
-            case GridType.HolyMother:
-                return 2;
-            case GridType.Partial:
-                return 3;
-            case GridType.Devoted:
-                return 4;
-            case GridType.Coin:
-                return 5;
-            case GridType.Mechanism_1:
-                return 6;
-            case GridType.Mechanism_2:
-                return 7;
-            case GridType.Mechanism_3:
-                return 8;
+            case GridType.Native: return 1;
+            case GridType.HolyMother: return 2;
+            case GridType.Partial: return 3;
+            case GridType.Devoted: return 4;
+            case GridType.Coin: return 5;
+            case GridType.Mechanism_1: return 6;
+            case GridType.Mechanism_2: return 7;
+            case GridType.Mechanism_3: return 8;
             default: return 0;
         }
     }
+
+    GridType GetNeedGridType(int type)
+    {
+        switch (type)
+        {
+            case 1: return GridType.Native;
+            case 2: return GridType.HolyMother;
+            case 3: return GridType.Partial;
+            case 4: return GridType.Devoted;
+            case 5: return GridType.Coin;
+            case 6: return GridType.Mechanism_1;
+            case 7: return GridType.Mechanism_2;
+            case 8: return GridType.Mechanism_3;
+            default: return GridType.Native;
+        }
+    }
+
     void PrintGrid()
     {
         string output = "";
@@ -255,7 +277,7 @@ public class GridMapGenerator : MonoBehaviour
         }
         Debug.Log(output);
     }
-    //TODO: 地块生成完成后调用该函数，改变游戏状态
+
     void OnGenerateComplete()
     {
         processManager.changeState(nextState, ProcessState.None);

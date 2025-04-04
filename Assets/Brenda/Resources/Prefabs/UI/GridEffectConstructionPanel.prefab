@@ -1787,7 +1787,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 7034655446893833188}
         m_TargetAssemblyTypeName: GridEffectCS, Assembly-CSharp
-        m_MethodName: Buy1
+        m_MethodName: Buy3
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2000,7 +2000,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 7034655446893833188}
         m_TargetAssemblyTypeName: GridEffectCS, Assembly-CSharp
-        m_MethodName: Buy1
+        m_MethodName: Buy2
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2180,11 +2180,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   processManager: {fileID: 0}
-  NextPanel: {fileID: 0}
-  updateMoneyText: {fileID: 8380600048501176293}
-  buy1Text: {fileID: 5450779540458219508}
-  buy2Text: {fileID: 4453460396180797459}
-  buy3Text: {fileID: 5076982196032124239}
+  GridImageList:
+  - {fileID: 1087608841532855441}
+  - {fileID: 3295688779014349533}
+  - {fileID: 1931238166978703204}
+  ButtonImageList:
+  - {fileID: 6693505659837152429}
+  - {fileID: 4133156523008715261}
+  - {fileID: 6567978681300823473}
+  GridTypeTextList:
+  - {fileID: 2435552347965670736}
+  - {fileID: 1398684079737203124}
+  - {fileID: 4139043725805189520}
+  GridMoneyCostTextList:
+  - {fileID: 5450779540458219508}
+  - {fileID: 4453460396180797459}
+  - {fileID: 5076982196032124239}
+  BuyImg: {fileID: -1399381707, guid: 1f607359977153b458f2105423357cc8, type: 3}
+  QiangHuaImg: {fileID: -1399381707, guid: 23a43d1f68f41b444aad9d3d2484c589, type: 3}
+  ShuaXinMoneyCostText: {fileID: 8380600048501176293}
 --- !u!1 &7497406115985330114
 GameObject:
   m_ObjectHideFlags: 0
