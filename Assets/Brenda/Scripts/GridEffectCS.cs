@@ -200,7 +200,6 @@ public class GridEffectCS : MonoBehaviour
             GridBase gridBase = new GridBase(gridType, true, EffectChange(TempGrids[ButtonID].CurrentEffect), 0.15f);
             total += 0.15f;
             GridManager.AllActiveGrids.Add(gridType, gridBase);
-            TempGrids[ButtonID].N++;
             if (TempGrids[ButtonID].Name == "Mechanism_3")
             {
                 TempGrids[ButtonID].Cost = 5 * TempGrids[ButtonID].N + 5;
@@ -213,7 +212,6 @@ public class GridEffectCS : MonoBehaviour
         }
         else
         {
-            TempGrids[ButtonID].N++;
             if (TempGrids[ButtonID].Name == "Mechanism_3")
             {
                 if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
