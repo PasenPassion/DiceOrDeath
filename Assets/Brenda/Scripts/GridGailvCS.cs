@@ -7,14 +7,14 @@ using UnityEngine.UI;
 
 public class GridGailvCS : MonoBehaviour
 {
-    public GameObject GridsGenerator;
+    GameObject GridsGenerator;
     GameObject ChooseOne;
     Transform ImgParent;
     Dictionary<GridType, GameObject> NeedCreateObj = new Dictionary<GridType, GameObject>();
     List<GameObject> CreateObj = new List<GameObject>();
     Dictionary<GameObject, GridBase> ObjectToGridMap = new Dictionary<GameObject, GridBase>();
     [SerializeField] private int JianGe;
-    [SerializeField] private float fillAnimationDuration = 1f;
+    private float fillAnimationDuration = 1f;
 
     void Start()
     {
@@ -27,7 +27,9 @@ public class GridGailvCS : MonoBehaviour
         NeedCreateObj.Add(GridType.Mechanism_2, Resources.Load<GameObject>("Prefabs/Img/Mechanism_2Img"));
         NeedCreateObj.Add(GridType.Mechanism_3, Resources.Load<GameObject>("Prefabs/Img/Mechanism_3Img"));
         ImgParent = transform.Find("Imgs");
+        GridsGenerator = Resources.Load<GameObject>("Prefabs/GridsGenerator");
         Create();
+        Choose();
     }
 
     float Compute(int count, int i)
@@ -114,7 +116,11 @@ public class GridGailvCS : MonoBehaviour
             }
         }
     }
-
+    void Choose()
+    {
+        int a = UnityEngine.Random.Range(0, CreateObj.Count);
+        ChooseOne = CreateObj[a];
+    }
     public void Decrease()
     {
         if (ChooseOne != null)
@@ -171,37 +177,14 @@ public class GridGailvCS : MonoBehaviour
         }
     }
 
-    void DetectClick()
-    {
-        PointerEventData eventData = new PointerEventData(EventSystem.current)
-        {
-            position = Input.mousePosition
-        };
-
-        List<RaycastResult> results = new List<RaycastResult>();
-        EventSystem.current.RaycastAll(eventData, results);
-
-        foreach (RaycastResult result in results)
-        {
-            if (CreateObj.Contains(result.gameObject))
-            {
-                ChooseOne = result.gameObject;
-                break;
-            }
-        }
-    }
-
     public void Exit()
     {
-        GridsGenerator.SetActive(true);
+        Instantiate(GridsGenerator);
         this.gameObject.SetActive(false);
     }
 
     void Update()
     {
-        if (Input.GetMouseButtonDown(0))
-        {
-            DetectClick();
-        }
+       
     }
 }
