@@ -171,15 +171,6 @@ public class MapGenerator : MonoBehaviour
                 {
                     GameObject gridObject = Instantiate(IntToObj[map[i, j]], position, Quaternion.identity);
 
-                    GridPostCard postCard = gridObject.GetComponent<GridPostCard>();
-                    if (postCard != null)
-                    {
-                        postCard.Setup(new Vector2Int(j, i), map[i, j]);
-                    }
-                    else
-                    {
-                        Debug.LogWarning($"GridPostCard script missing on {gridObject.name}");
-                    }
                 }
             }
         }

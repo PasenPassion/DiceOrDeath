@@ -2995,6 +2995,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf405099073f11b4d82fe9f9642fc4de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  CoinPrefab: {fileID: 6716816084630943485, guid: 640edaff335ec984b8aa0d1ec85e33e0, type: 3}
 --- !u!4 &826958084
 Transform:
   m_ObjectHideFlags: 0
@@ -3718,9 +3719,9 @@ MonoBehaviour:
   gridEffectCS: {fileID: 0}
   gridProbabilityCS: {fileID: 0}
   GridsGenerator: {fileID: 5788106505054990971, guid: edc40fefae8d5b04fad2bc74e2673b02, type: 3}
-  gridMapGenerator: {fileID: 0}
+  gridMapGenerator: {fileID: 826958083}
   maxMoveTimes: 21
-  coins: 10
+  coins: 1000
 --- !u!1 &1010216938
 GameObject:
   m_ObjectHideFlags: 0

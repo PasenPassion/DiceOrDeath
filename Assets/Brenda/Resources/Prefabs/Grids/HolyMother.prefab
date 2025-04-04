@@ -325,7 +325,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: b4e6e287c3cb2824ba5b36834f296e54, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6dd9fccd0749a984b8c7b31d8fdfa022, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -513,7 +513,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6038661616173356378}
-  - component: {fileID: -6080650837841754333}
   m_Layer: 0
   m_Name: HolyMother
   m_TagString: Untagged
@@ -542,15 +541,3 @@ Transform:
   - {fileID: 1670384769316745894}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-6080650837841754333
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7602336588581181111}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a406cb553f413f48b4f654dc88ed82d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7992901163411007390}
   m_Layer: 5
   m_Name: Mechanism_3Img
-  m_TagString: GridGaiLv
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

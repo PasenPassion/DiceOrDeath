@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2793675239864895655}
   m_Layer: 5
   m_Name: NativeGailvImg
-  m_TagString: GridGaiLv
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

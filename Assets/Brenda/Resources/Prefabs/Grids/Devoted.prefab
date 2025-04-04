@@ -493,7 +493,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: da6bb49a57f6262419c87b5cca41c122, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3c4103faef0d3fe4f97a1bed135aac04, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -513,7 +513,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2375368364971238349}
-  - component: {fileID: 9059231691995491528}
   m_Layer: 0
   m_Name: Devoted
   m_TagString: Untagged
@@ -542,15 +541,3 @@ Transform:
   - {fileID: 7496790766656978155}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &9059231691995491528
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7526970984917305271}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a406cb553f413f48b4f654dc88ed82d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

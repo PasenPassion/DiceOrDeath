@@ -93,7 +93,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2162708384247943571}
-  - component: {fileID: -7727907601802577300}
   m_Layer: 0
   m_Name: Coin
   m_TagString: Untagged
@@ -122,18 +121,6 @@ Transform:
   - {fileID: 7578760512844864893}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-7727907601802577300
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2022019984751245120}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a406cb553f413f48b4f654dc88ed82d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2621859811984406198
 GameObject:
   m_ObjectHideFlags: 0
@@ -543,7 +530,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 925edf85b1d5d224b919834618cc41a3, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 39e9dfc8ec292fa4d952de3b96a8d45e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
