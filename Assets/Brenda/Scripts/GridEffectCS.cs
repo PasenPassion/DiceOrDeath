@@ -32,8 +32,8 @@ public class GridEffectCS : MonoBehaviour
     List<Grids> AllGrids = new List<Grids>();
     public List<Grids> BuyGrids = new List<Grids>();
     List<Image> XianShiImageList = new List<Image>();
+    List<Image> ButtonList = new List<Image>();
     List<TextMeshProUGUI> XianShiTextList = new List<TextMeshProUGUI>();
-    List<TextMeshProUGUI> ButtonList = new List<TextMeshProUGUI>();
     List<string> NativeGridsEffect = new List<string>() { "NativeGridsEffect" };
     List<string> HolyMotherGridsEffect = new List<string>() { "HolyMotherGridsEffect" };
     List<string> PartialGridsEffect = new List<string>() { "PartialOddAdd", "PartialEvenAdd" };
@@ -53,15 +53,17 @@ public class GridEffectCS : MonoBehaviour
     Image GridImage1;
     Image GridImage2;
     Image GridImage3;
+    Image BuyImg;
+    Image QiangHuaImg;
     TextMeshProUGUI GridText1;
     TextMeshProUGUI GridText2;
     TextMeshProUGUI GridText3;
     TextMeshProUGUI GridEffectText1;
     TextMeshProUGUI GridEffectText2;
     TextMeshProUGUI GridEffectText3;
-    TextMeshProUGUI ButtonText1;
-    TextMeshProUGUI ButtonText2;
-    TextMeshProUGUI ButtonText3;
+    Image button1Image;
+    Image button2Image;
+    Image button3Image;
     int ShuaXinCount=-1;
     int ShuaXinCost;
     bool isStart=true;      //TODO：给流程管理器的isStart，代表第一次初始构筑
@@ -84,24 +86,26 @@ public class GridEffectCS : MonoBehaviour
         AllGrids.Add(Mechanism_1Grids);
         AllGrids.Add(Mechanism_2Grids);
         AllGrids.Add(Mechanism_3Grids);
-        GridImage1 = transform.Find("Grid1/Grid1Image").gameObject.GetComponent<Image>();
-        GridImage2 = transform.Find("Grid2/Grid2Image").gameObject.GetComponent<Image>();
-        GridImage3 = transform.Find("Grid3/Grid3Image").gameObject.GetComponent<Image>();
-        GridText1 = transform.Find("Grid1/Grid1Text").gameObject.GetComponent<TextMeshProUGUI>();
-        GridText2 = transform.Find("Grid2/Grid2Text").gameObject.GetComponent<TextMeshProUGUI>();
-        GridText3 = transform.Find("Grid3/Grid3Text").gameObject.GetComponent<TextMeshProUGUI>();
-        ButtonText1 = transform.Find("Button1/Button1Text").gameObject.GetComponent<TextMeshProUGUI>();
-        ButtonText2 = transform.Find("Button2/Button2Text").gameObject.GetComponent<TextMeshProUGUI>();
-        ButtonText3 = transform.Find("Button3/Button3Text").gameObject.GetComponent<TextMeshProUGUI>();
+        GridImage1 = transform.Find("GridPanel1/GridImage").gameObject.GetComponent<Image>();
+        GridImage2 = transform.Find("GridPanel2/GridImage").gameObject.GetComponent<Image>();
+        GridImage3 = transform.Find("GridPanel3/GridImage").gameObject.GetComponent<Image>();
+        button1Image = transform.Find("GridPanel1/BuyButton").gameObject.GetComponent<Image>();
+        button2Image = transform.Find("GridPanel2/BuyButton").gameObject.GetComponent<Image>();
+        button3Image = transform.Find("GridPanel3/BuyButton").gameObject.GetComponent<Image>();
+        BuyImg = Resources.Load<Image>("Arts/Buy");
+        QiangHuaImg = Resources.Load<Image>("Arts/Qianghua");
+        GridText1 = transform.Find("GridPanel1/GridTypeText").gameObject.GetComponent<TextMeshProUGUI>();
+        GridText2 = transform.Find("GridPanel2/GridTypeText").gameObject.GetComponent<TextMeshProUGUI>();
+        GridText3 = transform.Find("GridPanel3/GridTypeText").gameObject.GetComponent<TextMeshProUGUI>();
         XianShiImageList.Add(GridImage1);
         XianShiImageList.Add(GridImage2);
         XianShiImageList.Add(GridImage3);
         XianShiTextList.Add(GridText1);
         XianShiTextList.Add(GridText2);
         XianShiTextList.Add(GridText3);
-        ButtonList.Add(ButtonText1);
-        ButtonList.Add(ButtonText2);
-        ButtonList.Add(ButtonText3);
+        ButtonList.Add(button1Image);
+        ButtonList.Add(button2Image);
+        ButtonList.Add(button3Image);
         GridBase.NativeGrid = new GridBase(GridType.Native, true, GridEffectType.None, 1);
         GridManager.AllActiveGrids.Add(GridType.Native, GridBase.NativeGrid);
         Create();
@@ -125,11 +129,11 @@ public class GridEffectCS : MonoBehaviour
             {
                 int a = Random.Range(0, TempGrids[i].Effect.Count);
                 TempGrids[i].CurrentEffect = TempGrids[i].Effect[a];
-                ButtonList[i].text = "Buy";
+                ButtonList[i]=BuyImg;
             }
             else
             {
-                ButtonList[i].text = "Qianghua";
+                ButtonList[i]=QiangHuaImg;
             }
             XianShiTextList[i].text = TempGrids[i].CurrentEffect;
         }
@@ -192,8 +196,7 @@ public class GridEffectCS : MonoBehaviour
     }
     void Buy(int ButtonID)
     {
-        ButtonList[ButtonID].text = "Qianghua";
-
+        ButtonList[ButtonID] = QiangHuaImg;
         if (!TempGrids[ButtonID].IsBuy)
         {
             GridType gridType = Change(TempGrids[ButtonID].Name);

@@ -15,6 +15,12 @@ public class GridMapGenerator : MonoBehaviour
         new Vector2Int(3,3), new Vector2Int(3,4),new Vector2Int(2,4),new Vector2Int(2,3)
     };
     List<Vector2Int> occupiedPositions = new List<Vector2Int>();
+    public static GridMapGenerator Instance;
+
+    void Awake()
+    {
+        Instance = this;
+    }
     void Start()
     {
         LoadPrefabs();
@@ -40,24 +46,24 @@ public class GridMapGenerator : MonoBehaviour
     }
     void GenerateMap()
     {
-        ySteps = UnityEngine.Random.Range(11, 14);
+        ySteps = UnityEngine.Random.Range(10, 12);
         xSteps = targetSteps - ySteps;
         grid = new int[ySteps + 1, xSteps + 1]; // 确保不会越界
 
         Vector2Int finalStartPos = new Vector2Int(0, 0);
-
-        // **放置最后一个矩形**
-        if (isFirstTime)
-        {
-            Vector2Int rectSize = rectSizes[UnityEngine.Random.Range(0, rectSizes.Count)];
-            finalStartPos = new Vector2Int(ySteps - rectSize.y+1, xSteps - rectSize.x+1);
-            FillRectangle(finalStartPos, rectSize);
-            isFirstTime = false;
-        }
         Vector2Int startPos = new Vector2Int(0, 0);
         Vector2Int endPos = startPos;
+        if (isFirstTime)
+        {
+            Vector2Int rectSize = new Vector2Int(2,2);
+            endPos = new Vector2Int(xSteps, ySteps);
+            finalStartPos = new Vector2Int( xSteps - rectSize.x+1, ySteps - rectSize.y + 1);
+            FillRectangle(finalStartPos, endPos);
+            isFirstTime = false;
+        }
 
-        while (endPos.x < finalStartPos.x || endPos.y < finalStartPos.y)
+        endPos = startPos;
+        while (endPos.x < finalStartPos.x &&endPos.y < finalStartPos.y)
         {
             Vector2Int rectSize = rectSizes[UnityEngine.Random.Range(0, rectSizes.Count)];
 
@@ -65,36 +71,59 @@ public class GridMapGenerator : MonoBehaviour
             endPos = new Vector2Int(startPos.y + rectSize.y-1, startPos.x + rectSize.x-1);
             endPos.y = Mathf.Min(endPos.y, ySteps);
             endPos.x = Mathf.Min(endPos.x, xSteps);
-
             FillRectangle(startPos, endPos);
 
             // **更新下一块矩形的起点**
             startPos = FindNextPosition(startPos, endPos);
-
         }
+        if(endPos.x >= finalStartPos.x && endPos.y < finalStartPos.y)
+        {
+            startPos=endPos;
+            if (endPos.x < xSteps) {
+                endPos.x += 1;
+            }
+            else
+            {
+                endPos.x = xSteps; 
+            }
+            endPos.y = finalStartPos.y;
+            FillRectangle(startPos, endPos);
+        }
+        else if (endPos.x < finalStartPos.x && endPos.y >= finalStartPos.y)
+        {
+            startPos = endPos;
+            if (endPos.y < ySteps)
+            {
+                endPos.y += 1;
+            }
+            else
+            {
+                endPos.y = ySteps;
+            }
+            endPos.x = finalStartPos.x;
+            FillRectangle(startPos, endPos);
+        }
+        
     }
-
-    // **寻找下一个矩形的起点**
-    Vector2Int FindNextPosition(Vector2Int currentPos, Vector2Int endPos)
+   
+    Vector2Int FindNextPosition(Vector2Int startPos, Vector2Int endPos)
     {
-        int newX = UnityEngine.Random.Range(currentPos.x, endPos.x);
-        int newY = UnityEngine.Random.Range(currentPos.y+1, endPos.y);
-        return new Vector2Int(newY,newX);
+        int newX = UnityEngine.Random.Range(startPos.x+1, endPos.x+1);
+        int newY = UnityEngine.Random.Range(startPos.y+1, endPos.y+1);
+        return new Vector2Int(newX,newY);
     }
 
     // **填充矩形**
-    void FillRectangle(Vector2Int start, Vector2Int size)
+    void FillRectangle(Vector2Int start, Vector2Int endPos)
     {
-        for (int i = 0; i < size.x; i++)
+        for (int i = start.x; i <= endPos.x; i++)
         {
-            for (int j = 0; j < size.y; j++)
+            for (int j = start.y; j <= endPos.y; j++)
             {
-                int x = start.x + i;
-                int y = start.y + j;
-
-                    grid[x, y] = 1;
+                grid[j, i] = 1; // 确保按照[y, x]的顺序填充
             }
         }
+
     }
     void InitializeMapData()
     {
@@ -155,7 +184,7 @@ public class GridMapGenerator : MonoBehaviour
                 Vector3 position = new Vector3(j * gridSpacing, 0, -i * gridSpacing);
                 if (IntToObj.ContainsKey(grid[i, j]))
                 {
-                    GameObject gridObject = Instantiate(IntToObj[grid[i, j]], position, Quaternion.identity);
+                    GameObject gridObject = Instantiate(IntToObj[grid[i, j]], position, Quaternion.identity,this.transform);
 
                     GridPostCard postCard = gridObject.GetComponent<GridPostCard>();
                     if (postCard != null)
@@ -169,6 +198,18 @@ public class GridMapGenerator : MonoBehaviour
                 }
             }
         }
+    }
+    public bool HasTileAtPosition(Vector2Int pos)
+    {
+        if (grid == null) return false;
+
+        int height = grid.GetLength(0);
+        int width = grid.GetLength(1);
+
+        if (pos.x < 0 || pos.x >= width || pos.y < 0 || pos.y >= height)
+            return false;
+
+        return grid[pos.y, pos.x] != 0; // 注意：grid[y, x] 存储顺序
     }
     int GetNeedCreateID(GridType type)
     {
