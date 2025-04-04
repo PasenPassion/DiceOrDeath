@@ -1,0 +1,178 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public enum DiceEffectType
+{
+    ChangePoint,
+    Coexist,
+    Upgrade
+}
+public enum DiceEffect
+{
+    ChangePoint1,
+    ChangePoint2,
+    ChangePoint3,
+    ChangePoint4,
+    Coexist1,
+    Coexist2,
+    Coexist3,
+    Coexist4,
+    ScoreMultiply2,
+    PointAdd2,
+    GridAdd40,
+    CoinAdd2,
+    NextMultiply3
+}
+#region 不同类型的骰子效果
+public enum ChangePointType
+{
+    ChangePoint1,
+    ChangePoint2,
+    ChangePoint3,
+    ChangePoint4,
+}
+public enum CoexistType
+{
+    Coexist1,
+    Coexist2,
+    Coexist3,
+    Coexist4,
+}
+public enum UpgradeType
+{
+    ScoreMultiply2,
+    PointAdd2,
+    GridAdd40,
+    CoinAdd2,
+    NextMultiply3
+}
+
+#endregion
+public class DiceConstructionSystem : MonoBehaviour
+{
+    ProcessManager processManager;
+    DiceManager diceManager;
+
+    public Transform diceParent;
+    public Transform effectParent;
+    public TextMeshProUGUI updateMoneyText;
+    public Button updateButton;
+
+    public List<Sprite> effectSprite;
+    List<int> changePointIndexList = new List<int>() { 0, 1, 2, 3 };
+    List<int> coexistIndexList = new List<int>() { 4, 5, 6, 7 };
+    List<int> upgradeIndexList = new List<int>() { 8, 9, 10, 11, 12 };
+
+    public TextAsset effectDescriptionText;
+    Dictionary<DiceEffect, string> effectDescription = new Dictionary<DiceEffect, string>();
+    List<EffectCard> randomEffectTypeList = new();
+    int updateTimes = 0;
+    ProcessState nextProcessState;
+    void Start()
+    {
+        processManager = FindObjectOfType<ProcessManager>();
+        diceManager = FindObjectOfType<DiceManager>();
+
+        foreach (Transform child in effectParent)
+        {
+            EffectCard effectCard = child.GetComponent<EffectCard>();
+            if (effectCard != null)
+            {
+                randomEffectTypeList.Add(effectCard);
+            }
+        }
+
+        //读取效果描述文本，存入字典
+        foreach (string line in effectDescriptionText.text.Split('\n'))
+        {
+            string[] effectInfo = line.Split('|');
+            if (effectInfo.Length == 2)
+            {
+                DiceEffect effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), effectInfo[0]);
+                string description = effectInfo[1];
+                effectDescription.Add(effect, description);
+            }
+        }
+
+        GetRandomEffect();
+        int update_spendMoney = updateTimes * 2 + 4;
+        //设置刷新按钮可交互性
+        if (!processManager.isEnoughCoins(update_spendMoney))
+        {
+            updateButton.interactable = false;
+        }
+        else
+        {
+            updateButton.interactable = true;
+        }
+    }
+    public void IdentifyNextProcess(ProcessState state)
+    {
+        nextProcessState = state;
+    }
+    public void UpdateEffect()
+    {
+        int spendMoney = updateTimes * 2 + 4;
+        //先看钱够不够
+        if (!processManager.isEnoughCoins(spendMoney))
+        {
+            return;
+        }
+        processManager.ChangeCoinsNumber(-spendMoney);
+        updateTimes++;
+
+        //下次刷新需要花费的钱
+        spendMoney = updateTimes * 2 + 4;
+        //设置刷新按钮可交互性
+        if (!processManager.isEnoughCoins(spendMoney))
+        {
+            updateButton.interactable = false;
+        }
+
+        string moneyStr = spendMoney.ToString();
+        string moneytext = "<sprite=10>";
+        foreach (char c in moneyStr)
+        {
+            moneytext = moneytext + "<sprite=" + c + ">";
+
+        }
+        updateMoneyText.text = moneytext;
+        GetRandomEffect();
+
+    }
+    void GetRandomEffect()
+    {
+        List<int> temp = new List<int>();
+        for (int i = 0; i < System.Enum.GetValues(typeof(DiceEffect)).Length; i++)
+        {
+            temp.Add(i);
+        }
+
+        for (int i = 0; i < 3; i++)
+        {
+            int effectIndex = temp[Random.Range(0, temp.Count)];
+            //TODO: 添加效果对应的sprite
+            //effectParent.GetChild(i).GetComponent<Image>().sprite = effectSprite[effectIndex];
+            DiceEffect effect = (DiceEffect)effectIndex;
+            randomEffectTypeList[i].effect = effect;
+            randomEffectTypeList[i].effectType =
+                changePointIndexList.Contains(effectIndex) ? DiceEffectType.ChangePoint :
+                coexistIndexList.Contains(effectIndex) ? DiceEffectType.Coexist : DiceEffectType.Upgrade;
+            randomEffectTypeList[i].description = effectDescription[effect];
+            temp.Remove(effectIndex);
+
+        }
+        //TODO: 骰子构筑概率改变
+
+    }
+    public void closePanel()
+    {
+        AudioManager.Instance.PlaySfx("click");
+        gameObject.SetActive(false);
+        Debug.Log(nextProcessState);
+        processManager.changeState(nextProcessState, ProcessState.GenerateMap);
+    }
+}

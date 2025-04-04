@@ -102,7 +102,8 @@ MonoBehaviour:
   index: 0
   points: 
   addMode: 0
-  isUpgraded: 0
+  seal: 0
+  material: 0
 --- !u!65 &2586827037270109631
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -226,7 +227,8 @@ MonoBehaviour:
   index: 0
   points: 
   addMode: 0
-  isUpgraded: 0
+  seal: 0
+  material: 0
 --- !u!65 &8681415885016423930
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -280,10 +282,10 @@ Transform:
   m_Children:
   - {fileID: 7004788441048105426}
   - {fileID: 8612765587923777412}
-  - {fileID: 4350940380204671049}
-  - {fileID: 5897680985785856515}
   - {fileID: 1143959934366026628}
   - {fileID: 115447357569877572}
+  - {fileID: 4350940380204671049}
+  - {fileID: 5897680985785856515}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &1508281361077880602
@@ -409,7 +411,8 @@ MonoBehaviour:
   index: 0
   points: 
   addMode: 0
-  isUpgraded: 0
+  seal: 0
+  material: 0
 --- !u!65 &6900975246780039829
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -533,7 +536,8 @@ MonoBehaviour:
   index: 0
   points: 
   addMode: 0
-  isUpgraded: 0
+  seal: 0
+  material: 0
 --- !u!65 &481417631924408035
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -657,7 +661,8 @@ MonoBehaviour:
   index: 0
   points: 
   addMode: 0
-  isUpgraded: 0
+  seal: 0
+  material: 0
 --- !u!65 &4685656488781281226
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -781,7 +786,8 @@ MonoBehaviour:
   index: 0
   points: 
   addMode: 0
-  isUpgraded: 0
+  seal: 0
+  material: 0
 --- !u!65 &3973353074570468610
 BoxCollider:
   m_ObjectHideFlags: 0

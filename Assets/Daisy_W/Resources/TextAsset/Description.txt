@@ -1,0 +1,13 @@
+ChangePoint1|将所选面更改为1点
+ChangePoint2|将所选面更改为2点
+ChangePoint3|将所选面更改为3点
+ChangePoint4|将所选面更改为4点
+Coexist1|将1点与所选面合并
+Coexist2|将2点与所选面合并
+Coexist3|将3点与所选面合并
+Coexist4|将4点与所选面合并
+ScoreMultiply2|该面得分*2
+PointAdd2|该面计分时点数底数+2
+GridAdd40|得分时该面接触的地块底分+40
+CoinAdd2|该面得分时金币+2
+NextMultiply3|着地时使下一面得分*3

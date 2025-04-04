@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Brenda/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Daisy_W/Scenes/Start.unity
+    guid: 1511218a541d6bb45aa3b1dfb5f79ee5
+  - enabled: 1
+    path: Assets/Daisy_W/Scenes/Demo.unity
+    guid: 0183f23d443ea8d469f74c3710ace53f
   m_configObjects: {}
