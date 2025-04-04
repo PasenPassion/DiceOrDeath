@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using EasyTransition;
+using Unity.VisualScripting;
 
 //结算达标后先进入新关卡，在进入新关卡后出现构筑界面
 public enum ProcessState
@@ -45,6 +46,10 @@ public class ProcessManager : MonoBehaviour
     public GridEffectCS gridEffectCS;
     [Header("格子概率构筑系统")]
     public GridGailvCS gridProbabilityCS;
+    [Header("地图生成器")]
+    public GameObject GridsGenerator;
+    [Header("游戏地图类")]
+    public GridMapGenerator gridMapGenerator;
 
     [Header("玩家可移动步数")]
     public int maxMoveTimes = 21;
@@ -71,10 +76,8 @@ public class ProcessManager : MonoBehaviour
         diceManager = FindObjectOfType<DiceManager>();
         gridManager = FindObjectOfType<GridManager>();
 
-        //TODO:游戏刚开始显示格子效果构筑窗口
         if (isNewGame)
-            //changeState(ProcessState.GridEffectConstruction, ProcessState.GridProbabilityConstruction);
-            changeState(ProcessState.DiceConstruction, ProcessState.GameStart);
+            changeState(ProcessState.GridEffectConstruction, ProcessState.GridProbabilityConstruction);
     }
     public void changeState(ProcessState state, ProcessState nextState)
     {
@@ -84,13 +87,13 @@ public class ProcessManager : MonoBehaviour
                 DisplayGridEffectConstructionWindow(nextState);
                 break;
             case ProcessState.GridProbabilityConstruction:
-                DisplayGridProbabilityConstructionWindow();
+                DisplayGridProbabilityConstructionWindow(nextState);
                 break;
             case ProcessState.DiceConstruction:
                 DisplayDiceConstructionWindow(nextState);
                 break;
             case ProcessState.GenerateMap:
-                GenerateMap();
+                GenerateMap(nextState);
                 break;
             case ProcessState.GameStart:
                 GameStart();
@@ -114,16 +117,16 @@ public class ProcessManager : MonoBehaviour
     {
         processState = ProcessState.GridEffectConstruction;
         gridEffectCS.gameObject.SetActive(true);
-
+        gridEffectCS.IdentifyNextProcess(nextState);
     }
     /// <summary>
     /// 显示格子概率构筑窗口
     /// </summary>
-    void DisplayGridProbabilityConstructionWindow()
+    void DisplayGridProbabilityConstructionWindow(ProcessState nextState)
     {
         processState = ProcessState.GridProbabilityConstruction;
         gridProbabilityCS.gameObject.SetActive(true);
-
+        gridProbabilityCS.IdentifyNextProcess(nextState);
     }
     /// <summary>
     /// 显示骰子构筑窗口
@@ -134,11 +137,10 @@ public class ProcessManager : MonoBehaviour
         diceConstructionSystem.gameObject.SetActive(true);
         diceConstructionSystem.IdentifyNextProcess(nextState);
     }
-    void GenerateMap()
+    void GenerateMap(ProcessState nextState)
     {
         processState = ProcessState.GenerateMap;
-        //TODO:生成地图
-        //changeState(ProcessState.GameStart, ProcessState.None);
+        gridMapGenerator.StartGenerate(nextState);
     }
     void GameStart()
     {
@@ -195,13 +197,12 @@ public class ProcessManager : MonoBehaviour
         levelTargetScore += 100;
         currentScore = 0;
 
-        //TODO:获取所有构筑窗口并把它们全失活
         diceConstructionSystem = FindObjectOfType<DiceConstructionSystem>();
         diceConstructionSystem.gameObject.SetActive(false);
-        //gridEffectCS = FindObjectOfType<GridEffectCS>();
-        //gridEffectCS.gameObject.SetActive(false);
-        //gridProbabilityCS = FindObjectOfType<GridGailvCS>();
-        //gridProbabilityCS.gameObject.SetActive(false);
+        gridEffectCS = FindObjectOfType<GridEffectCS>();
+        gridEffectCS.gameObject.SetActive(false);
+        gridProbabilityCS = FindObjectOfType<GridGailvCS>();
+        gridProbabilityCS.gameObject.SetActive(false);
 
         //根据关卡数显示不同的构筑窗口（除第一关外后面每4关一循环）
         if (!isNewGame)

@@ -26,6 +26,8 @@ public class DiceManager : MonoBehaviour
     #region 变量
     [Header("进程管理属性")]
     public ProcessManager processManager;
+    [Header("地图类")]
+    public GridMapGenerator gridMapGenerator;
     [Header("效果计算脚本")]
     public EffectCalculation effectCalculation;
     [Header("剩余可移动步数")]
@@ -89,6 +91,7 @@ public class DiceManager : MonoBehaviour
     void Start()
     {
         processManager = ProcessManager.Instance;
+        gridMapGenerator = FindObjectOfType<GridMapGenerator>();
         effectCalculation = FindObjectOfType<EffectCalculation>();
 
     }
@@ -236,7 +239,6 @@ public class DiceManager : MonoBehaviour
             DisplayDiceBackOrNot(false);
             switch (CurrentInputType)
             {
-                //TODO:需要先判断能否移动
                 case InputType.FrontMove:
                     Move(Vector3.back);
                     CurrentInputType = InputType.None;
@@ -328,8 +330,8 @@ public class DiceManager : MonoBehaviour
     }
     void Move(Vector3 direction)
     {
-        //先判断是否可以移动
-        if (RemainingMoveSteps == 0)
+        Vector2Int targetPos = new Vector2Int(currentPos.x + (int)direction.x, currentPos.y - (int)direction.z);
+        if (RemainingMoveSteps == 0 || gridMapGenerator.HasTileAtPosition(targetPos))
         {
             return;
         }

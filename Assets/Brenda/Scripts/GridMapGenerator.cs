@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class GridMapGenerator : MonoBehaviour
 {
+    ProcessManager processManager;
+    ProcessState nextState;
+
     private int xSteps, ySteps;
     int targetSteps = 21; // 总步数
     private int[,] grid; // 地图网格
@@ -21,7 +24,11 @@ public class GridMapGenerator : MonoBehaviour
     {
         Instance = this;
     }
-    void Start()
+    private void Start()
+    {
+        processManager = FindObjectOfType<ProcessManager>();
+    }
+    public void StartGenerate(ProcessState nextState)
     {
         LoadPrefabs();
         GenerateMap();
@@ -55,20 +62,20 @@ public class GridMapGenerator : MonoBehaviour
         Vector2Int endPos = startPos;
         if (isFirstTime)
         {
-            Vector2Int rectSize = new Vector2Int(2,2);
+            Vector2Int rectSize = new Vector2Int(2, 2);
             endPos = new Vector2Int(xSteps, ySteps);
-            finalStartPos = new Vector2Int( xSteps - rectSize.x+1, ySteps - rectSize.y + 1);
+            finalStartPos = new Vector2Int(xSteps - rectSize.x + 1, ySteps - rectSize.y + 1);
             FillRectangle(finalStartPos, endPos);
             isFirstTime = false;
         }
 
         endPos = startPos;
-        while (endPos.x < finalStartPos.x &&endPos.y < finalStartPos.y)
+        while (endPos.x < finalStartPos.x && endPos.y < finalStartPos.y)
         {
             Vector2Int rectSize = rectSizes[UnityEngine.Random.Range(0, rectSizes.Count)];
 
             // **防止越界**
-            endPos = new Vector2Int(startPos.y + rectSize.y-1, startPos.x + rectSize.x-1);
+            endPos = new Vector2Int(startPos.y + rectSize.y - 1, startPos.x + rectSize.x - 1);
             endPos.y = Mathf.Min(endPos.y, ySteps);
             endPos.x = Mathf.Min(endPos.x, xSteps);
             FillRectangle(startPos, endPos);
@@ -76,15 +83,16 @@ public class GridMapGenerator : MonoBehaviour
             // **更新下一块矩形的起点**
             startPos = FindNextPosition(startPos, endPos);
         }
-        if(endPos.x >= finalStartPos.x && endPos.y < finalStartPos.y)
+        if (endPos.x >= finalStartPos.x && endPos.y < finalStartPos.y)
         {
-            startPos=endPos;
-            if (endPos.x < xSteps) {
+            startPos = endPos;
+            if (endPos.x < xSteps)
+            {
                 endPos.x += 1;
             }
             else
             {
-                endPos.x = xSteps; 
+                endPos.x = xSteps;
             }
             endPos.y = finalStartPos.y;
             FillRectangle(startPos, endPos);
@@ -103,14 +111,14 @@ public class GridMapGenerator : MonoBehaviour
             endPos.x = finalStartPos.x;
             FillRectangle(startPos, endPos);
         }
-        
+
     }
-   
+
     Vector2Int FindNextPosition(Vector2Int startPos, Vector2Int endPos)
     {
-        int newX = UnityEngine.Random.Range(startPos.x+1, endPos.x+1);
-        int newY = UnityEngine.Random.Range(startPos.y+1, endPos.y+1);
-        return new Vector2Int(newX,newY);
+        int newX = UnityEngine.Random.Range(startPos.x + 1, endPos.x + 1);
+        int newY = UnityEngine.Random.Range(startPos.y + 1, endPos.y + 1);
+        return new Vector2Int(newX, newY);
     }
 
     // **填充矩形**
@@ -161,7 +169,7 @@ public class GridMapGenerator : MonoBehaviour
 
     void ShuffleGridTypes()
     {
-       
+
         for (int i = occupiedPositions.Count - 1; i > 0; i--)
         {
             int j = UnityEngine.Random.Range(0, i + 1);
@@ -184,7 +192,7 @@ public class GridMapGenerator : MonoBehaviour
                 Vector3 position = new Vector3(j * gridSpacing, 0, -i * gridSpacing);
                 if (IntToObj.ContainsKey(grid[i, j]))
                 {
-                    GameObject gridObject = Instantiate(IntToObj[grid[i, j]], position, Quaternion.identity,this.transform);
+                    GameObject gridObject = Instantiate(IntToObj[grid[i, j]], position, Quaternion.identity, this.transform);
 
                     GridPostCard postCard = gridObject.GetComponent<GridPostCard>();
                     if (postCard != null)
@@ -246,5 +254,10 @@ public class GridMapGenerator : MonoBehaviour
             output += "\n";
         }
         Debug.Log(output);
+    }
+    //TODO: 地块生成完成后调用该函数，改变游戏状态
+    void OnGenerateComplete()
+    {
+        processManager.changeState(nextState, ProcessState.None);
     }
 }

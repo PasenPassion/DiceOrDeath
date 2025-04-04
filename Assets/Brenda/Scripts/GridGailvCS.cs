@@ -1,13 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class GridGailvCS : MonoBehaviour
 {
-    GameObject GridsGenerator;
+    public ProcessManager processManager;
+    ProcessState nextProcessState;
     GameObject ChooseOne;
     Transform ImgParent;
     Dictionary<GridType, GameObject> NeedCreateObj = new Dictionary<GridType, GameObject>();
@@ -16,8 +18,13 @@ public class GridGailvCS : MonoBehaviour
     [SerializeField] private int JianGe;
     private float fillAnimationDuration = 1f;
 
+    int clickCount = 1;
+    public TextMeshProUGUI IncreaseCostText;
+    public TextMeshProUGUI DecreaseCostText;
     void Start()
     {
+        processManager = FindObjectOfType<ProcessManager>();
+
         NeedCreateObj.Add(GridType.Native, Resources.Load<GameObject>("Prefabs/Img/NativeGailvImg"));
         NeedCreateObj.Add(GridType.HolyMother, Resources.Load<GameObject>("Prefabs/Img/HolyMotherGailvImg"));
         NeedCreateObj.Add(GridType.Partial, Resources.Load<GameObject>("Prefabs/Img/PartialGailvImg"));
@@ -27,11 +34,13 @@ public class GridGailvCS : MonoBehaviour
         NeedCreateObj.Add(GridType.Mechanism_2, Resources.Load<GameObject>("Prefabs/Img/Mechanism_2Img"));
         NeedCreateObj.Add(GridType.Mechanism_3, Resources.Load<GameObject>("Prefabs/Img/Mechanism_3Img"));
         ImgParent = transform.Find("Imgs");
-        GridsGenerator = Resources.Load<GameObject>("Prefabs/GridsGenerator");
         Create();
         Choose();
     }
-
+    public void IdentifyNextProcess(ProcessState state)
+    {
+        nextProcessState = state;
+    }
     float Compute(int count, int i)
     {
         float xOffset = 0;
@@ -125,7 +134,16 @@ public class GridGailvCS : MonoBehaviour
     {
         if (ChooseOne != null)
         {
+            int spendMoney = clickCount * 3 + 1;
+            if (!processManager.isEnoughCoins(spendMoney))
+            {
+                return;
+            }
+            processManager.ChangeCoinsNumber(-spendMoney);
+            clickCount++;
+            spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
             AdjustFillAmount(ChooseOne, ChooseOne.GetComponent<Image>().fillAmount - 0.04f);
+
         }
     }
 
@@ -133,10 +151,29 @@ public class GridGailvCS : MonoBehaviour
     {
         if (ChooseOne != null)
         {
+            int spendMoney = clickCount * 3 + 1;
+            if (!processManager.isEnoughCoins(spendMoney))
+            {
+                return;
+            }
+            processManager.ChangeCoinsNumber(-spendMoney);
+            clickCount++;
+            spendMoneyAndUpdateText(IncreaseCostText, spendMoney);
             AdjustFillAmount(ChooseOne, ChooseOne.GetComponent<Image>().fillAmount + 0.04f);
         }
     }
 
+    void spendMoneyAndUpdateText(TextMeshProUGUI text, int cost)
+    {
+        string moneyStr = cost.ToString();
+        string moneytext = "<sprite=10>";
+        foreach (char c in moneyStr)
+        {
+            moneytext = moneytext + "<sprite=" + c + ">";
+
+        }
+        text.text = moneytext;
+    }
     void AdjustFillAmount(GameObject target, float newAmount)
     {
         if (CreateObj.Count <= 1) return;
@@ -179,12 +216,9 @@ public class GridGailvCS : MonoBehaviour
 
     public void Exit()
     {
-        Instantiate(GridsGenerator);
-        this.gameObject.SetActive(false);
+        AudioManager.Instance.PlaySfx("click");
+        gameObject.SetActive(false);
+        processManager.changeState(nextProcessState, ProcessState.GameStart);
     }
 
-    void Update()
-    {
-       
-    }
 }
