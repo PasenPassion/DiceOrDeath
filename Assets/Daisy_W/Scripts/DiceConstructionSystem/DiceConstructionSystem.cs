@@ -154,8 +154,10 @@ public class DiceConstructionSystem : MonoBehaviour
         for (int i = 0; i < 3; i++)
         {
             int effectIndex = temp[Random.Range(0, temp.Count)];
-            //TODO: 添加骰子效果对应的sprite
-            //effectParent.GetChild(i).GetComponent<Image>().sprite = effectSprite[effectIndex];
+            if (effectIndex < 8)
+                effectParent.GetChild(i).GetComponent<Image>().sprite = effectSprite[effectIndex];
+            else
+                effectParent.GetChild(i).GetComponent<Image>().sprite = effectSprite[8];
             DiceEffect effect = (DiceEffect)effectIndex;
             randomEffectTypeList[i].effect = effect;
             randomEffectTypeList[i].effectType =

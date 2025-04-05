@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class EffectCalculation : MonoBehaviour
@@ -7,6 +8,9 @@ public class EffectCalculation : MonoBehaviour
     ProcessManager processManager;
     GridManager gridManager;
     DiceManager diceManager;
+    public TextMeshProUGUI levelText;
+    public TextMeshProUGUI scoreText;
+    public TextMeshProUGUI coinsText;
 
     [Tooltip("是否有下一面3倍加成效果")]
     bool have_NextMultiply3_Effect = false;
@@ -18,7 +22,10 @@ public class EffectCalculation : MonoBehaviour
 
     //TODO:从地图类获取坐标与格子类型的对应关系
     Dictionary<Vector2Int, GridType> grids;
-
+    public void SetGrids(Dictionary<Vector2Int, GridType> grids)
+    {
+        this.grids = grids;
+    }
 
     void Start()
     {
@@ -31,7 +38,7 @@ public class EffectCalculation : MonoBehaviour
     /// </summary>
     /// <param name="dice">骰子面</param>
     /// <param name="coordinate">坐标</param>
-    public float CalculateFinalEffect(DiceBase dice, Vector2Int coordinate)
+    public void CalculateFinalEffect(DiceBase dice, Vector2Int coordinate)
     {
         float result = 0;
 
@@ -61,8 +68,9 @@ public class EffectCalculation : MonoBehaviour
             result *= Multiply_Value;
             have_NextMultiply3_Effect = false;
         }
-        return result;
-
+        //分数显示
+        processManager.currentScore += result;
+        scoreText.text = "Score: " + processManager.currentScore.ToString();
     }
     /// <summary>
     /// 计算单个骰子点数的效果
@@ -155,7 +163,7 @@ public class EffectCalculation : MonoBehaviour
         switch (gridType)
         {
             case GridType.Native:
-                result = Native_Effect(level); 
+                result = Native_Effect(level);
                 break;
             case GridType.HolyMother:
                 result = HolyMother(level, point);

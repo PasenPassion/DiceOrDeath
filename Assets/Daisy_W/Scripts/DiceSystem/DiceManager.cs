@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 using UnityEngine.UI;
+using TMPro;
 
 [System.Serializable]
 public class DiceSideData
@@ -60,7 +61,7 @@ public class DiceManager : MonoBehaviour
     [Tooltip("当前前移步数")]
     public int currentfrontMoveSteps = 0;
 
-    Vector2Int currentPos = new Vector2Int(0, 0);
+    public Vector2Int currentPos = new Vector2Int(0, 0);//x表示行，y表示列
     [SerializeField] float xCameraMove = 0.5f;
     [SerializeField] float zCameraMove = 0.5f;
     [SerializeField] float yOffset = 0.23f;
@@ -94,6 +95,7 @@ public class DiceManager : MonoBehaviour
         gridMapGenerator = FindObjectOfType<GridMapGenerator>();
         effectCalculation = FindObjectOfType<EffectCalculation>();
 
+        targetPos = DiceRoot.transform.position;
     }
     public void GameStart()
     {
@@ -330,8 +332,8 @@ public class DiceManager : MonoBehaviour
     }
     void Move(Vector3 direction)
     {
-        Vector2Int targetPos = new Vector2Int(currentPos.x + (int)direction.x, currentPos.y - (int)direction.z);
-        if (RemainingMoveSteps == 0 || gridMapGenerator.HasTileAtPosition(targetPos))
+        Vector2Int targetPos = new Vector2Int(currentPos.x - (int)direction.z, currentPos.y + (int)direction.x);
+        if (RemainingMoveSteps == 0 || !gridMapGenerator.HasTileAtPosition(targetPos))
         {
             return;
         }
@@ -426,9 +428,9 @@ public class DiceManager : MonoBehaviour
             MoveAnimation(pendingMoveDirections[0]);
             pendingMoveDirections.RemoveAt(0);
         }
-        //TODO:读取地图信息，计算效果，拾取金币
+        gridMapGenerator.CheckAndCollectCoin(currentPos);
         var dice = diceSides[DiceSide.Bottom].GetComponent<DiceBase>();
-        //processManager.currentScore += effectCalculation.CalculateFinalEffect(dice, currentPos);
+        effectCalculation.CalculateFinalEffect(dice, currentPos);
         //关卡结算
         if (RemainingMoveSteps == 0)
         {

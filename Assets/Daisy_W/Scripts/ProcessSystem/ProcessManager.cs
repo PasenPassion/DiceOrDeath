@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using EasyTransition;
 using Unity.VisualScripting;
+using TMPro;
 
 //结算达标后先进入新关卡，在进入新关卡后出现构筑界面
 public enum ProcessState
@@ -35,6 +36,9 @@ public class ProcessManager : MonoBehaviour
     public int currentLevel = 0;
     public float currentScore = 0;
     public int levelTargetScore;
+    public TextMeshProUGUI levelText;
+    public TextMeshProUGUI scoreText;
+    public TextMeshProUGUI coinsText;
 
     [Header("骰子管理器")]
     public DiceManager diceManager;
@@ -50,6 +54,8 @@ public class ProcessManager : MonoBehaviour
     public GameObject GridsGenerator;
     [Header("游戏地图类")]
     public GridMapGenerator gridMapGenerator;
+    [Header("效果计算器")]
+    public EffectCalculation effectCalculation;
 
     [Header("玩家可移动步数")]
     public int maxMoveTimes = 21;
@@ -73,11 +79,12 @@ public class ProcessManager : MonoBehaviour
     }
     void Start()
     {
-        diceManager = FindObjectOfType<DiceManager>();
-        gridManager = FindObjectOfType<GridManager>();
 
         if (isNewGame)
+        {
+            isNewGame = false;
             changeState(ProcessState.GridEffectConstruction, ProcessState.GridProbabilityConstruction);
+        }
     }
     public void changeState(ProcessState state, ProcessState nextState)
     {
@@ -144,6 +151,7 @@ public class ProcessManager : MonoBehaviour
     }
     void GameStart()
     {
+        SetText(true);
         processState = ProcessState.GameStart;
         diceManager.GameStart();
     }
@@ -188,14 +196,31 @@ public class ProcessManager : MonoBehaviour
     public void ChangeCoinsNumber(int amount)
     {
         coins += amount;
+        coinsText.text = "Coins: " + coins;
     }
     #endregion
+    /// <summary>
+    /// 生成完地图传递格子数据
+    /// </summary>
+    /// <param name="grids"></param>
+    public void SetGrids(Dictionary<Vector2Int, GridType> grids)
+    {
+        effectCalculation.SetGrids(grids);
+    }
     void ChangeLevel(Scene scene, LoadSceneMode mode)
     {
+        Debug.Log("ChangeLevel");
+        //重新赋值管理器
+        diceManager = FindObjectOfType<DiceManager>();
+        gridManager = FindObjectOfType<GridManager>();
+        gridMapGenerator = FindObjectOfType<GridMapGenerator>();
+        effectCalculation = FindObjectOfType<EffectCalculation>();
+
         currentLevel++;
         //TODO:根据关卡信息初始化分数等信息
         levelTargetScore += 100;
         currentScore = 0;
+        SetText(false);
 
         diceConstructionSystem = FindObjectOfType<DiceConstructionSystem>();
         diceConstructionSystem.gameObject.SetActive(false);
@@ -207,23 +232,38 @@ public class ProcessManager : MonoBehaviour
         //根据关卡数显示不同的构筑窗口（除第一关外后面每4关一循环）
         if (!isNewGame)
         {
-            if ((currentLevel - 1) % 4 == 0)
+            Debug.Log("currentLevel:" + currentLevel);
+            if ((currentLevel - 2) % 4 == 0)
             {
-                changeState(ProcessState.GridEffectConstruction, ProcessState.None);
+                changeState(ProcessState.GridEffectConstruction, ProcessState.GenerateMap);
             }
-            else if ((currentLevel - 1) % 4 == 1)
+            else if ((currentLevel - 2) % 4 == 1)
             {
                 changeState(ProcessState.GridEffectConstruction, ProcessState.GridProbabilityConstruction);
             }
-            else if ((currentLevel - 1) % 4 == 2)
+            else if ((currentLevel - 2) % 4 == 2)
             {
-                changeState(ProcessState.GridEffectConstruction, ProcessState.None);
+                changeState(ProcessState.GridEffectConstruction, ProcessState.GenerateMap);
             }
-            else if ((currentLevel - 1) % 4 == 3)
+            else if ((currentLevel - 2) % 4 == 3)
             {
                 changeState(ProcessState.DiceConstruction, ProcessState.GridProbabilityConstruction);
             }
         }
 
+    }
+    void SetText(bool isActivate)
+    {
+        levelText = effectCalculation.levelText;
+        scoreText = effectCalculation.scoreText;
+        coinsText = effectCalculation.coinsText;
+
+        levelText.gameObject.SetActive(isActivate);
+        scoreText.gameObject.SetActive(isActivate);
+        coinsText.gameObject.SetActive(isActivate);
+
+        levelText.text = "Level " + currentLevel;
+        scoreText.text = "Score: " + currentScore + "/" + levelTargetScore;
+        coinsText.text = "Coins: " + coins;
     }
 }

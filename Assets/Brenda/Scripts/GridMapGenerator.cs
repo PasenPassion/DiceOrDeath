@@ -6,12 +6,12 @@ public class GridMapGenerator : MonoBehaviour
 {
     ProcessManager processManager;
     ProcessState nextState;
-    Dictionary<Vector2Int, GridType> grids = new Dictionary<Vector2Int, GridType>();
+    public Dictionary<Vector2Int, GridType> grids = new Dictionary<Vector2Int, GridType>();
     private int xSteps, ySteps;
     int targetSteps = 21; // 总步数
-    private int[,] grid; // 地图网格
+    private int[,] grid; // 地图网格，先行再列
     private bool isFirstTime = true;
-    private float gridSpacing = 1.0f;
+    public float gridSpacing = 1.0f;
     private Dictionary<int, GameObject> IntToObj = new Dictionary<int, GameObject>();
     private Dictionary<int, int> NeedCreate = new Dictionary<int, int>();
     private List<Vector2Int> rectSizes = new List<Vector2Int> {
@@ -30,7 +30,7 @@ public class GridMapGenerator : MonoBehaviour
 
     public void StartGenerate(ProcessState nextState)
     {
-
+        this.nextState = nextState;
         LoadPrefabs();
         GenerateMap();
         PrintGrid();
@@ -40,7 +40,8 @@ public class GridMapGenerator : MonoBehaviour
         ShuffleGridTypes();
         PrintGrid();
         InstantiateGridObjects();
-
+        //TODO:有动画后记得把这个回调放到别的地方
+        OnGenerateComplete();
     }
 
     void LoadPrefabs()
@@ -142,6 +143,7 @@ public class GridMapGenerator : MonoBehaviour
         {
             for (int j = 0; j < NeedCreate.ElementAt(i).Value; j++)
             {
+                Debug.Log($"{grid.GetLength(0)}+{grid.GetLength(1)}+{Num}+{occupiedPositions.Count}");
                 grid[occupiedPositions[Num].x, occupiedPositions[Num].y] = NeedCreate.ElementAt(i).Key;
                 Num++;
             }
@@ -169,8 +171,8 @@ public class GridMapGenerator : MonoBehaviour
             {
                 if (grid[i, j] == 0) continue;
 
-                Vector3 position = new Vector3(j * gridSpacing, 0, -i * gridSpacing);
-                Vector2Int gridPos = new Vector2Int(j, i);
+                Vector3 position = new Vector3(j * gridSpacing, 0, -i * gridSpacing) + transform.position;
+                Vector2Int gridPos = new Vector2Int(i, j);
 
                 if (IntToObj.ContainsKey(grid[i, j]))
                 {
@@ -180,6 +182,7 @@ public class GridMapGenerator : MonoBehaviour
                     GameObject gridObject = Instantiate(IntToObj[grid[i, j]], position, Quaternion.identity, this.transform);
                     tileInstances.Add(gridPos, gridObject);
                 }
+                processManager.SetGrids(grids);
             }
         }
 
@@ -195,22 +198,21 @@ public class GridMapGenerator : MonoBehaviour
         foreach (var pos in selectedPositions)
         {
             GameObject parentTile = tileInstances[pos];
-            Vector3 coinPosition = parentTile.transform.position + Vector3.up * 0.5f;
+            Vector3 coinPosition = parentTile.transform.position + Vector3.up * 1f;
             GameObject coin = Instantiate(CoinPrefab, coinPosition, Quaternion.identity, parentTile.transform);
             coin.name = "Coin";
         }
 
-        Debug.Log("金币已成功生成！");
     }
 
     public bool HasTileAtPosition(Vector2Int pos)
     {
         if (grid == null) return false;
-        int height = grid.GetLength(0);
-        int width = grid.GetLength(1);
-        if (pos.x < 0 || pos.x >= width || pos.y < 0 || pos.y >= height)
+        int height = grid.GetLength(0);//y，表示有多少行
+        int width = grid.GetLength(1);//x，表示有多少列
+        if (pos.y < 0 || pos.y >= width || pos.x < 0 || pos.x >= height)
             return false;
-        return grid[pos.y, pos.x] != 0;
+        return grid[pos.x, pos.y] != 0;
     }
 
     public void CheckAndCollectCoin(Vector2Int pos)
@@ -226,7 +228,6 @@ public class GridMapGenerator : MonoBehaviour
                     Destroy(coin.gameObject);
                     processManager.ChangeCoinsNumber(1);
                     selectedPositions.Remove(pos);
-                    Debug.Log("金币被拾取！");
                 }
             }
         }
@@ -269,6 +270,7 @@ public class GridMapGenerator : MonoBehaviour
         string output = "";
         for (int i = 0; i <= ySteps; i++)
         {
+            //显示每一行
             for (int j = 0; j <= xSteps; j++)
             {
                 output += grid[i, j] + " ";

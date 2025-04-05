@@ -17,7 +17,7 @@ public class GridEffectCS : MonoBehaviour
         public string CurrentEffect { get; set; }
         public bool IsBuy { get; set; }
         public int Cost { get; set; }
-        public Grids(string Name, List<string> Effect,int Cost, bool IsBuy)
+        public Grids(string Name, List<string> Effect, int Cost, bool IsBuy)
         {
             this.Name = Name;
             this.Effect = Effect;
@@ -61,7 +61,7 @@ public class GridEffectCS : MonoBehaviour
     public Sprite QiangHuaImg;
     [Header("Ë¢ÐÂ½ð±ÒText")]
     public TextMeshProUGUI ShuaXinMoneyCostText;
-    bool isFirst=true;
+    bool isFirst = true;
     int ShuaXinCount = 0;
     float total = 0;
     void Start()
@@ -72,7 +72,7 @@ public class GridEffectCS : MonoBehaviour
         HolyMotherGrids = new("HolyMother", HolyMotherGridsEffect, 10, false);
         PartialGrids = new("Partial", PartialGridsEffect, 10, false);
         DevotedGrids = new("Devoted", DevotedGridsEffect, 10, false);
-        CoinGrids = new("Coin", CoinGridsEffect,15, false);
+        CoinGrids = new("Coin", CoinGridsEffect, 15, false);
         Mechanism_1Grids = new("Mechanism_1", Mechanism_1GridsEffect, 10, false);
         Mechanism_2Grids = new("Mechanism_2", Mechanism_2GridsEffect, 10, false);
         Mechanism_3Grids = new("Mechanism_3", Mechanism_3GridsEffect, 10, false);
@@ -84,11 +84,12 @@ public class GridEffectCS : MonoBehaviour
         AllGrids.Add(Mechanism_1Grids);
         AllGrids.Add(Mechanism_2Grids);
         AllGrids.Add(Mechanism_3Grids);
-       
+
         GridBase.NativeGrid = new GridBase(GridType.Native, true, GridEffectType.None, 1);
-        GridManager.AllActiveGrids.Add(GridType.Native, GridBase.NativeGrid);
+        if (!GridManager.AllActiveGrids.ContainsKey(GridType.Native))
+            GridManager.AllActiveGrids.Add(GridType.Native, GridBase.NativeGrid);
         Create();
-        isFirst=false;
+        isFirst = false;
     }
     public void IdentifyNextProcess(ProcessState state)
     {
@@ -96,7 +97,8 @@ public class GridEffectCS : MonoBehaviour
     }
     public void Create()
     {
-        if (!isFirst) {
+        if (!isFirst)
+        {
             if (!processManager.isEnoughCoins(2 * ShuaXinCount + 4))
             {
                 return;
@@ -128,9 +130,8 @@ public class GridEffectCS : MonoBehaviour
             }
             GridTypeTextList[i].text = TempGrids[i].CurrentEffect;
         }
-            ShuaXinCount++;
-            spendMoneyAndUpdateText(ShuaXinMoneyCostText, 2 * ShuaXinCount + 4);
-        Debug.Log("shuaxin: " + 2 * ShuaXinCount + 4);
+        ShuaXinCount++;
+        spendMoneyAndUpdateText(ShuaXinMoneyCostText, 2 * ShuaXinCount + 4);
     }
     GridType Change(string GridTypeName)
     {
@@ -229,7 +230,7 @@ public class GridEffectCS : MonoBehaviour
                 }
                 processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
                 TempGrids[ButtonID].Cost = 2 * TempGrids[ButtonID].N + 4;
-                
+
             }
             Debug.Log("name: " + TempGrids[ButtonID].Name + "n: " + TempGrids[ButtonID].N + "cost: " + TempGrids[ButtonID].Cost);
             spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost);
