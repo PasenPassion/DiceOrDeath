@@ -32,6 +32,11 @@ public class GridBase
     public int level { get; set; } = 1;//格子等级
     public float probability { get; set; } = 0.1f;//格子触发概率
     public int touchCount { get; set; } = 0;//一关内格子被触碰次数
+    public List<string> Effect { get; set; }
+    public int N { get; set; } = 2;
+    public string CurrentEffect { get; set; }
+    public int Cost { get; set; }
+   public int IntType { get; set; }
     public static GridBase NativeGrid;
     public static GridBase HolyMotherGrid;
     public static GridBase PartialGrid;
@@ -47,7 +52,7 @@ public class GridBase
     /// <param name="isActivated">是否激活</param>
     /// <param name="effectType">效果类型，只有一种效果就用None</param>
     /// <param name="probability">刷出概率</param>
-    public GridBase(GridType gridType, bool isActivated, GridEffectType effectType, float probability)
+    public GridBase(GridType gridType, bool isActivated, GridEffectType effectType, float probability, List<string> Effect, int Cost, int intType)
     {
         this.gridType = gridType;
         this.isActivated = isActivated;
@@ -55,6 +60,10 @@ public class GridBase
         this.level = 1;//默认等级为1
         this.probability = probability;
         this.touchCount = 0;
+        this.Effect = Effect;
+        this.CurrentEffect = Effect[0];
+        this.Cost = Cost;
+        this.IntType = intType;
     }
 
 }

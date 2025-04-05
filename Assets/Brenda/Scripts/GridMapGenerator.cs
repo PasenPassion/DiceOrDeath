@@ -12,7 +12,7 @@ public class GridMapGenerator : MonoBehaviour
     private int[,] grid; // 地图网格，先行再列
     private bool isFirstTime = true;
     public float gridSpacing = 1.0f;
-    private Dictionary<int, GameObject> IntToObj = new Dictionary<int, GameObject>();
+    public static Dictionary<int, GameObject> IntToObj = new Dictionary<int, GameObject>();
     private Dictionary<int, int> NeedCreate = new Dictionary<int, int>();
     private List<Vector2Int> rectSizes = new List<Vector2Int> {
         new Vector2Int(3,3), new Vector2Int(3,4),new Vector2Int(2,4),new Vector2Int(2,3)
@@ -26,12 +26,16 @@ public class GridMapGenerator : MonoBehaviour
     private void Start()
     {
         processManager = FindObjectOfType<ProcessManager>();
+        NeedCreate.Clear();
     }
 
     public void StartGenerate(ProcessState nextState)
     {
         this.nextState = nextState;
-        LoadPrefabs();
+        if (processManager.currentLevel == 1)
+        {
+            LoadPrefabs();
+        }
         GenerateMap();
         PrintGrid();
         InitializeMapData();
@@ -129,11 +133,15 @@ public class GridMapGenerator : MonoBehaviour
                     occupiedPositions.Add(new Vector2Int(i, j));
             }
         }
-
+        int Total=0;
         foreach (var kvp in GridManager.AllActiveGrids)
         {
-            NeedCreate.Add(GetNeedCreateID(kvp.Key), (int)(kvp.Value.probability * occupiedPositions.Count));
+            int GridCount = (int)(kvp.Value.probability * occupiedPositions.Count);
+                NeedCreate.Add(kvp.Value.IntType, GridCount);
+            Total += GridCount;
+            Debug.Log("ID: "+kvp.Value.IntType + "Count: "+ GridCount);
         }
+        NeedCreate[1]= occupiedPositions.Count-Total;
     }
 
     void ReplaceOnesWithGridTypes()
@@ -177,10 +185,11 @@ public class GridMapGenerator : MonoBehaviour
                 if (IntToObj.ContainsKey(grid[i, j]))
                 {
                     GridType type = GetNeedGridType(grid[i, j]);
-                    grids.Add(gridPos, type);
 
-                    GameObject gridObject = Instantiate(IntToObj[grid[i, j]], position, Quaternion.identity, this.transform);
-                    tileInstances.Add(gridPos, gridObject);
+                        grids.Add(gridPos, type);
+
+                        GameObject gridObject = Instantiate(IntToObj[grid[i, j]], position, Quaternion.identity, this.transform);
+                        tileInstances.Add(gridPos, gridObject);
                 }
                 processManager.SetGrids(grids);
             }
@@ -230,22 +239,6 @@ public class GridMapGenerator : MonoBehaviour
                     selectedPositions.Remove(pos);
                 }
             }
-        }
-    }
-
-    int GetNeedCreateID(GridType type)
-    {
-        switch (type)
-        {
-            case GridType.Native: return 1;
-            case GridType.HolyMother: return 2;
-            case GridType.Partial: return 3;
-            case GridType.Devoted: return 4;
-            case GridType.Coin: return 5;
-            case GridType.Mechanism_1: return 6;
-            case GridType.Mechanism_2: return 7;
-            case GridType.Mechanism_3: return 8;
-            default: return 0;
         }
     }
 

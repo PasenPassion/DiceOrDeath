@@ -9,28 +9,11 @@ public class GridEffectCS : MonoBehaviour
 {
     public ProcessManager processManager;
     ProcessState nextProcessState;
-    public class Grids
-    {
-        public string Name { get; set; }
-        public List<string> Effect { get; set; }
-        public int N { get; set; } = 2;
-        public string CurrentEffect { get; set; }
-        public bool IsBuy { get; set; }
-        public int Cost { get; set; }
-        public Grids(string Name, List<string> Effect, int Cost, bool IsBuy)
-        {
-            this.Name = Name;
-            this.Effect = Effect;
-            this.CurrentEffect = Effect[0];
-            this.Cost = Cost;
-            this.IsBuy = IsBuy;
-        }
-    }
+    
     int XianShiNumber = 3;
     //Dictionary<string,string> EffectDiscription=new Dictionary<string, string>();
-    List<Grids> TempGrids = new List<Grids>();
-    List<Grids> AllGrids = new List<Grids>();
-    public List<Grids> BuyGrids = new List<Grids>();
+    List<GridBase> TempGrids = new List<GridBase>();
+    public static List<GridBase> AllGrids = new List<GridBase>();
     [Header("µØ¿éÍ¼Æ¬")]
     public List<Image> GridImageList = new List<Image>();
     [Header("°´Å¥µÄÇÐ»»Í¼Æ¬£¨³õÊ¼Îª¹ºÂò")]
@@ -47,14 +30,7 @@ public class GridEffectCS : MonoBehaviour
     List<string> Mechanism_1GridsEffect = new List<string>() { "Mechanism_1GridsEffect" };
     List<string> Mechanism_2GridsEffect = new List<string>() { "Mechanism_2GridsEffect" };
     List<string> Mechanism_3GridsEffect = new List<string>() { "Mechanism_3GridsEffect" };
-    Grids NativeGrids;
-    Grids HolyMotherGrids;
-    Grids PartialGrids;
-    Grids DevotedGrids;
-    Grids CoinGrids;
-    Grids Mechanism_1Grids;
-    Grids Mechanism_2Grids;
-    Grids Mechanism_3Grids;
+    List<GridBase> BuyGridList = new List<GridBase>();
     [Header("¹ºÂòÍ¼Æ¬")]
     public Sprite BuyImg;
     [Header("Ç¿»¯Í¼Æ¬")]
@@ -63,31 +39,32 @@ public class GridEffectCS : MonoBehaviour
     public TextMeshProUGUI ShuaXinMoneyCostText;
     bool isFirst = true;
     int ShuaXinCount = 0;
-    float total = 0;
+    float OtherTotal = 0;
     void Start()
     {
         processManager = FindObjectOfType<ProcessManager>();
-
-        NativeGrids = new("Native", NativeGridsEffect, 6, true);
-        HolyMotherGrids = new("HolyMother", HolyMotherGridsEffect, 10, false);
-        PartialGrids = new("Partial", PartialGridsEffect, 10, false);
-        DevotedGrids = new("Devoted", DevotedGridsEffect, 10, false);
-        CoinGrids = new("Coin", CoinGridsEffect, 15, false);
-        Mechanism_1Grids = new("Mechanism_1", Mechanism_1GridsEffect, 10, false);
-        Mechanism_2Grids = new("Mechanism_2", Mechanism_2GridsEffect, 10, false);
-        Mechanism_3Grids = new("Mechanism_3", Mechanism_3GridsEffect, 10, false);
-        AllGrids.Add(NativeGrids);
-        AllGrids.Add(HolyMotherGrids);
-        AllGrids.Add(PartialGrids);
-        AllGrids.Add(DevotedGrids);
-        AllGrids.Add(CoinGrids);
-        AllGrids.Add(Mechanism_1Grids);
-        AllGrids.Add(Mechanism_2Grids);
-        AllGrids.Add(Mechanism_3Grids);
-
-        GridBase.NativeGrid = new GridBase(GridType.Native, true, GridEffectType.None, 1);
-        if (!GridManager.AllActiveGrids.ContainsKey(GridType.Native))
+        if (processManager.currentLevel == 1)
+        {
+            GridBase.NativeGrid = new(GridType.Native, true, GridEffectType.None, 0f, NativeGridsEffect, 6,1);
+            GridBase.HolyMotherGrid = new(GridType.HolyMother, false, GridEffectType.None, 0.15f, HolyMotherGridsEffect,10,2);
+            GridBase.PartialGrid = new(GridType.Partial, false, GridEffectType.None, 0.15f, PartialGridsEffect, 10,3);
+            GridBase.DevotedGrid = new(GridType.Devoted, false,GridEffectType.None, 0.15f, DevotedGridsEffect,10,4);
+            GridBase.CoinGrid = new(GridType.Coin, false, GridEffectType.None, 0.15f, CoinGridsEffect,15,5);
+            GridBase.Mechanism1Grid = new(GridType.Mechanism_1, false, GridEffectType.None, 0.15f, Mechanism_1GridsEffect,10,6);
+            GridBase.Mechanism2Grid = new(GridType.Mechanism_2, false, GridEffectType.None, 0.15f, Mechanism_2GridsEffect, 10,7);
+            GridBase.Mechanism3Grid = new(GridType.Mechanism_3, false, GridEffectType.None, 0.15f, Mechanism_3GridsEffect, 10,8);
+            AllGrids.Add(GridBase.NativeGrid);
+            AllGrids.Add(GridBase.HolyMotherGrid);
+            AllGrids.Add(GridBase.PartialGrid);
+            AllGrids.Add(GridBase.DevotedGrid);
+            AllGrids.Add(GridBase.CoinGrid);
+            AllGrids.Add(GridBase.Mechanism1Grid);
+            AllGrids.Add(GridBase.Mechanism2Grid);
+            AllGrids.Add(GridBase.Mechanism3Grid);
             GridManager.AllActiveGrids.Add(GridType.Native, GridBase.NativeGrid);
+
+        }
+        
         Create();
         isFirst = false;
     }
@@ -116,9 +93,9 @@ public class GridEffectCS : MonoBehaviour
         }
         for (int i = 0; i < GridImageList.Count; i++)
         {
-            GridImageList[i].sprite = Resources.Load<Sprite>("Arts/" + TempGrids[i].Name);
+            GridImageList[i].sprite = Resources.Load<Sprite>("Arts/" + TempGrids[i].gridType.ToString());
             spendMoneyAndUpdateText(GridMoneyCostTextList[i], TempGrids[i].Cost);
-            if (!TempGrids[i].IsBuy)
+            if (!TempGrids[i].isActivated)
             {
                 int a = Random.Range(0, TempGrids[i].Effect.Count);
                 TempGrids[i].CurrentEffect = TempGrids[i].Effect[a];
@@ -133,38 +110,7 @@ public class GridEffectCS : MonoBehaviour
         ShuaXinCount++;
         spendMoneyAndUpdateText(ShuaXinMoneyCostText, 2 * ShuaXinCount + 4);
     }
-    GridType Change(string GridTypeName)
-    {
-        GridType gridType = new GridType();
-        switch (GridTypeName)
-        {
-            case "Native":
-                gridType = GridType.Native;
-                return gridType;
-            case "HolyMother":
-                gridType = GridType.HolyMother;
-                return gridType;
-            case "Partial":
-                gridType = GridType.Partial;
-                return gridType;
-            case "Devoted":
-                gridType = GridType.Devoted;
-                return gridType;
-            case "Coin":
-                gridType = GridType.Coin;
-                return gridType;
-            case "Mechanism_1":
-                gridType = GridType.Mechanism_1;
-                return gridType;
-            case "Mechanism_2":
-                gridType = GridType.Mechanism_2;
-                return gridType;
-            case "Mechanism_3":
-                gridType = GridType.Mechanism_3;
-                return gridType;
-        }
-        return gridType;
-    }
+   
     GridEffectType EffectChange(string EffectTypeName)
     {
         GridEffectType gridEffectType = new GridEffectType();
@@ -190,18 +136,17 @@ public class GridEffectCS : MonoBehaviour
     }
     void Buy(int ButtonID)
     {
-        if (!TempGrids[ButtonID].IsBuy)
+        if (!TempGrids[ButtonID].isActivated)
         {
             if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
             {
                 return;
             }
             processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
-            GridType gridType = Change(TempGrids[ButtonID].Name);
-            GridBase gridBase = new GridBase(gridType, true, EffectChange(TempGrids[ButtonID].CurrentEffect), 0.15f);
-            total += 0.15f;
-            GridManager.AllActiveGrids.Add(gridType, gridBase);
-            if (TempGrids[ButtonID].Name == "Mechanism_3")
+            OtherTotal += 0.15f;
+            BuyGridList.Add(TempGrids[ButtonID]);
+            GridManager.AllActiveGrids.Add(TempGrids[ButtonID].gridType, TempGrids[ButtonID]);
+            if (TempGrids[ButtonID].gridType.ToString() == "Mechanism_3")
             {
                 TempGrids[ButtonID].Cost = 5 * TempGrids[ButtonID].N + 5;
             }
@@ -213,7 +158,7 @@ public class GridEffectCS : MonoBehaviour
         }
         else
         {
-            if (TempGrids[ButtonID].Name == "Mechanism_3")
+            if (TempGrids[ButtonID].gridType.ToString() == "Mechanism_3")
             {
                 if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
                 {
@@ -232,12 +177,12 @@ public class GridEffectCS : MonoBehaviour
                 TempGrids[ButtonID].Cost = 2 * TempGrids[ButtonID].N + 4;
 
             }
-            Debug.Log("name: " + TempGrids[ButtonID].Name + "n: " + TempGrids[ButtonID].N + "cost: " + TempGrids[ButtonID].Cost);
+            Debug.Log("name: " + TempGrids[ButtonID].gridType.ToString() + "n: " + TempGrids[ButtonID].N + "cost: " + TempGrids[ButtonID].Cost);
             spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost);
         }
         TempGrids[ButtonID].N++;
         ButtonImageList[ButtonID].sprite = QiangHuaImg;
-        TempGrids[ButtonID].IsBuy = true;
+        TempGrids[ButtonID].isActivated = true;
     }
     void spendMoneyAndUpdateText(TextMeshProUGUI text, int cost)
     {
@@ -262,9 +207,31 @@ public class GridEffectCS : MonoBehaviour
     {
         Buy(2);
     }
+    void Check()
+    {
+        foreach (var grids in GridManager.AllActiveGrids)
+        {
+            OtherTotal += grids.Value.probability; 
+        }
+        if (OtherTotal <= 1)
+        {
+            GridBase.NativeGrid.probability = 1 - OtherTotal;
+        }
+        else 
+        {
+            GridManager.AllActiveGrids.Remove(GridType.Native);
+            float assign = (OtherTotal - 1) / GridManager.AllActiveGrids.Count ;
+            foreach(var grids in GridManager.AllActiveGrids)
+            {
+                grids.Value.probability = assign;
+            }
+            GridManager.AllActiveGrids.Add(GridType.Native, GridBase.NativeGrid);
+            GridBase.NativeGrid.probability = 0;
+        }
+    }
     public void NextState()
     {
-        GridBase.NativeGrid.probability = Mathf.Max(1 - total, 0);
+            Check();
         AudioManager.Instance.PlaySfx("click");
         gameObject.SetActive(false);
         processManager.changeState(nextProcessState, ProcessState.GenerateMap);
