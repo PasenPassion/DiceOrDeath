@@ -28,16 +28,10 @@ public class GridMapGenerator : MonoBehaviour
         processManager = ProcessManager.Instance;
         NeedCreate.Clear();
     }
-    //游戏失败后重置格子数据
-    public void ClearGrids()
-    {
-        IntToObj.Clear();
-        GridManager.AllActiveGrids.Clear();
-    }
     public void StartGenerate(ProcessState nextState)
     {
         this.nextState = nextState;
-        if (processManager.currentLevel == 1)
+        if (processManager.currentLevel == 1 && IntToObj.Count == 0)
         {
             LoadPrefabs();
         }

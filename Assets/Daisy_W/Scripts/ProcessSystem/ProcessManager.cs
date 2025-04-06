@@ -240,7 +240,7 @@ public class ProcessManager : MonoBehaviour
     //清空地块数据
     void ClearGrids()
     {
-        gridMapGenerator.ClearGrids();
+        GridManager.AllActiveGrids.Clear();
     }
     void ChangeLevel(Scene scene, LoadSceneMode mode)
     {
