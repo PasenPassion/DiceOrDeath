@@ -762,7 +762,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   processManager: {fileID: 0}
-  JianGe: 250
+  JianGe: 350
   IncreaseCostText: {fileID: 1736705531958887383}
   DecreaseCostText: {fileID: 4327642308505722031}
 --- !u!1 &5874706012879268334

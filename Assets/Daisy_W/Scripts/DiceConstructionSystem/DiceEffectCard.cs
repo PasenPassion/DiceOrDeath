@@ -7,11 +7,13 @@ using DG.Tweening;
 public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler
 {
     DiceConstructionSystem constructionSystem;
+    ProcessManager processManager;
     DiceManager diceManager;
     Transform diceParent;
 
     public DiceEffect effect;
     public DiceEffectType effectType;
+    public int cost;
     public string description;
 
     public Image detailImage;
@@ -25,6 +27,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
     private void Start()
     {
         constructionSystem = FindObjectOfType<DiceConstructionSystem>();
+        processManager = ProcessManager.Instance;
         diceManager = FindObjectOfType<DiceManager>();
         diceParent = constructionSystem.diceParent;
 
@@ -105,10 +108,15 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
 
         if (targetUIWithMaxOverlap != null)
         {
+            if (!processManager.isEnoughCoins(cost))
+            {
+                transform.DOMove(originalPosition, 0.4f);
+                return;
+            }
+            processManager.ChangeCoinsNumber(-cost);
             highlightGrid.gameObject.SetActive(false);
             Debug.Log("Add " + effect + " effect to " + targetUIWithMaxOverlap.name);
 
-            // Apply effect and animate card return
             ApplyEffectAndAnimate(targetUIWithMaxOverlap);
         }
         else
@@ -118,7 +126,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         }
     }
 
-    // Get the UI element with maximum overlap with the dragged card
+    //得到与卡片重叠面积最大的目标UI
     private RectTransform GetTargetUIWithMaxOverlap()
     {
         RectTransform targetUIWithMaxOverlap = null;
@@ -141,7 +149,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         return targetUIWithMaxOverlap;
     }
 
-    // Apply the effect to the target and animate the card back
+    //更新骰子面的效果，播放卡片动效
     private void ApplyEffectAndAnimate(RectTransform targetUIWithMaxOverlap)
     {
         // Get the target index and add the effect
@@ -160,7 +168,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         sequence.Append(transform.DOScale(originalScale, 0.5f));
     }
 
-    // Check if two UI elements overlap
+    //检查两个UI是否重叠
     private bool IsOverlapping(RectTransform rect1, RectTransform rect2)
     {
         Rect r1 = GetScreenRect(rect1);
@@ -168,7 +176,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         return r1.Overlaps(r2);
     }
 
-    // Calculate the overlap area of two RectTransforms
+    //计算两个UI的重叠面积
     private float CalculateOverlapArea(RectTransform rect1, RectTransform rect2)
     {
         Rect r1 = GetScreenRect(rect1);
@@ -180,7 +188,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         return xOverlap * yOverlap;
     }
 
-    // Get the world-space Rect of a RectTransform
+    //获取UI在屏幕上的Rect
     private Rect GetScreenRect(RectTransform rectTransform)
     {
         Vector3[] corners = new Vector3[4];

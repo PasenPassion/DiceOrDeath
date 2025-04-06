@@ -9,7 +9,7 @@ public class GridEffectCS : MonoBehaviour
 {
     public ProcessManager processManager;
     ProcessState nextProcessState;
-    
+
     int XianShiNumber = 3;
     //Dictionary<string,string> EffectDiscription=new Dictionary<string, string>();
     List<GridBase> TempGrids = new List<GridBase>();
@@ -42,17 +42,17 @@ public class GridEffectCS : MonoBehaviour
     float OtherTotal = 0;
     void Start()
     {
-        processManager = FindObjectOfType<ProcessManager>();
+        processManager = ProcessManager.Instance;
         if (processManager.currentLevel == 1)
         {
-            GridBase.NativeGrid = new(GridType.Native, true, GridEffectType.None, 0f, NativeGridsEffect, 6,1);
-            GridBase.HolyMotherGrid = new(GridType.HolyMother, false, GridEffectType.None, 0.15f, HolyMotherGridsEffect,10,2);
-            GridBase.PartialGrid = new(GridType.Partial, false, GridEffectType.None, 0.15f, PartialGridsEffect, 10,3);
-            GridBase.DevotedGrid = new(GridType.Devoted, false,GridEffectType.None, 0.15f, DevotedGridsEffect,10,4);
-            GridBase.CoinGrid = new(GridType.Coin, false, GridEffectType.None, 0.15f, CoinGridsEffect,15,5);
-            GridBase.Mechanism1Grid = new(GridType.Mechanism_1, false, GridEffectType.None, 0.15f, Mechanism_1GridsEffect,10,6);
-            GridBase.Mechanism2Grid = new(GridType.Mechanism_2, false, GridEffectType.None, 0.15f, Mechanism_2GridsEffect, 10,7);
-            GridBase.Mechanism3Grid = new(GridType.Mechanism_3, false, GridEffectType.None, 0.15f, Mechanism_3GridsEffect, 10,8);
+            GridBase.NativeGrid = new(GridType.Native, true, GridEffectType.None, 0f, NativeGridsEffect, 6, 1);
+            GridBase.HolyMotherGrid = new(GridType.HolyMother, false, GridEffectType.None, 0.15f, HolyMotherGridsEffect, 10, 2);
+            GridBase.PartialGrid = new(GridType.Partial, false, GridEffectType.None, 0.15f, PartialGridsEffect, 10, 3);
+            GridBase.DevotedGrid = new(GridType.Devoted, false, GridEffectType.None, 0.15f, DevotedGridsEffect, 10, 4);
+            GridBase.CoinGrid = new(GridType.Coin, false, GridEffectType.None, 0.15f, CoinGridsEffect, 15, 5);
+            GridBase.Mechanism1Grid = new(GridType.Mechanism_1, false, GridEffectType.None, 0.15f, Mechanism_1GridsEffect, 10, 6);
+            GridBase.Mechanism2Grid = new(GridType.Mechanism_2, false, GridEffectType.None, 0.15f, Mechanism_2GridsEffect, 10, 7);
+            GridBase.Mechanism3Grid = new(GridType.Mechanism_3, false, GridEffectType.None, 0.15f, Mechanism_3GridsEffect, 10, 8);
             AllGrids.Add(GridBase.NativeGrid);
             AllGrids.Add(GridBase.HolyMotherGrid);
             AllGrids.Add(GridBase.PartialGrid);
@@ -61,10 +61,11 @@ public class GridEffectCS : MonoBehaviour
             AllGrids.Add(GridBase.Mechanism1Grid);
             AllGrids.Add(GridBase.Mechanism2Grid);
             AllGrids.Add(GridBase.Mechanism3Grid);
-            GridManager.AllActiveGrids.Add(GridType.Native, GridBase.NativeGrid);
+            if (!GridManager.AllActiveGrids.ContainsKey(GridType.Native))
+                GridManager.AllActiveGrids.Add(GridType.Native, GridBase.NativeGrid);
 
         }
-        
+
         Create();
         isFirst = false;
     }
@@ -110,7 +111,7 @@ public class GridEffectCS : MonoBehaviour
         ShuaXinCount++;
         spendMoneyAndUpdateText(ShuaXinMoneyCostText, 2 * ShuaXinCount + 4);
     }
-   
+
     GridEffectType EffectChange(string EffectTypeName)
     {
         GridEffectType gridEffectType = new GridEffectType();
@@ -177,6 +178,7 @@ public class GridEffectCS : MonoBehaviour
                 TempGrids[ButtonID].Cost = 2 * TempGrids[ButtonID].N + 4;
 
             }
+            TempGrids[ButtonID].level++;
             Debug.Log("name: " + TempGrids[ButtonID].gridType.ToString() + "n: " + TempGrids[ButtonID].N + "cost: " + TempGrids[ButtonID].Cost);
             spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost);
         }
@@ -211,17 +213,17 @@ public class GridEffectCS : MonoBehaviour
     {
         foreach (var grids in GridManager.AllActiveGrids)
         {
-            OtherTotal += grids.Value.probability; 
+            OtherTotal += grids.Value.probability;
         }
         if (OtherTotal <= 1)
         {
             GridBase.NativeGrid.probability = 1 - OtherTotal;
         }
-        else 
+        else
         {
             GridManager.AllActiveGrids.Remove(GridType.Native);
-            float assign = (OtherTotal - 1) / GridManager.AllActiveGrids.Count ;
-            foreach(var grids in GridManager.AllActiveGrids)
+            float assign = (OtherTotal - 1) / GridManager.AllActiveGrids.Count;
+            foreach (var grids in GridManager.AllActiveGrids)
             {
                 grids.Value.probability = assign;
             }
@@ -231,9 +233,9 @@ public class GridEffectCS : MonoBehaviour
     }
     public void NextState()
     {
-            Check();
+        Check();
         AudioManager.Instance.PlaySfx("click");
         gameObject.SetActive(false);
-        processManager.changeState(nextProcessState, ProcessState.GenerateMap);
+        processManager.changeState(nextProcessState, ProcessState.None);
     }
 }

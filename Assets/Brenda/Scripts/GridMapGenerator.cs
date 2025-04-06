@@ -25,10 +25,15 @@ public class GridMapGenerator : MonoBehaviour
 
     private void Start()
     {
-        processManager = FindObjectOfType<ProcessManager>();
+        processManager = ProcessManager.Instance;
         NeedCreate.Clear();
     }
-
+    //游戏失败后重置格子数据
+    public void ClearGrids()
+    {
+        IntToObj.Clear();
+        GridManager.AllActiveGrids.Clear();
+    }
     public void StartGenerate(ProcessState nextState)
     {
         this.nextState = nextState;
@@ -133,15 +138,17 @@ public class GridMapGenerator : MonoBehaviour
                     occupiedPositions.Add(new Vector2Int(i, j));
             }
         }
-        int Total=0;
+        int Total = 0;
         foreach (var kvp in GridManager.AllActiveGrids)
         {
             int GridCount = (int)(kvp.Value.probability * occupiedPositions.Count);
+            if (NeedCreate.ContainsKey(kvp.Value.IntType))
+                NeedCreate[kvp.Value.IntType] = GridCount;
+            else
                 NeedCreate.Add(kvp.Value.IntType, GridCount);
             Total += GridCount;
-            Debug.Log("ID: "+kvp.Value.IntType + "Count: "+ GridCount);
         }
-        NeedCreate[1]= occupiedPositions.Count-Total;
+        NeedCreate[1] = occupiedPositions.Count - Total;
     }
 
     void ReplaceOnesWithGridTypes()
@@ -151,11 +158,11 @@ public class GridMapGenerator : MonoBehaviour
         {
             for (int j = 0; j < NeedCreate.ElementAt(i).Value; j++)
             {
-                Debug.Log($"{grid.GetLength(0)}+{grid.GetLength(1)}+{Num}+{occupiedPositions.Count}");
                 grid[occupiedPositions[Num].x, occupiedPositions[Num].y] = NeedCreate.ElementAt(i).Key;
                 Num++;
             }
         }
+
     }
 
     void ShuffleGridTypes()
@@ -169,6 +176,8 @@ public class GridMapGenerator : MonoBehaviour
             grid[pos1.x, pos1.y] = grid[pos2.x, pos2.y];
             grid[pos2.x, pos2.y] = temp;
         }
+        // 保证起始格是原始地块
+        grid[0, 0] = 1;
     }
 
     void InstantiateGridObjects()
@@ -185,21 +194,25 @@ public class GridMapGenerator : MonoBehaviour
                 if (IntToObj.ContainsKey(grid[i, j]))
                 {
                     GridType type = GetNeedGridType(grid[i, j]);
-
+                    if (grids.ContainsKey(gridPos))
+                        grids[gridPos] = type;
+                    else
                         grids.Add(gridPos, type);
 
-                        GameObject gridObject = Instantiate(IntToObj[grid[i, j]], position, Quaternion.identity, this.transform);
-                        tileInstances.Add(gridPos, gridObject);
+                    GameObject gridObject = Instantiate(IntToObj[grid[i, j]], position, Quaternion.identity, this.transform);
+                    tileInstances.Add(gridPos, gridObject);
                 }
-                processManager.SetGrids(grids);
             }
         }
+        processManager.SetGrids(grids);
 
         List<Vector2Int> availablePositions = new List<Vector2Int>(grids.Keys);
         while (selectedPositions.Count < CoinNumber && availablePositions.Count > 0)
         {
             int index = UnityEngine.Random.Range(0, availablePositions.Count);
             Vector2Int pos = availablePositions[index];
+            if (pos.x == 0 && pos.y == 0)
+                continue;
             selectedPositions.Add(pos);
             availablePositions.RemoveAt(index);
         }

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EffectCalculation : MonoBehaviour
 {
@@ -11,6 +12,8 @@ public class EffectCalculation : MonoBehaviour
     public TextMeshProUGUI levelText;
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI coinsText;
+    public TextMeshProUGUI CS_coinsText;
+    public Image settleImage;
 
     [Tooltip("是否有下一面3倍加成效果")]
     bool have_NextMultiply3_Effect = false;
@@ -29,7 +32,7 @@ public class EffectCalculation : MonoBehaviour
 
     void Start()
     {
-        processManager = FindObjectOfType<ProcessManager>();
+        processManager = ProcessManager.Instance;
         gridManager = FindObjectOfType<GridManager>();
         diceManager = FindObjectOfType<DiceManager>();
     }
@@ -70,7 +73,7 @@ public class EffectCalculation : MonoBehaviour
         }
         //分数显示
         processManager.currentScore += result;
-        scoreText.text = "Score: " + processManager.currentScore.ToString();
+        scoreText.text = "Score: " + processManager.currentScore.ToString("f0") + "/" + processManager.levelTargetScore;
     }
     /// <summary>
     /// 计算单个骰子点数的效果
@@ -158,6 +161,7 @@ public class EffectCalculation : MonoBehaviour
         var grid = GridManager.AllActiveGrids[gridType];
         int level = grid.level;
         var effect = grid.effectType;
+        grid.touchCount++;
         int touchCount = grid.touchCount;
 
         switch (gridType)
@@ -238,5 +242,4 @@ public class EffectCalculation : MonoBehaviour
     {
         return 100 * level + (have_AddGridValue ? Add_Grid_Value : 0);
     }
-
 }

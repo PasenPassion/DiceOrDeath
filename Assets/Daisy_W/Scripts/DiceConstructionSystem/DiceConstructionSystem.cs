@@ -73,7 +73,7 @@ public class DiceConstructionSystem : MonoBehaviour
     ProcessState nextProcessState;
     void Start()
     {
-        processManager = FindObjectOfType<ProcessManager>();
+        processManager = ProcessManager.Instance;
         diceManager = FindObjectOfType<DiceManager>();
 
         foreach (Transform child in effectParent)
@@ -159,11 +159,25 @@ public class DiceConstructionSystem : MonoBehaviour
             else
                 effectParent.GetChild(i).GetComponent<Image>().sprite = effectSprite[8];
             DiceEffect effect = (DiceEffect)effectIndex;
+            //设置效果卡片属性
             randomEffectTypeList[i].effect = effect;
-            randomEffectTypeList[i].effectType =
-                changePointIndexList.Contains(effectIndex) ? DiceEffectType.ChangePoint :
-                coexistIndexList.Contains(effectIndex) ? DiceEffectType.Coexist : DiceEffectType.Upgrade;
+            if (changePointIndexList.Contains(effectIndex))
+            {
+                randomEffectTypeList[i].effectType = DiceEffectType.ChangePoint;
+                randomEffectTypeList[i].cost = 5;
+            }
+            else if (coexistIndexList.Contains(effectIndex))
+            {
+                randomEffectTypeList[i].effectType = DiceEffectType.Coexist;
+                randomEffectTypeList[i].cost = 8;
+            }
+            else if (upgradeIndexList.Contains(effectIndex))
+            {
+                randomEffectTypeList[i].effectType = DiceEffectType.Upgrade;
+                randomEffectTypeList[i].cost = 12;
+            }
             randomEffectTypeList[i].description = effectDescription[effect];
+
             temp.Remove(effectIndex);
 
         }

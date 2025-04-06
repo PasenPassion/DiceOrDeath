@@ -5,6 +5,8 @@ using UnityEngine.SceneManagement;
 using EasyTransition;
 using Unity.VisualScripting;
 using TMPro;
+using UnityEngine.UI;
+using DG.Tweening;
 
 //结算达标后先进入新关卡，在进入新关卡后出现构筑界面
 public enum ProcessState
@@ -39,6 +41,8 @@ public class ProcessManager : MonoBehaviour
     public TextMeshProUGUI levelText;
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI coinsText;
+    public TextMeshProUGUI CS_coinsText;
+    public Image settleImage;
 
     [Header("骰子管理器")]
     public DiceManager diceManager;
@@ -62,6 +66,10 @@ public class ProcessManager : MonoBehaviour
     [Header("玩家金币数")]
     public int coins = 0;
 
+    [Header("结算界面图片")]
+    public Sprite[] settleSprites;
+
+    float settleTime = 2.5f;
     bool isNewGame = true;//是否是新流程
     private void Awake()
     {
@@ -94,13 +102,13 @@ public class ProcessManager : MonoBehaviour
                 DisplayGridEffectConstructionWindow(nextState);
                 break;
             case ProcessState.GridProbabilityConstruction:
-                DisplayGridProbabilityConstructionWindow(nextState);
+                DisplayGridProbabilityConstructionWindow(ProcessState.GenerateMap);
                 break;
             case ProcessState.DiceConstruction:
                 DisplayDiceConstructionWindow(nextState);
                 break;
             case ProcessState.GenerateMap:
-                GenerateMap(nextState);
+                GenerateMap(ProcessState.GameStart);
                 break;
             case ProcessState.GameStart:
                 GameStart();
@@ -122,6 +130,8 @@ public class ProcessManager : MonoBehaviour
     /// </summary>
     void DisplayGridEffectConstructionWindow(ProcessState nextState)
     {
+        CS_coinsText.gameObject.SetActive(true);
+        UpdateCS_CoinsText();
         processState = ProcessState.GridEffectConstruction;
         gridEffectCS.gameObject.SetActive(true);
         gridEffectCS.IdentifyNextProcess(nextState);
@@ -131,6 +141,8 @@ public class ProcessManager : MonoBehaviour
     /// </summary>
     void DisplayGridProbabilityConstructionWindow(ProcessState nextState)
     {
+        CS_coinsText.gameObject.SetActive(true);
+        UpdateCS_CoinsText();
         processState = ProcessState.GridProbabilityConstruction;
         gridProbabilityCS.gameObject.SetActive(true);
         gridProbabilityCS.IdentifyNextProcess(nextState);
@@ -140,18 +152,22 @@ public class ProcessManager : MonoBehaviour
     /// </summary>
     void DisplayDiceConstructionWindow(ProcessState nextState)
     {
+        CS_coinsText.gameObject.SetActive(true);
+        UpdateCS_CoinsText();
+        CS_coinsText.text = "Coins: " + coins;
         processState = ProcessState.DiceConstruction;
         diceConstructionSystem.gameObject.SetActive(true);
         diceConstructionSystem.IdentifyNextProcess(nextState);
     }
     void GenerateMap(ProcessState nextState)
     {
+        CS_coinsText.gameObject.SetActive(false);
         processState = ProcessState.GenerateMap;
         gridMapGenerator.StartGenerate(nextState);
     }
     void GameStart()
     {
-        SetText(true);
+        SetUI(true);
         processState = ProcessState.GameStart;
         diceManager.GameStart();
     }
@@ -164,21 +180,34 @@ public class ProcessManager : MonoBehaviour
         if (currentScore >= levelTargetScore)
         {
             //胜利进入下一关
-            Debug.Log("Congratulations! You have completed the level!");
-            TransitionManager.Instance.LoadScene(1, TransitionName, 0f);
+            DisplaySettleImage(settleSprites[0]);
+            if (currentLevel == 40)
+            {
+                changeState(ProcessState.EndGame, ProcessState.None);
+            }
+            TransitionManager.Instance.LoadScene(1, TransitionName, settleTime);
         }
         else
         {
             //失败
-            Debug.Log("Sorry, you failed to complete this level.");
+            DisplaySettleImage(settleSprites[1]);
             changeState(ProcessState.EndGame, ProcessState.None);
         }
+    }
+    void DisplaySettleImage(Sprite sprite)
+    {
+        settleImage.sprite = sprite;
+        settleImage.color = new Color(1, 1, 1, 0);
+        settleImage.gameObject.SetActive(true);
+        settleImage.DOFade(1, 1f);
     }
     void GameOver()
     {
         processState = ProcessState.EndGame;
-        Debug.Log("Game Over!");
-        TransitionManager.Instance.LoadScene(0, TransitionName, 0f);//返回开始界面
+        SceneManager.sceneLoaded -= ChangeLevel;
+        TransitionManager.Instance.LoadScene(0, TransitionName, settleTime);//返回开始界面
+        Destroy(gameObject);
+        ClearGrids();
     }
     #endregion
     #region 金币相关函数
@@ -197,6 +226,7 @@ public class ProcessManager : MonoBehaviour
     {
         coins += amount;
         coinsText.text = "Coins: " + coins;
+        UpdateCS_CoinsText();
     }
     #endregion
     /// <summary>
@@ -206,6 +236,11 @@ public class ProcessManager : MonoBehaviour
     public void SetGrids(Dictionary<Vector2Int, GridType> grids)
     {
         effectCalculation.SetGrids(grids);
+    }
+    //清空地块数据
+    void ClearGrids()
+    {
+        gridMapGenerator.ClearGrids();
     }
     void ChangeLevel(Scene scene, LoadSceneMode mode)
     {
@@ -220,7 +255,7 @@ public class ProcessManager : MonoBehaviour
         //TODO:根据关卡信息初始化分数等信息
         levelTargetScore += 100;
         currentScore = 0;
-        SetText(false);
+        SetUI(false);
 
         diceConstructionSystem = FindObjectOfType<DiceConstructionSystem>();
         diceConstructionSystem.gameObject.SetActive(false);
@@ -232,7 +267,6 @@ public class ProcessManager : MonoBehaviour
         //根据关卡数显示不同的构筑窗口（除第一关外后面每4关一循环）
         if (!isNewGame)
         {
-            Debug.Log("currentLevel:" + currentLevel);
             if ((currentLevel - 2) % 4 == 0)
             {
                 changeState(ProcessState.GridEffectConstruction, ProcessState.GenerateMap);
@@ -252,18 +286,31 @@ public class ProcessManager : MonoBehaviour
         }
 
     }
-    void SetText(bool isActivate)
+    void SetUI(bool isActivate)
     {
         levelText = effectCalculation.levelText;
         scoreText = effectCalculation.scoreText;
         coinsText = effectCalculation.coinsText;
+        CS_coinsText = effectCalculation.CS_coinsText;
+        settleImage = effectCalculation.settleImage;
 
         levelText.gameObject.SetActive(isActivate);
         scoreText.gameObject.SetActive(isActivate);
         coinsText.gameObject.SetActive(isActivate);
+        settleImage.gameObject.SetActive(false);
 
         levelText.text = "Level " + currentLevel;
         scoreText.text = "Score: " + currentScore + "/" + levelTargetScore;
         coinsText.text = "Coins: " + coins;
+    }
+    public void UpdateCS_CoinsText()
+    {
+        string moneyStr = coins.ToString();
+        string moneytext = "Coins: <sprite=10>";
+        foreach (char c in moneyStr)
+        {
+            moneytext = moneytext + "<sprite=" + c + ">";
+        }
+        CS_coinsText.text = moneytext;
     }
 }

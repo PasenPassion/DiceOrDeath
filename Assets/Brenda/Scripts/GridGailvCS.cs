@@ -23,7 +23,7 @@ public class GridGailvCS : MonoBehaviour
     public TextMeshProUGUI DecreaseCostText;
     void Start()
     {
-        processManager = FindObjectOfType<ProcessManager>();
+        processManager = ProcessManager.Instance;
 
         NeedCreateObj.Add(GridType.Native, Resources.Load<GameObject>("Prefabs/Img/NativeGailvImg"));
         NeedCreateObj.Add(GridType.HolyMother, Resources.Load<GameObject>("Prefabs/Img/HolyMotherGailvImg"));
@@ -219,7 +219,7 @@ public class GridGailvCS : MonoBehaviour
     {
         AudioManager.Instance.PlaySfx("click");
         gameObject.SetActive(false);
-        processManager.changeState(nextProcessState, ProcessState.GameStart);
+        processManager.changeState(nextProcessState, ProcessState.None);
     }
 
 }
