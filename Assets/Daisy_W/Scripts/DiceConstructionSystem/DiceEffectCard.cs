@@ -108,12 +108,18 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
 
         if (targetUIWithMaxOverlap != null)
         {
-            if (!processManager.isEnoughCoins(cost))
+            int index = targetUIWithMaxOverlap.GetSiblingIndex();
+            //先判断钱是否充足和骰子面是否还有共用的位置
+            if (!processManager.isEnoughCoins(cost) || !CanCoexist(index))
             {
                 transform.DOMove(originalPosition, 0.4f);
+                highlightGrid.gameObject.SetActive(false);
                 return;
             }
             processManager.ChangeCoinsNumber(-cost);
+            //花完钱后更新刷新按钮的可交互性
+            constructionSystem.SetUpdateButtonActive();
+
             highlightGrid.gameObject.SetActive(false);
             Debug.Log("Add " + effect + " effect to " + targetUIWithMaxOverlap.name);
 
@@ -125,7 +131,19 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
             transform.DOMove(originalPosition, 0.4f);
         }
     }
-
+    bool CanCoexist(int index)
+    {
+        if (effectType == DiceEffectType.Coexist)
+        {
+            int count = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>().Points.Count;
+            //最多三个点数共用
+            if (count >= 3)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
     //得到与卡片重叠面积最大的目标UI
     private RectTransform GetTargetUIWithMaxOverlap()
     {

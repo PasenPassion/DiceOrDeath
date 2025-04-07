@@ -3,11 +3,12 @@ using UnityEngine;
 using DG.Tweening;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.Rendering;
 
 [System.Serializable]
 public class DiceSideData
 {
-    public int index;
+    public int index;//子物体序号
     public List<int> points;
     public PointAddMode addMode;
     public DiceMaterial material;
@@ -48,8 +49,16 @@ public class DiceManager : MonoBehaviour
     public Transform DiceRoot;
     [Tooltip("反映各个面和物体的映射关系的字典")]
     [SerializeField] private Dictionary<DiceSide, Transform> diceSides = new();
+    [Header("材质底片")]
+    public List<Sprite> materialSprites;
     [Header("骰子点数图片")]
     public List<Sprite> pointSprites;
+    [Header("印章图片")]
+    public List<Sprite> sealSprites;
+    [Header("左下角共用点数")]
+    public List<Sprite> coexistLeftSprites;
+    [Header("右上角共用点数")]
+    public List<Sprite> coexistRightSprites;
     [Header("骰子详情面板")]
     public Image detailImage;
 
@@ -101,8 +110,16 @@ public class DiceManager : MonoBehaviour
     }
     public void GameStart()
     {
-        ApplyRandomRotation();
         DiceRoot.gameObject.SetActive(true);
+        //更换骰子面显示和数据
+        for (int i = 0; i < DiceRoot.childCount; i++)
+        {
+            var child = DiceRoot.GetChild(i);
+            UpdateDiceSideSprites(child);
+            SaveDiceData(child, i);
+        }
+        ApplyRandomRotation();
+
     }
     void InitDiceSides()
     {
@@ -118,7 +135,7 @@ public class DiceManager : MonoBehaviour
     }
     void UpdateDiceSides()
     {
-        //更新字典和各面脚本
+        //更新字典和各面脚本信息
         for (int i = 0; i < DiceRoot.childCount; i++)
         {
             //该面的游戏物体
@@ -131,9 +148,6 @@ public class DiceManager : MonoBehaviour
             else
                 diceSides[side] = child;
             child.GetComponent<DiceBase>().CurrentSide = side;
-            //更换图片
-            int index = child.GetComponent<DiceBase>().Points[0] - 1;
-            child.GetComponent<SpriteRenderer>().sprite = pointSprites[index];
         }
 
     }
@@ -164,6 +178,49 @@ public class DiceManager : MonoBehaviour
         else
         {
             return DiceSide.Bottom;
+        }
+    }
+    void UpdateDiceSideSprites(Transform side)
+    {
+        var dice = side.GetComponent<DiceBase>();
+        //材质底片
+        var material = dice.Material;
+        side.GetComponent<SpriteRenderer>().sprite = materialSprites[(int)material];
+        //基础点数
+        var point0 = dice.Points[0];
+        side.GetChild(0).GetComponent<SpriteRenderer>().sprite = pointSprites[point0 - 1];
+        //印章
+        var seal = dice.Seal;
+        if (seal != Seal.None)
+        {
+            side.GetChild(1).gameObject.SetActive(true);
+            side.GetChild(1).GetComponent<SpriteRenderer>().sprite = sealSprites[(int)seal - 1];
+        }
+        else
+        {
+            side.GetChild(1).gameObject.SetActive(false);
+        }
+        //共用点数左
+        if (dice.Points.Count > 1)
+        {
+            var point1 = dice.Points[1];
+            side.GetChild(2).gameObject.SetActive(true);
+            side.GetChild(2).GetComponent<SpriteRenderer>().sprite = coexistLeftSprites[point1 - 1];
+        }
+        else
+        {
+            side.GetChild(2).gameObject.SetActive(false);
+        }
+        //共用点数右
+        if (dice.Points.Count > 2)
+        {
+            var point2 = dice.Points[2];
+            side.GetChild(3).gameObject.SetActive(true);
+            side.GetChild(3).GetComponent<SpriteRenderer>().sprite = coexistRightSprites[point2 - 1];
+        }
+        else
+        {
+            side.GetChild(3).gameObject.SetActive(false);
         }
     }
     void ApplyRandomRotation()
@@ -331,6 +388,16 @@ public class DiceManager : MonoBehaviour
             default:
                 break;
         }
+
+    }
+    void SaveDiceData(Transform child, int index)
+    {
+        var side = child.GetComponent<DiceBase>();
+        //保存骰子数据
+        DiceSideDatas[index].points = side.Points;
+        DiceSideDatas[index].addMode = side.AddMode;
+        DiceSideDatas[index].material = side.Material;
+        DiceSideDatas[index].seal = side.Seal;
     }
     void Move(Vector3 direction)
     {
@@ -373,6 +440,7 @@ public class DiceManager : MonoBehaviour
             targetPos.y + yOffset, targetPos.z - direction.z * gridSize / 2);
         targetRot = direction == Vector3.right ? new Vector3(0, 0, -90) : direction == Vector3.back ? new Vector3(-90, 0, 0) : Vector3.zero;
 
+
         var sequence = DOTween.Sequence();
         sequence.Append(DiceRoot.DOPath(new Vector3[] { DiceRoot.position, midPos, targetPos }, moveTime, PathType.CatmullRom)).
             Join(DiceRoot.DORotate(targetRot, moveTime, RotateMode.WorldAxisAdd)).SetEase(moveEase).
@@ -384,13 +452,14 @@ public class DiceManager : MonoBehaviour
         Vector3 camTargetPos = new Vector3(camTransform.position.x + direction.x * xCameraMove,
             camTransform.position.y, camTransform.position.z + direction.z * zCameraMove);
         sequence.Join(camTransform.DOMove(camTargetPos, moveTime)).SetEase(Ease.OutBounce);
+        //拾取金币
+        gridMapGenerator.CheckAndCollectCoin(currentPos);
     }
     void OnMoveComplete(Vector3 direction)
     {
         isMoving = false;
         RemainingMoveSteps--;
-        
-        gridMapGenerator.CheckAndCollectCoin(currentPos);
+
         var dice = diceSides[DiceSide.Bottom].GetComponent<DiceBase>();
         effectCalculation.CalculateFinalEffect(dice, currentPos);
         //关卡结算
@@ -429,6 +498,7 @@ public class DiceManager : MonoBehaviour
         diceSides[DiceSide.Left].GetComponent<DiceBase>().CurrentSide = DiceSide.Left;
 
         currentPos.y++;
+        SetLayer();
     }
     void RollFront()
     {
@@ -449,9 +519,16 @@ public class DiceManager : MonoBehaviour
         diceSides[DiceSide.Back].GetComponent<DiceBase>().CurrentSide = DiceSide.Back;
 
         currentPos.x++;
+        SetLayer();
     }
 
-
+    void SetLayer()
+    {
+        foreach (Transform side in DiceRoot)
+        {
+            side.GetComponent<SortingGroup>().sortingOrder = currentPos.x * 10 + currentPos.y + 100;
+        }
+    }
     void DisplayDiceBackOrNot(bool isDisplay)
     {
         List<GameObject> frontSides = new(){

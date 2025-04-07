@@ -14,6 +14,7 @@ public enum ProcessState
     DiceConstruction,//骰子构筑
     GridEffectConstruction,//格子效果构筑
     GridProbabilityConstruction,//格子概率构筑
+    EnterNewLevel,//进入新关卡
     GenerateMap,//生成地图
     GameStart,//游戏开始
     LevelCompletion,//关卡结算
@@ -70,7 +71,7 @@ public class ProcessManager : MonoBehaviour
     public Sprite[] settleSprites;
 
     float settleTime = 2.5f;
-    bool isNewGame = true;//是否是新流程
+    public bool isNewGame = true;//是否是新流程
     private void Awake()
     {
         if (Instance == null)
@@ -90,32 +91,46 @@ public class ProcessManager : MonoBehaviour
 
         if (isNewGame)
         {
-            isNewGame = false;
             changeState(ProcessState.GridEffectConstruction, ProcessState.GridProbabilityConstruction);
+            //changeState(ProcessState.DiceConstruction, ProcessState.GridEffectConstruction);
         }
     }
     public void changeState(ProcessState state, ProcessState nextState)
     {
+        Debug.Log($"change {state}");
         switch (state)
         {
             case ProcessState.GridEffectConstruction:
                 DisplayGridEffectConstructionWindow(nextState);
                 break;
+
             case ProcessState.GridProbabilityConstruction:
-                DisplayGridProbabilityConstructionWindow(ProcessState.GenerateMap);
+                if (!isNewGame)
+                    DisplayGridProbabilityConstructionWindow(ProcessState.EnterNewLevel);
+                else
+                    DisplayGridProbabilityConstructionWindow(ProcessState.GenerateMap);
                 break;
+
             case ProcessState.DiceConstruction:
                 DisplayDiceConstructionWindow(nextState);
                 break;
+
+            case ProcessState.EnterNewLevel:
+                EnterNewLevel();
+                break;
+
             case ProcessState.GenerateMap:
                 GenerateMap(ProcessState.GameStart);
                 break;
+
             case ProcessState.GameStart:
                 GameStart();
                 break;
+
             case ProcessState.LevelCompletion:
                 Settle();
                 break;
+
             case ProcessState.EndGame:
                 GameOver();
                 break;
@@ -154,7 +169,6 @@ public class ProcessManager : MonoBehaviour
     {
         CS_coinsText.gameObject.SetActive(true);
         UpdateCS_CoinsText();
-        CS_coinsText.text = "Coins: " + coins;
         processState = ProcessState.DiceConstruction;
         diceConstructionSystem.gameObject.SetActive(true);
         diceConstructionSystem.IdentifyNextProcess(nextState);
@@ -167,6 +181,11 @@ public class ProcessManager : MonoBehaviour
     }
     void GameStart()
     {
+        //开始第一次游戏后不视为新流程
+        if (isNewGame)
+        {
+            isNewGame = false;
+        }
         SetUI(true);
         processState = ProcessState.GameStart;
         diceManager.GameStart();
@@ -179,13 +198,15 @@ public class ProcessManager : MonoBehaviour
         processState = ProcessState.LevelCompletion;
         if (currentScore >= levelTargetScore)
         {
-            //胜利进入下一关
-            DisplaySettleImage(settleSprites[0]);
+            //胜利进入构筑界面
+            DisplayConstrutionWindow();
+
             if (currentLevel == 40)
             {
+                //显示胜利结算界面
+                DisplaySettleImage(settleSprites[0]);
                 changeState(ProcessState.EndGame, ProcessState.None);
             }
-            TransitionManager.Instance.LoadScene(1, TransitionName, settleTime);
         }
         else
         {
@@ -193,6 +214,10 @@ public class ProcessManager : MonoBehaviour
             DisplaySettleImage(settleSprites[1]);
             changeState(ProcessState.EndGame, ProcessState.None);
         }
+    }
+    void EnterNewLevel()
+    {
+        TransitionManager.Instance.LoadScene(1, TransitionName, 0f);
     }
     void DisplaySettleImage(Sprite sprite)
     {
@@ -207,7 +232,7 @@ public class ProcessManager : MonoBehaviour
         SceneManager.sceneLoaded -= ChangeLevel;
         TransitionManager.Instance.LoadScene(0, TransitionName, settleTime);//返回开始界面
         Destroy(gameObject);
-        ClearGrids();
+        ResetData();
     }
     #endregion
     #region 金币相关函数
@@ -237,14 +262,21 @@ public class ProcessManager : MonoBehaviour
     {
         effectCalculation.SetGrids(grids);
     }
-    //清空地块数据
-    void ClearGrids()
+    //重置静态数据
+    void ResetData()
     {
         GridManager.AllActiveGrids.Clear();
+        DiceManager.DiceSideDatas = new List<DiceSideData>() {
+            new DiceSideData() { index = 0, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 1, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 2, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 3, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 4, points = new List<int>() { 3 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 5, points = new List<int>() { 4 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            };
     }
     void ChangeLevel(Scene scene, LoadSceneMode mode)
     {
-        Debug.Log("ChangeLevel");
         //重新赋值管理器
         diceManager = FindObjectOfType<DiceManager>();
         gridManager = FindObjectOfType<GridManager>();
@@ -264,25 +296,26 @@ public class ProcessManager : MonoBehaviour
         gridProbabilityCS = FindObjectOfType<GridGailvCS>();
         gridProbabilityCS.gameObject.SetActive(false);
 
-        //根据关卡数显示不同的构筑窗口（除第一关外后面每4关一循环）
-        if (!isNewGame)
+    }
+    void DisplayConstrutionWindow()
+    {
+        //根据关卡数显示不同的构筑窗口（每4关一循环）
+
+        if ((currentLevel - 1) % 4 == 0)
         {
-            if ((currentLevel - 2) % 4 == 0)
-            {
-                changeState(ProcessState.GridEffectConstruction, ProcessState.GenerateMap);
-            }
-            else if ((currentLevel - 2) % 4 == 1)
-            {
-                changeState(ProcessState.GridEffectConstruction, ProcessState.GridProbabilityConstruction);
-            }
-            else if ((currentLevel - 2) % 4 == 2)
-            {
-                changeState(ProcessState.GridEffectConstruction, ProcessState.GenerateMap);
-            }
-            else if ((currentLevel - 2) % 4 == 3)
-            {
-                changeState(ProcessState.DiceConstruction, ProcessState.GridProbabilityConstruction);
-            }
+            changeState(ProcessState.GridEffectConstruction, ProcessState.EnterNewLevel);
+        }
+        else if ((currentLevel - 1) % 4 == 1)
+        {
+            changeState(ProcessState.GridEffectConstruction, ProcessState.GridProbabilityConstruction);
+        }
+        else if ((currentLevel - 1) % 4 == 2)
+        {
+            changeState(ProcessState.GridEffectConstruction, ProcessState.EnterNewLevel);
+        }
+        else if ((currentLevel - 1) % 4 == 3)
+        {
+            changeState(ProcessState.DiceConstruction, ProcessState.GridProbabilityConstruction);
         }
 
     }

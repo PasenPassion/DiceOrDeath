@@ -43,7 +43,7 @@ public class GridEffectCS : MonoBehaviour
     void Start()
     {
         processManager = ProcessManager.Instance;
-        if (processManager.currentLevel == 1)
+        if (processManager.isNewGame)
         {
             GridBase.NativeGrid = new(GridType.Native, true, GridEffectType.None, 0f, NativeGridsEffect, 6, 1);
             GridBase.HolyMotherGrid = new(GridType.HolyMother, false, GridEffectType.None, 0.15f, HolyMotherGridsEffect, 10, 2);

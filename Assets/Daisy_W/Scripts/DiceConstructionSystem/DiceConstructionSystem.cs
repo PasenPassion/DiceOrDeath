@@ -124,13 +124,7 @@ public class DiceConstructionSystem : MonoBehaviour
         processManager.ChangeCoinsNumber(-spendMoney);
         updateTimes++;
 
-        //下次刷新需要花费的钱
-        spendMoney = updateTimes * 2 + 4;
-        //设置刷新按钮可交互性
-        if (!processManager.isEnoughCoins(spendMoney))
-        {
-            updateButton.interactable = false;
-        }
+        SetUpdateButtonActive();
 
         string moneyStr = spendMoney.ToString();
         string moneytext = "<sprite=10>";
@@ -142,6 +136,17 @@ public class DiceConstructionSystem : MonoBehaviour
         updateMoneyText.text = moneytext;
         GetRandomEffect();
 
+    }
+    //设置刷新按钮的可交互性
+    public void SetUpdateButtonActive()
+    {
+        //下次刷新需要花费的钱
+        int spendMoney = updateTimes * 2 + 4;
+        //设置刷新按钮可交互性
+        if (!processManager.isEnoughCoins(spendMoney))
+        {
+            updateButton.interactable = false;
+        }
     }
     void GetRandomEffect()
     {

@@ -20,16 +20,16 @@ public enum PointAddMode
 }
 public enum Seal
 {
+    None,
     CoinAdd2,
-    NextMultiply3,
-    None
+    NextMultiply3
 }
 public enum DiceMaterial
 {
+    None,
     ScoreMultiply2,
     PointAdd2,
-    GridAdd40,
-    None
+    GridAdd40
 }
 public class DiceBase : MonoBehaviour
 {

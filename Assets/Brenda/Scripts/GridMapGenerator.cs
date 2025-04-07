@@ -27,11 +27,15 @@ public class GridMapGenerator : MonoBehaviour
     {
         processManager = ProcessManager.Instance;
         NeedCreate.Clear();
+        if(!processManager.isNewGame)
+        {
+            processManager.changeState(ProcessState.GenerateMap, ProcessState.GameStart);
+        }
     }
     public void StartGenerate(ProcessState nextState)
     {
         this.nextState = nextState;
-        if (processManager.currentLevel == 1 && IntToObj.Count == 0)
+        if (processManager.isNewGame && IntToObj.Count == 0)
         {
             LoadPrefabs();
         }
@@ -215,7 +219,9 @@ public class GridMapGenerator : MonoBehaviour
         {
             GameObject parentTile = tileInstances[pos];
             Vector3 coinPosition = parentTile.transform.position + Vector3.up * 1f;
-            GameObject coin = Instantiate(CoinPrefab, coinPosition, Quaternion.identity, parentTile.transform);
+            Quaternion coinRotation = CoinPrefab.transform.rotation;
+            GameObject coin = Instantiate(CoinPrefab, coinPosition, coinRotation, parentTile.transform);
+            coin.GetComponent<SpriteRenderer>().sortingOrder = 10 * pos.x + pos.y + 100;
             coin.name = "Coin";
         }
 
