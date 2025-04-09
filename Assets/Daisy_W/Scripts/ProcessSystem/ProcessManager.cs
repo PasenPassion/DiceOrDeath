@@ -170,7 +170,6 @@ public class ProcessManager : MonoBehaviour
         CS_coinsText.gameObject.SetActive(true);
         UpdateCS_CoinsText();
         processState = ProcessState.DiceConstruction;
-        diceConstructionSystem.gameObject.SetActive(true);
         diceConstructionSystem.IdentifyNextProcess(nextState);
     }
     void GenerateMap(ProcessState nextState)
@@ -250,7 +249,11 @@ public class ProcessManager : MonoBehaviour
     public void ChangeCoinsNumber(int amount)
     {
         coins += amount;
-        coinsText.text = "Coins: " + coins;
+        if (amount > 0)
+            effectCalculation.addScoreOrCoins(amount, false);
+        else
+            coinsText.text = "Coins: " + coins;
+
         UpdateCS_CoinsText();
     }
     #endregion
@@ -290,7 +293,7 @@ public class ProcessManager : MonoBehaviour
         SetUI(false);
 
         diceConstructionSystem = FindObjectOfType<DiceConstructionSystem>();
-        diceConstructionSystem.gameObject.SetActive(false);
+        //diceConstructionSystem.gameObject.SetActive(false);
         gridEffectCS = FindObjectOfType<GridEffectCS>();
         gridEffectCS.gameObject.SetActive(false);
         gridProbabilityCS = FindObjectOfType<GridGailvCS>();

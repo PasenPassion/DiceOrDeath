@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -14,9 +15,18 @@ public class EffectCalculation : MonoBehaviour
     public TextMeshProUGUI coinsText;
     public TextMeshProUGUI CS_coinsText;
     public Image settleImage;
+    public TextMeshProUGUI addScoreText;
+    public TextMeshProUGUI addCoinsText;
 
-    [Tooltip("是否有下一面3倍加成效果")]
-    bool have_NextMultiply3_Effect = false;
+    Color addScoreTextColor;
+    Color addCoinsTextColor;
+
+    [Tooltip("是否有下一面得分翻倍加成效果")]
+    bool have_NextMultiply_Effect = false;
+    float NextMultiply_Value = 0;
+    bool isNextSide = false;
+    [Tooltip("是否有得分翻倍加成效果")]
+    bool have_Multiply_Effect = false;
     float Multiply_Value = 0;
 
     [Tooltip("是否有格子底分加成效果")]
@@ -35,6 +45,8 @@ public class EffectCalculation : MonoBehaviour
         processManager = ProcessManager.Instance;
         gridManager = FindObjectOfType<GridManager>();
         diceManager = FindObjectOfType<DiceManager>();
+
+        addScoreTextColor = addScoreText.color;
     }
     /// <summary>
     /// 计算最终效果
@@ -46,6 +58,8 @@ public class EffectCalculation : MonoBehaviour
         float result = 0;
 
         have_AddGridValue = false;
+        if (have_NextMultiply_Effect)
+            isNextSide = true;
 
         var addMode = dice.AddMode;
         var points = dice.Points;
@@ -66,15 +80,64 @@ public class EffectCalculation : MonoBehaviour
         }
 
         //总分叠加效果
-        if (have_NextMultiply3_Effect)
+        if (have_NextMultiply_Effect && isNextSide)
+        {
+            result *= NextMultiply_Value;
+            have_NextMultiply_Effect = false;
+            isNextSide = false;
+        }
+        if (have_Multiply_Effect)
         {
             result *= Multiply_Value;
-            have_NextMultiply3_Effect = false;
+            have_Multiply_Effect = false;
         }
         //分数显示
         processManager.currentScore += result;
-        scoreText.text = "Score: " + processManager.currentScore.ToString("f0") + "/" + processManager.levelTargetScore;
+        addScoreOrCoins(result, true);
     }
+    public void addScoreOrCoins(float num, bool isScore)
+    {
+        TextMeshProUGUI addText;
+        TextMeshProUGUI totalText;
+        Color addColor;
+        if (isScore)
+        {
+            addText = addScoreText;
+            totalText = scoreText;
+            addColor = addScoreTextColor;
+        }
+        else
+        {
+            addText = addCoinsText;
+            totalText = coinsText;
+            addColor = addCoinsTextColor;
+        }
+
+        addText.gameObject.SetActive(true);
+        addText.color = addScoreTextColor;
+        addText.text = "+" + num.ToString("f0");
+
+        var sequence = DOTween.Sequence();
+        sequence.Append(addText.transform.DOScale(1.1f, 0.2f));
+        sequence.AppendCallback(() =>
+        {
+            if (isScore)
+                totalText.text = "Score: " + processManager.currentScore.ToString("f0") + "/" + processManager.levelTargetScore;
+            else
+                totalText.text = "Coins: " + processManager.coins.ToString("f0");
+        });
+        Color color = addColor;
+        color.a = 0;
+        sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
+            .Join(addText.transform.DOScale(1f, 0.2f))
+            .Join(addText.DOColor(color, 0.3f));
+        sequence.Append(totalText.transform.DOScale(1f, 0.2f));
+        sequence.OnComplete(() =>
+        {
+            addText.gameObject.SetActive(false);
+        });
+    }
+
     /// <summary>
     /// 计算单个骰子点数的效果
     /// </summary>
@@ -124,8 +187,8 @@ public class EffectCalculation : MonoBehaviour
                 break;
             case Seal.NextMultiply3:
                 {
-                    Multiply_Value = 3;
-                    have_NextMultiply3_Effect = true;
+                    NextMultiply_Value = 3;
+                    have_NextMultiply_Effect = true;
                 }
                 break;
             default:
@@ -135,7 +198,8 @@ public class EffectCalculation : MonoBehaviour
         {
             case DiceMaterial.ScoreMultiply2:
                 {
-                    result *= 2f;
+                    have_Multiply_Effect = true;
+                    Multiply_Value = 2;
                 }
                 break;
             case DiceMaterial.PointAdd2:

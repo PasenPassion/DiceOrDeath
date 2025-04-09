@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -5,59 +6,80 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     DiceManager diceManager;
+    DiceConstructionSystem diceConstructionSystem;
+    public GameObject detailPanel;
     public Image detailImage;
-    public Vector2 offset;
     TextMeshProUGUI detailText;
     //UI与非UI物体的区分
     RectTransform rectTransform;
+    public ShowDiceUI_Info parent;
+    public bool isEnter;
     //子物体序号
     int index;
     void Start()
     {
-        diceManager = FindObjectOfType<DiceManager>();
-        detailText = detailImage.GetComponentInChildren<TextMeshProUGUI>();
-
-        rectTransform = GetComponent<RectTransform>();
         //获取子物体序号
         index = transform.GetSiblingIndex();
-        if (rectTransform != null)
+        rectTransform = GetComponent<RectTransform>();
+        diceManager = FindObjectOfType<DiceManager>();
+        diceConstructionSystem = FindObjectOfType<DiceConstructionSystem>();
+        if (rectTransform == null)
+        {
+            detailText = detailImage.GetComponentInChildren<TextMeshProUGUI>();
+        }
+        else
+        {
             UpdateSprite();
+            parent = transform.parent.GetComponent<ShowDiceUI_Info>();
+        }
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        detailImage.gameObject.SetActive(true);
-        if (rectTransform != null)
-            detailImage.rectTransform.position = (Vector2)rectTransform.position + offset;
-
-        //获取该骰子面的信息
-        var dice = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>();
-        var points = dice.Points;
-        PointAddMode addMode = dice.AddMode;
-        Seal seal = dice.Seal;
-        DiceMaterial material = dice.Material;
-
-        string str = "当前点数:";
-        for (int i = 0; i < points.Count; i++)
+        if (rectTransform == null)
         {
-            if (i == 0)
-                str += points[i].ToString();
-            else
-                str += "." + points[i].ToString();
-        }
-        str += "\n加点方式:" + addMode.ToString();
-        str += "\n印章:" + seal.ToString();
-        str += "\n材质:" + material.ToString();
+            detailImage.gameObject.SetActive(true);
 
-        detailText.text = str;
+            //获取该骰子面的信息
+            var dice = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>();
+            var points = dice.Points;
+            PointAddMode addMode = dice.AddMode;
+            Seal seal = dice.Seal;
+            DiceMaterial material = dice.Material;
+
+            string str = "当前点数:";
+            for (int i = 0; i < points.Count; i++)
+            {
+                if (i == 0)
+                    str += points[i].ToString();
+                else
+                    str += "." + points[i].ToString();
+            }
+            str += "\n加点方式:" + addMode.ToString();
+            str += "\n印章:" + seal.ToString();
+            str += "\n材质:" + material.ToString();
+
+            detailText.text = str;
+        }
+        else
+        {
+            isEnter = true;
+            parent.ShowDetailPanel(index);
+        }
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        detailImage.gameObject.SetActive(false);
+        if (rectTransform == null)
+            detailImage.gameObject.SetActive(false);
+        else
+        {
+            isEnter = false;
+            parent.ExitPanel();
+        }
     }
     public void UpdateSprite()
     {
@@ -100,6 +122,15 @@ public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         else
         {
             transform.GetChild(3).gameObject.SetActive(false);
+        }
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        var sequence = DOTween.Sequence();
+        if (rectTransform == null)
+        {
+            diceConstructionSystem.ShowDiceDetailPanel(sequence);
         }
     }
 }

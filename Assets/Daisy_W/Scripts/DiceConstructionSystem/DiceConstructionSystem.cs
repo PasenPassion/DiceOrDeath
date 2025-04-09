@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -56,6 +57,10 @@ public class DiceConstructionSystem : MonoBehaviour
     ProcessManager processManager;
     DiceManager diceManager;
 
+    public GameObject diceDetailPanel;
+    public GameObject effectPanel;
+    public float detailPanelExitX = -10f;
+    public float detailPanelEnterX = -2f;
     public Transform diceParent;
     public Transform effectParent;
     public TextMeshProUGUI updateMoneyText;
@@ -75,7 +80,6 @@ public class DiceConstructionSystem : MonoBehaviour
     {
         processManager = ProcessManager.Instance;
         diceManager = FindObjectOfType<DiceManager>();
-
         foreach (Transform child in effectParent)
         {
             DiceEffectCard effectCard = child.GetComponent<DiceEffectCard>();
@@ -98,20 +102,41 @@ public class DiceConstructionSystem : MonoBehaviour
         }
 
         GetRandomEffect();
-        int update_spendMoney = updateTimes * 2 + 4;
+        
         //设置刷新按钮可交互性
-        if (!processManager.isEnoughCoins(update_spendMoney))
-        {
-            updateButton.interactable = false;
-        }
-        else
-        {
-            updateButton.interactable = true;
-        }
+        SetUpdateButtonActive();
+
+        diceDetailPanel.SetActive(false);
+        effectPanel.SetActive(false);
     }
     public void IdentifyNextProcess(ProcessState state)
     {
+        effectPanel.SetActive(true);
+        effectPanel.transform.localScale = Vector3.zero;
+        var sequence = DOTween.Sequence();
+        ShowDiceDetailPanel(sequence);
+        sequence.Append(effectPanel.transform.DOScale(1, 0.2f));
+
         nextProcessState = state;
+    }
+    public void ShowDiceDetailPanel(Sequence sequence)
+    {
+        diceDetailPanel.SetActive(true);
+        Vector3 pos = diceDetailPanel.transform.position;
+        pos.x = detailPanelExitX;
+        diceDetailPanel.transform.position = pos;
+        sequence.Append(diceDetailPanel.transform.DOMoveX(detailPanelEnterX, 0.3f));
+    }
+    public void ExitDiceDetailPanel(Sequence sequence)
+    {
+        sequence.Append(diceDetailPanel.transform.DOMoveX(detailPanelExitX, 0.3f));
+        sequence.AppendCallback(() =>
+        {
+            diceDetailPanel.SetActive(false);
+            Vector3 pos = diceDetailPanel.transform.position;
+            pos.x = detailPanelEnterX;
+            diceDetailPanel.transform.position = pos;
+        });
     }
     public void UpdateEffect()
     {
@@ -126,27 +151,28 @@ public class DiceConstructionSystem : MonoBehaviour
 
         SetUpdateButtonActive();
 
-        string moneyStr = spendMoney.ToString();
-        string moneytext = "<sprite=10>";
-        foreach (char c in moneyStr)
-        {
-            moneytext = moneytext + "<sprite=" + c + ">";
-
-        }
-        updateMoneyText.text = moneytext;
         GetRandomEffect();
 
     }
-    //设置刷新按钮的可交互性
+    //设置刷新按钮的可交互性和显示新的花费
     public void SetUpdateButtonActive()
     {
         //下次刷新需要花费的钱
         int spendMoney = updateTimes * 2 + 4;
+        string moneyStr = spendMoney.ToString();
+        string moneytext = "";
+        foreach (char c in moneyStr)
+        {
+            moneytext = moneytext + "<sprite=" + c + ">";
+        }
+        updateMoneyText.text = moneytext;
+
         //设置刷新按钮可交互性
         if (!processManager.isEnoughCoins(spendMoney))
         {
             updateButton.interactable = false;
         }
+
     }
     void GetRandomEffect()
     {
@@ -192,7 +218,14 @@ public class DiceConstructionSystem : MonoBehaviour
     public void closePanel()
     {
         AudioManager.Instance.PlaySfx("click");
-        gameObject.SetActive(false);
-        processManager.changeState(nextProcessState, ProcessState.GenerateMap);
+        var sequence = DOTween.Sequence();
+        sequence.Append(effectPanel.transform.DOScale(0, 0.2f));
+        ExitDiceDetailPanel(sequence);
+        sequence.OnComplete(() =>
+        {
+            effectPanel.SetActive(false);
+            processManager.changeState(nextProcessState, ProcessState.GenerateMap);
+
+        });
     }
 }

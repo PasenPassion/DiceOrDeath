@@ -116,11 +116,14 @@ public class DiceManager : MonoBehaviour
         {
             var child = DiceRoot.GetChild(i);
             UpdateDiceSideSprites(child);
-            SaveDiceData(child, i);
+            //SaveDiceData(child, i);
         }
         ApplyRandomRotation();
 
     }
+    /// <summary>
+    /// 初始化各个骰子面的脚本数据
+    /// </summary>
     void InitDiceSides()
     {
         for (int i = 0; i < DiceRoot.childCount; i++)
@@ -130,7 +133,6 @@ public class DiceManager : MonoBehaviour
             var sideData = DiceSideDatas[i];
             var side = GetSideType(child);
             child.GetComponent<DiceBase>().Initialize(this, side, sideData.index, sideData.points, sideData.addMode, sideData.material, sideData.seal);
-
         }
     }
     void UpdateDiceSides()
@@ -388,12 +390,16 @@ public class DiceManager : MonoBehaviour
             default:
                 break;
         }
-
+        SaveDiceData(diceSide, diceSideIndex);
     }
+    /// <summary>
+    /// 保存骰子数据
+    /// </summary>
+    /// <param name="child">物体Transform</param>
+    /// <param name="index">子物体序号</param>
     void SaveDiceData(Transform child, int index)
     {
         var side = child.GetComponent<DiceBase>();
-        //保存骰子数据
         DiceSideDatas[index].points = side.Points;
         DiceSideDatas[index].addMode = side.AddMode;
         DiceSideDatas[index].material = side.Material;
@@ -452,13 +458,14 @@ public class DiceManager : MonoBehaviour
         Vector3 camTargetPos = new Vector3(camTransform.position.x + direction.x * xCameraMove,
             camTransform.position.y, camTransform.position.z + direction.z * zCameraMove);
         sequence.Join(camTransform.DOMove(camTargetPos, moveTime)).SetEase(Ease.OutBounce);
-        //拾取金币
-        gridMapGenerator.CheckAndCollectCoin(currentPos);
+        
     }
     void OnMoveComplete(Vector3 direction)
     {
         isMoving = false;
         RemainingMoveSteps--;
+        //拾取金币
+        gridMapGenerator.CheckAndCollectCoin(currentPos);
 
         var dice = diceSides[DiceSide.Bottom].GetComponent<DiceBase>();
         effectCalculation.CalculateFinalEffect(dice, currentPos);
