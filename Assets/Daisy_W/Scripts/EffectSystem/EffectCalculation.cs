@@ -269,6 +269,7 @@ public class EffectCalculation : MonoBehaviour
     }
     float Partial(int level, int point, GridEffectType effectType)
     {
+        Debug.Log(effectType);
         if ((point % 2 == 1 && effectType == GridEffectType.PartialOddAdd)
             || (point % 2 == 0 && effectType == GridEffectType.PartialEvenAdd))
         {
@@ -278,6 +279,7 @@ public class EffectCalculation : MonoBehaviour
     }
     float Devoted(int level, int point, GridEffectType effectType)
     {
+        Debug.Log(effectType);
         if (point == 1 && effectType == GridEffectType.Devoted_1Add)
         {
             return (level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0)) * (2 + 0.5f * level);

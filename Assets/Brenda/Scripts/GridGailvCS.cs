@@ -158,10 +158,11 @@ public class GridGailvCS : MonoBehaviour
                 return;
             }
             processManager.ChangeCoinsNumber(-spendMoney);
+            clickCount++;
+            spendMoney = clickCount * 3 + 1;
             spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
             spendMoneyAndUpdateText(IncreaseCostText, spendMoney);
             AdjustFillAmount(ChooseOne, ChooseOne.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount - 0.04f);
-            clickCount++;
         }
     }
 
@@ -175,10 +176,11 @@ public class GridGailvCS : MonoBehaviour
                 return;
             }
             processManager.ChangeCoinsNumber(-spendMoney);
+            clickCount++;
+            spendMoney = clickCount * 3 + 1;
             spendMoneyAndUpdateText(IncreaseCostText, spendMoney);
             spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
             AdjustFillAmount(ChooseOne, ChooseOne.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount + 0.04f);
-            clickCount++;
         }
     }
 

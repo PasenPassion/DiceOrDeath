@@ -197,15 +197,15 @@ public class ProcessManager : MonoBehaviour
         processState = ProcessState.LevelCompletion;
         if (currentScore >= levelTargetScore)
         {
-            //胜利进入构筑界面
-            DisplayConstrutionWindow();
-
             if (currentLevel == 40)
             {
                 //显示胜利结算界面
                 DisplaySettleImage(settleSprites[0]);
                 changeState(ProcessState.EndGame, ProcessState.None);
+                return;
             }
+            //胜利进入构筑界面
+            DisplayConstrutionWindow();
         }
         else
         {

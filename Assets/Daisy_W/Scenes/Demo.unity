@@ -3964,8 +3964,8 @@ MonoBehaviour:
   maxMoveTimes: 21
   coins: 30
   settleSprites:
-  - {fileID: 21300000, guid: a1b2f95761bf77240af57c3d4dec721a, type: 3}
-  - {fileID: 21300000, guid: 9bdbd88c4b709f7479043c05dc5c6b28, type: 3}
+  - {fileID: 21300000, guid: a6f3c57aaa0703c4c986835c954d0799, type: 3}
+  - {fileID: 21300000, guid: df127789ed5082c42acbaad210cc76b5, type: 3}
   isNewGame: 1
 --- !u!1 &970472946
 GameObject:
@@ -8354,6 +8354,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2007143432}
     m_Modifications:
+    - target: {fileID: 1256754513513832982, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
+      propertyPath: JianGe
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 1875440068933116602, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
       propertyPath: m_Name
       value: GridGaiLvConstructionPanel

@@ -47,12 +47,12 @@ public class GridEffectCS : MonoBehaviour
         processManager = ProcessManager.Instance;
         if (processManager.isNewGame)
         {
-            GridBase.NativeGrid = new(GridType.Native, "普通",true, GridEffectType.None, 0f, NativeGridsEffect, 6, 1);
-            GridBase.HolyMotherGrid = new(GridType.HolyMother, "圣母",false, GridEffectType.None, 0.15f, HolyMotherGridsEffect, 10, 2);
-            GridBase.PartialGrid = new(GridType.Partial, "偏心",false, GridEffectType.None, 0.15f, PartialGridsEffect, 10, 3);
-            GridBase.DevotedGrid = new(GridType.Devoted, "专注",false, GridEffectType.None, 0.15f, DevotedGridsEffect, 10, 4);
-            GridBase.CoinGrid = new(GridType.Coin, "金币",false, GridEffectType.None, 0.15f, CoinGridsEffect, 15, 5);
-            GridBase.Mechanism1Grid = new(GridType.Mechanism_1, "机制1",false, GridEffectType.None, 0.15f, Mechanism_1GridsEffect, 10, 6);
+            GridBase.NativeGrid = new(GridType.Native, "普通", true, GridEffectType.None, 0f, NativeGridsEffect, 6, 1);
+            GridBase.HolyMotherGrid = new(GridType.HolyMother, "圣母", false, GridEffectType.None, 0.15f, HolyMotherGridsEffect, 10, 2);
+            GridBase.PartialGrid = new(GridType.Partial, "偏心", false, GridEffectType.None, 0.15f, PartialGridsEffect, 10, 3);
+            GridBase.DevotedGrid = new(GridType.Devoted, "专注", false, GridEffectType.None, 0.15f, DevotedGridsEffect, 10, 4);
+            GridBase.CoinGrid = new(GridType.Coin, "金币", false, GridEffectType.None, 0.15f, CoinGridsEffect, 15, 5);
+            GridBase.Mechanism1Grid = new(GridType.Mechanism_1, "机制1", false, GridEffectType.None, 0.15f, Mechanism_1GridsEffect, 10, 6);
             GridBase.Mechanism2Grid = new(GridType.Mechanism_2, "机制2", false, GridEffectType.None, 0.15f, Mechanism_2GridsEffect, 10, 7);
             GridBase.Mechanism3Grid = new(GridType.Mechanism_3, "机制3", false, GridEffectType.None, 0.15f, Mechanism_3GridsEffect, 10, 8);
             AllGrids.Add(GridBase.NativeGrid);
@@ -130,6 +130,10 @@ public class GridEffectCS : MonoBehaviour
             }
             processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
             OtherTotal += 0.15f;
+            if (TempGrids[ButtonID].gridType == GridType.Devoted || TempGrids[ButtonID].gridType == GridType.Partial)
+            {
+                TempGrids[ButtonID].effectType = Change(TempGrids[ButtonID].CurrentEffect);
+            }
             BuyGridList.Add(TempGrids[ButtonID]);
             GridManager.AllActiveGrids.Add(TempGrids[ButtonID].gridType, TempGrids[ButtonID]);
             TempGrids[ButtonID].N++;
@@ -167,16 +171,36 @@ public class GridEffectCS : MonoBehaviour
 
             }
             TempGrids[ButtonID].level++;
-            spendMoneyAndUpdateText(GridLevelTextList[ButtonID], TempGrids[ButtonID].level,false);
+            spendMoneyAndUpdateText(GridLevelTextList[ButtonID], TempGrids[ButtonID].level, false);
             //Debug.Log("name: " + TempGrids[ButtonID].gridType.ToString() + "n: " + TempGrids[ButtonID].N + "level: " + TempGrids[ButtonID].level);
             TempGrids[ButtonID].N++;
             spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost, true);
         }
     }
-    void spendMoneyAndUpdateText(TextMeshProUGUI text, int cost,bool isMoney)
+    GridEffectType Change(string effectName)
+    {
+        switch (effectName)
+        {
+            case "PartialOddAdd":
+                GridEffectType effectType1 = GridEffectType.PartialOddAdd;
+                return effectType1;
+            case "PartialEvenAdd":
+                GridEffectType effectType2 = GridEffectType.PartialEvenAdd;
+                return effectType2;
+            case "Devoted_1Add":
+                GridEffectType effectType3 = GridEffectType.Devoted_1Add;
+                return effectType3;
+            case "Devoted_2Add":
+                GridEffectType effectType4 = GridEffectType.Devoted_2Add;
+                return effectType4;
+            default:
+                return GridEffectType.None;
+        }
+    }
+    void spendMoneyAndUpdateText(TextMeshProUGUI text, int cost, bool isMoney)
     {
         string moneyStr = cost.ToString();
-        string moneytext="";
+        string moneytext = "";
         if (isMoney)
         {
             moneytext = "<sprite=10>";
@@ -205,9 +229,11 @@ public class GridEffectCS : MonoBehaviour
         OtherTotal = 0;
         foreach (var grids in GridManager.AllActiveGrids)
         {
-            OtherTotal += grids.Value.probability;
+            if (grids.Key != GridType.Native)
+            {
+                OtherTotal += grids.Value.probability;
+            }
         }
-
         if (OtherTotal <= 1)
         {
             GridBase.NativeGrid.probability = 1 - OtherTotal;
@@ -216,28 +242,28 @@ public class GridEffectCS : MonoBehaviour
         {
             float exceed = OtherTotal - 1;
             GridBase.NativeGrid.probability = 0;
-            
-                var previousGrids = GridManager.AllActiveGrids
-                    .Where(pair => !BuyGridList.Contains(pair.Value))
-                    .ToList();
 
-                // 求出这些地块原始概率的总和
-                float prevTotalProb = previousGrids.Sum(pair => pair.Value.probability);
+            var previousGrids = GridManager.AllActiveGrids
+                .Where(pair => !BuyGridList.Contains(pair.Value))
+                .ToList();
 
-                // 按比重分摊超出的部分
-                foreach (var pair in previousGrids)
-                {
-                    float originalProb = pair.Value.probability;
-                    float reduction = exceed * (originalProb / prevTotalProb);
-                    pair.Value.probability = Mathf.Max(0f, originalProb - reduction);
-                }
-            }
-            // 新添加的地块保持原概率
-            foreach (var pair in GridManager.AllActiveGrids)
+            // 求出这些地块原始概率的总和
+            float prevTotalProb = previousGrids.Sum(pair => pair.Value.probability);
+
+            // 按比重分摊超出的部分
+            foreach (var pair in previousGrids)
             {
-                //if (BuyGridList.Contains(pair.Value)) continue;
-                Debug.Log($"Grid: {pair.Key}, Final Probability: {pair.Value.probability}");
+                float originalProb = pair.Value.probability;
+                float reduction = exceed * (originalProb / prevTotalProb);
+                pair.Value.probability = Mathf.Max(0f, originalProb - reduction);
             }
+        }
+        // 新添加的地块保持原概率
+        foreach (var pair in GridManager.AllActiveGrids)
+        {
+            //if (BuyGridList.Contains(pair.Value)) continue;
+            Debug.Log($"Grid: {pair.Key}, Final Probability: {pair.Value.probability}");
+        }
 
     }
 

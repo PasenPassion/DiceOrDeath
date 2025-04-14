@@ -31,7 +31,7 @@ public class GridMapGenerator : MonoBehaviour
     {
         processManager = ProcessManager.Instance;
         NeedCreate.Clear();
-        if(!processManager.isNewGame)
+        if (!processManager.isNewGame)
         {
             processManager.changeState(ProcessState.GenerateMap, ProcessState.GameStart);
         }
@@ -51,7 +51,7 @@ public class GridMapGenerator : MonoBehaviour
         ShuffleGridTypes();
         PrintGrid();
         InstantiateGridObjects();
-            }
+    }
 
     void LoadPrefabs()
     {
@@ -97,17 +97,17 @@ public class GridMapGenerator : MonoBehaviour
         if (endPos.x >= finalStartPos.x && endPos.y < finalStartPos.y)
         {
             startPos = endPos;
-            //endPos.x = Mathf.Min(endPos.x + 1, xSteps);
-            endPos.x = finalStartPos.x;
+            endPos.x = Mathf.Min(endPos.x + 1, xSteps);
+            //endPos.x = finalStartPos.x;
             endPos.y = finalStartPos.y;
             FillRectangle(startPos, endPos);
         }
         else if (endPos.x < finalStartPos.x && endPos.y >= finalStartPos.y)
         {
             startPos = endPos;
-            //endPos.y = Mathf.Min(endPos.y + 1, ySteps);
+            endPos.y = Mathf.Min(endPos.y + 1, ySteps);
             endPos.x = finalStartPos.x;
-            endPos.y = finalStartPos.y;
+            //endPos.y = finalStartPos.y;
             FillRectangle(startPos, endPos);
         }
     }
@@ -208,30 +208,33 @@ public class GridMapGenerator : MonoBehaviour
                     GameObject gridObject = Instantiate(IntToObj[grid[i, j]], position, Quaternion.identity, this.transform);
                     gridObject.transform.localScale = Vector3.one * minScale; // 初始缩放
                     tileInstances.Add(gridPos, gridObject);
-
+                    int index = occupiedPositions.IndexOf(gridPos);
                     // 缩放动画（协程）
-                    StartCoroutine(ScaleUp(gridObject.transform));
+                    StartCoroutine(ScaleUp(gridObject.transform, index));
 
                     yield return new WaitForSeconds(0.05f); // 每个地块延迟出现
                 }
             }
         }
-
-        processManager.SetGrids(grids);
-        SpawnCoins(); // 等所有地块生成后再生成金币
-
-        // 生成完成
-        OnGenerateComplete();
     }
-    IEnumerator ScaleUp(Transform objTransform)
+    IEnumerator ScaleUp(Transform objTransform, int index)
     {
-        Vector3 targetScale = Vector3.one*maxScale;
+        Vector3 targetScale = Vector3.one * maxScale;
         while (Vector3.Distance(objTransform.localScale, targetScale) > 0.01f)
         {
             objTransform.localScale = Vector3.Lerp(objTransform.localScale, targetScale, Time.deltaTime * appearSpeed);
             yield return null;
         }
         objTransform.localScale = targetScale;
+
+        //所有地块生成完成
+        if (index == occupiedPositions.Count - 1)
+        {
+            processManager.SetGrids(grids);
+            SpawnCoins();
+            // 生成完成
+            OnGenerateComplete();
+        }
     }
     void SpawnCoins()
     {
