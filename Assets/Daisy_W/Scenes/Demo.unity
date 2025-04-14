@@ -999,7 +999,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -225, y: -96}
+  m_AnchoredPosition: {x: -198, y: -49}
   m_SizeDelta: {x: 175.7288, y: 44.7816}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &243293533
@@ -3453,6 +3453,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gridSpacing: 1.2
   CoinPrefab: {fileID: 6716816084630943485, guid: 640edaff335ec984b8aa0d1ec85e33e0, type: 3}
+  minScale: 0.2
+  appearSpeed: 5
+  maxScale: 1.1
 --- !u!4 &826958084
 Transform:
   m_ObjectHideFlags: 0
@@ -8354,10 +8357,6 @@ PrefabInstance:
     - target: {fileID: 1875440068933116602, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
       propertyPath: m_Name
       value: GridGaiLvConstructionPanel
-      objectReference: {fileID: 0}
-    - target: {fileID: 1875440068933116602, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8463186461320762172, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
       propertyPath: m_Pivot.x

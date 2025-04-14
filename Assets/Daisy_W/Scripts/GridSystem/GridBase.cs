@@ -27,6 +27,7 @@ public enum GridEffectType
 public class GridBase
 {
     public GridType gridType { get; set; }//格子类型
+    public string Name { get; set; }
     public bool isActivated { get; set; } = false;//格子是否激活
     public GridEffectType effectType { get; set; }//效果，只有一种
     public int level { get; set; } = 1;//格子等级
@@ -52,9 +53,10 @@ public class GridBase
     /// <param name="isActivated">是否激活</param>
     /// <param name="effectType">效果类型，只有一种效果就用None</param>
     /// <param name="probability">刷出概率</param>
-    public GridBase(GridType gridType, bool isActivated, GridEffectType effectType, float probability, List<string> Effect, int Cost, int intType)
+    public GridBase(GridType gridType, string Name,bool isActivated, GridEffectType effectType, float probability, List<string> Effect, int Cost, int intType)
     {
         this.gridType = gridType;
+        this.Name = Name;
         this.isActivated = isActivated;
         this.effectType = effectType;
         this.level = 1;//默认等级为1

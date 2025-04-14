@@ -11,11 +11,12 @@ public class GridGailvCS : MonoBehaviour
     public ProcessManager processManager;
     ProcessState nextProcessState;
     GameObject ChooseOne;
+    public GameObject Frame;
     Transform ImgParent;
-    Dictionary<GridType, GameObject> NeedCreateObj = new Dictionary<GridType, GameObject>();
+    public static Dictionary<GridType, GameObject> NeedCreateObj = new Dictionary<GridType, GameObject>();
     List<GameObject> CreateObj = new List<GameObject>();
     Dictionary<GameObject, GridBase> ObjectToGridMap = new Dictionary<GameObject, GridBase>();
-    [SerializeField] private int JianGe;
+    [SerializeField] private float JianGe;
     private float fillAnimationDuration = 1f;
 
     int clickCount = 1;
@@ -24,15 +25,17 @@ public class GridGailvCS : MonoBehaviour
     void Start()
     {
         processManager = ProcessManager.Instance;
-
-        NeedCreateObj.Add(GridType.Native, Resources.Load<GameObject>("Prefabs/Img/NativeGailvImg"));
-        NeedCreateObj.Add(GridType.HolyMother, Resources.Load<GameObject>("Prefabs/Img/HolyMotherGailvImg"));
-        NeedCreateObj.Add(GridType.Partial, Resources.Load<GameObject>("Prefabs/Img/PartialGailvImg"));
-        NeedCreateObj.Add(GridType.Devoted, Resources.Load<GameObject>("Prefabs/Img/DevotedGailvImg"));
-        NeedCreateObj.Add(GridType.Coin, Resources.Load<GameObject>("Prefabs/Img/CoinGailvImg"));
-        NeedCreateObj.Add(GridType.Mechanism_1, Resources.Load<GameObject>("Prefabs/Img/Mechanism_1Img"));
-        NeedCreateObj.Add(GridType.Mechanism_2, Resources.Load<GameObject>("Prefabs/Img/Mechanism_2Img"));
-        NeedCreateObj.Add(GridType.Mechanism_3, Resources.Load<GameObject>("Prefabs/Img/Mechanism_3Img"));
+        if (processManager.isNewGame)
+        {
+            NeedCreateObj.Add(GridType.Native, Resources.Load<GameObject>("Prefabs/UI/Native"));
+            NeedCreateObj.Add(GridType.HolyMother, Resources.Load<GameObject>("Prefabs/UI/HolyMother"));
+            NeedCreateObj.Add(GridType.Partial, Resources.Load<GameObject>("Prefabs/UI/Partial"));
+            NeedCreateObj.Add(GridType.Devoted, Resources.Load<GameObject>("Prefabs/UI/Devoted"));
+            NeedCreateObj.Add(GridType.Coin, Resources.Load<GameObject>("Prefabs/UI/Coin"));
+            NeedCreateObj.Add(GridType.Mechanism_1, Resources.Load<GameObject>("Prefabs/UI/Mechanism_1"));
+            NeedCreateObj.Add(GridType.Mechanism_2, Resources.Load<GameObject>("Prefabs/UI/Mechanism_2"));
+            NeedCreateObj.Add(GridType.Mechanism_3, Resources.Load<GameObject>("Prefabs/UI/Mechanism_3"));
+        }
         ImgParent = transform.Find("Imgs");
         Create();
         Choose();
@@ -41,25 +44,11 @@ public class GridGailvCS : MonoBehaviour
     {
         nextProcessState = state;
     }
-    float Compute(int count, int i)
-    {
-        float xOffset = 0;
-        if (count % 2 == 0)
-        {
-            xOffset = (i - count / 2) * JianGe + JianGe / 2;
-        }
-        else
-        {
-            int centerIndex = count / 2;
-            xOffset = (i - centerIndex) * JianGe;
-        }
-        return xOffset;
-    }
-
     void Create()
     {
         int count = GridManager.AllActiveGrids.Count;
         if (count == 0) return;
+
         int i = 0;
         foreach (var kvp in GridManager.AllActiveGrids)
         {
@@ -68,24 +57,22 @@ public class GridGailvCS : MonoBehaviour
 
             if (NeedCreateObj.TryGetValue(gridType, out GameObject prefab))
             {
-                GameObject instance = Instantiate(
-                    prefab,
-                    new Vector3(ImgParent.position.x + Compute(count, i), ImgParent.position.y, ImgParent.position.z),
-                    Quaternion.identity,
-                    ImgParent
-                );
+                Vector3 spawnPosition = ImgParent.position - new Vector3(0f, i * JianGe, 0f);
+                GameObject instance = Instantiate(prefab, spawnPosition, Quaternion.identity, ImgParent);
 
                 CreateObj.Add(instance);
                 ObjectToGridMap[instance] = gridBase;
 
-                Image img = instance.GetComponent<Image>();
+                Image img = instance.transform.Find("FillAmount").gameObject.GetComponent<Image>();
                 if (img != null)
                 {
                     img.fillAmount = 0f; // 初始化为 0
                 }
+
                 i++;
             }
         }
+
         StartCoroutine(FillAmountAnimation());
     }
 
@@ -103,7 +90,7 @@ public class GridGailvCS : MonoBehaviour
             {
                 if (obj != null)
                 {
-                    Image img = obj.GetComponent<Image>();
+                    Image img = obj.transform.Find("FillAmount").gameObject.GetComponent<Image>();
                     if (img != null)
                     {
                         img.fillAmount = Mathf.Lerp(0f, targetFillAmounts[obj], progress);
@@ -117,7 +104,7 @@ public class GridGailvCS : MonoBehaviour
         {
             if (obj != null)
             {
-                Image img = obj.GetComponent<Image>();
+                Image img = obj.transform.Find("FillAmount").gameObject.GetComponent<Image>();
                 if (img != null)
                 {
                     img.fillAmount = targetFillAmounts[obj]; // 确保填充最终达到目标值
@@ -129,7 +116,38 @@ public class GridGailvCS : MonoBehaviour
     {
         int a = UnityEngine.Random.Range(0, CreateObj.Count);
         ChooseOne = CreateObj[a];
+        StartRollAnimation(3, 0.1f);
     }
+    public void StartRollAnimation(int loops, float stayTime)
+    {
+        StartCoroutine(RollToChooseOne(loops, stayTime));
+    }
+
+    IEnumerator RollToChooseOne(int loops, float stayTime)
+    {
+        if (CreateObj.Count == 0 || ChooseOne == null || Frame == null) yield break;
+
+        int totalSteps = loops * CreateObj.Count;
+        int currentIndex = 0;
+
+        // 计算最终位置的 index
+        int finalIndex = CreateObj.IndexOf(ChooseOne);
+        totalSteps += finalIndex; // 多走到目标为止
+
+        for (int step = 0; step <= totalSteps; step++)
+        {
+            GameObject targetObj = CreateObj[currentIndex];
+            Frame.transform.position = targetObj.transform.position;
+
+            yield return new WaitForSeconds(stayTime);
+
+            currentIndex = (currentIndex + 1) % CreateObj.Count;
+        }
+
+        // 确保最后停在 ChooseOne 上
+        Frame.transform.position = ChooseOne.transform.position;
+    }
+
     public void Decrease()
     {
         if (ChooseOne != null)
@@ -142,7 +160,7 @@ public class GridGailvCS : MonoBehaviour
             processManager.ChangeCoinsNumber(-spendMoney);
             spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
             spendMoneyAndUpdateText(IncreaseCostText, spendMoney);
-            AdjustFillAmount(ChooseOne, ChooseOne.GetComponent<Image>().fillAmount - 0.04f);
+            AdjustFillAmount(ChooseOne, ChooseOne.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount - 0.04f);
             clickCount++;
         }
     }
@@ -159,7 +177,7 @@ public class GridGailvCS : MonoBehaviour
             processManager.ChangeCoinsNumber(-spendMoney);
             spendMoneyAndUpdateText(IncreaseCostText, spendMoney);
             spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
-            AdjustFillAmount(ChooseOne, ChooseOne.GetComponent<Image>().fillAmount + 0.04f);
+            AdjustFillAmount(ChooseOne, ChooseOne.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount + 0.04f);
             clickCount++;
         }
     }
@@ -179,11 +197,11 @@ public class GridGailvCS : MonoBehaviour
     {
         if (CreateObj.Count <= 1) return;
 
-        float totalFill = CreateObj.Sum(obj => obj.GetComponent<Image>().fillAmount);
-        float delta = newAmount - target.GetComponent<Image>().fillAmount;
+        float totalFill = CreateObj.Sum(obj => obj.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount);
+        float delta = newAmount - target.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount;
         float availableShare = -delta;
 
-        target.GetComponent<Image>().fillAmount = Mathf.Clamp(newAmount, 0f, 1f);
+        target.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount = Mathf.Clamp(newAmount, 0f, 1f);
 
         List<GameObject> otherObjects = CreateObj.Where(obj => obj != target).ToList();
         if (otherObjects.Count > 0)
@@ -192,8 +210,8 @@ public class GridGailvCS : MonoBehaviour
 
             foreach (GameObject obj in otherObjects)
             {
-                float newFill = obj.GetComponent<Image>().fillAmount + sharePerObject;
-                obj.GetComponent<Image>().fillAmount = Mathf.Clamp(newFill, 0f, 1f);
+                float newFill = obj.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount + sharePerObject;
+                obj.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount = Mathf.Clamp(newFill, 0f, 1f);
             }
         }
 
@@ -202,15 +220,15 @@ public class GridGailvCS : MonoBehaviour
 
     void NormalizeFillAmounts()
     {
-        float total = CreateObj.Sum(obj => obj.GetComponent<Image>().fillAmount);
+        float total = CreateObj.Sum(obj => obj.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount);
         if (total == 0) return;
 
         foreach (GameObject obj in CreateObj)
         {
-            obj.GetComponent<Image>().fillAmount /= total;
+            obj.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount /= total;
             if (ObjectToGridMap.TryGetValue(obj, out GridBase gridBase))
             {
-                gridBase.probability = obj.GetComponent<Image>().fillAmount;
+                gridBase.probability = obj.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount;
             }
         }
     }

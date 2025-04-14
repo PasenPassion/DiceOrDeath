@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -22,7 +23,10 @@ public class GridMapGenerator : MonoBehaviour
     List<Vector2Int> selectedPositions = new List<Vector2Int>();
     public GameObject CoinPrefab;
     Dictionary<Vector2Int, GameObject> tileInstances = new Dictionary<Vector2Int, GameObject>(); // 用于查找tile上金币
-
+    [Header("Grid Animation Settings")]
+    [SerializeField] private float minScale = 0.2f;         // 起始缩放值
+    [SerializeField] private float appearSpeed = 5.0f;      // 缩放速度（越大越快）
+    [SerializeField] private float maxScale = 1.1f;
     private void Start()
     {
         processManager = ProcessManager.Instance;
@@ -47,9 +51,7 @@ public class GridMapGenerator : MonoBehaviour
         ShuffleGridTypes();
         PrintGrid();
         InstantiateGridObjects();
-        //TODO:有动画后记得把这个回调放到别的地方
-        OnGenerateComplete();
-    }
+            }
 
     void LoadPrefabs()
     {
@@ -95,15 +97,17 @@ public class GridMapGenerator : MonoBehaviour
         if (endPos.x >= finalStartPos.x && endPos.y < finalStartPos.y)
         {
             startPos = endPos;
-            endPos.x = Mathf.Min(endPos.x + 1, xSteps);
+            //endPos.x = Mathf.Min(endPos.x + 1, xSteps);
+            endPos.x = finalStartPos.x;
             endPos.y = finalStartPos.y;
             FillRectangle(startPos, endPos);
         }
         else if (endPos.x < finalStartPos.x && endPos.y >= finalStartPos.y)
         {
             startPos = endPos;
-            endPos.y = Mathf.Min(endPos.y + 1, ySteps);
+            //endPos.y = Mathf.Min(endPos.y + 1, ySteps);
             endPos.x = finalStartPos.x;
+            endPos.y = finalStartPos.y;
             FillRectangle(startPos, endPos);
         }
     }
@@ -180,6 +184,10 @@ public class GridMapGenerator : MonoBehaviour
 
     void InstantiateGridObjects()
     {
+        StartCoroutine(AnimateInstantiateGrids());
+    }
+    IEnumerator AnimateInstantiateGrids()
+    {
         for (int i = 0; i < grid.GetLength(0); i++)
         {
             for (int j = 0; j < grid.GetLength(1); j++)
@@ -198,12 +206,35 @@ public class GridMapGenerator : MonoBehaviour
                         grids.Add(gridPos, type);
 
                     GameObject gridObject = Instantiate(IntToObj[grid[i, j]], position, Quaternion.identity, this.transform);
+                    gridObject.transform.localScale = Vector3.one * minScale; // 初始缩放
                     tileInstances.Add(gridPos, gridObject);
+
+                    // 缩放动画（协程）
+                    StartCoroutine(ScaleUp(gridObject.transform));
+
+                    yield return new WaitForSeconds(0.05f); // 每个地块延迟出现
                 }
             }
         }
-        processManager.SetGrids(grids);
 
+        processManager.SetGrids(grids);
+        SpawnCoins(); // 等所有地块生成后再生成金币
+
+        // 生成完成
+        OnGenerateComplete();
+    }
+    IEnumerator ScaleUp(Transform objTransform)
+    {
+        Vector3 targetScale = Vector3.one*maxScale;
+        while (Vector3.Distance(objTransform.localScale, targetScale) > 0.01f)
+        {
+            objTransform.localScale = Vector3.Lerp(objTransform.localScale, targetScale, Time.deltaTime * appearSpeed);
+            yield return null;
+        }
+        objTransform.localScale = targetScale;
+    }
+    void SpawnCoins()
+    {
         List<Vector2Int> availablePositions = new List<Vector2Int>(grids.Keys);
         while (selectedPositions.Count < CoinNumber && availablePositions.Count > 0)
         {
@@ -224,7 +255,6 @@ public class GridMapGenerator : MonoBehaviour
             coin.GetComponent<SpriteRenderer>().sortingOrder = 10 * pos.x + pos.y + 100;
             coin.name = "Coin";
         }
-
     }
 
     public bool HasTileAtPosition(Vector2Int pos)
