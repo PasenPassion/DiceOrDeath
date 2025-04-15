@@ -5231,6 +5231,7 @@ GameObject:
   - component: {fileID: 1527529919}
   - component: {fileID: 1527529921}
   - component: {fileID: 1527529920}
+  - component: {fileID: 1527529922}
   m_Layer: 5
   m_Name: settle
   m_TagString: Untagged
@@ -5295,6 +5296,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1527529918}
   m_CullTransparentMesh: 1
+--- !u!95 &1527529922
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1527529918}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 051e0a3e1bd539147988a853fff384af, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1595104176
 GameObject:
   m_ObjectHideFlags: 0
@@ -7197,6 +7219,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72a203102cbae3341b01cd20e94d728e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  diceManager: {fileID: 0}
   DescriptionData: {fileID: 4900000, guid: f10a0501660a8b74687515b9560a8c78, type: 3}
   pointImage:
   - {fileID: 1904685549}

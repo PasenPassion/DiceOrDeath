@@ -210,7 +210,9 @@ public class ProcessManager : MonoBehaviour
         else
         {
             //Ê§°Ü
-            DisplaySettleImage(settleSprites[1]);
+            //DisplaySettleImage(settleSprites[1]);
+            settleImage.gameObject.SetActive(true);
+            settleImage.GetComponent<Animator>().SetTrigger("lose");
             changeState(ProcessState.EndGame, ProcessState.None);
         }
     }

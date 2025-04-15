@@ -4,15 +4,18 @@ using UnityEngine;
 
 public enum GridType
 {
-    Native,//原生
+    XuTai,//原生
     HolyMother,//圣母
-    Partial,//偏心
-    Devoted,//专一
-    Coin,//金币
-    Mechanism_1,//机制1
-    Mechanism_2,//机制2
-    Mechanism_3,//机制3
+    QiQi,//偏心
+    XueMeng,
+    TaiYi,//专一
+    LingShu,
+    YiShu,//金币
+    YongDao,//机制1
+    ChuJia,//机制2
+    TaiQi,//机制3
 }
+//TODO:没用了的效果类型，删掉
 public enum GridEffectType
 {
     None,//无效果或只有一种效果
@@ -29,6 +32,7 @@ public class GridBase
     public GridType gridType { get; set; }//格子类型
     public string Name { get; set; }
     public bool isActivated { get; set; } = false;//格子是否激活
+    //TODO:没用的属性，可删
     public GridEffectType effectType { get; set; }//效果，只有一种
     public int level { get; set; } = 1;//格子等级
     public float probability { get; set; } = 0.1f;//格子触发概率

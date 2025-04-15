@@ -55,14 +55,14 @@ public class GridMapGenerator : MonoBehaviour
 
     void LoadPrefabs()
     {
-        IntToObj.Add(1, Resources.Load<GameObject>("Prefabs/Grids/Native"));
+        IntToObj.Add(1, Resources.Load<GameObject>("Prefabs/Grids/XuTai"));
         IntToObj.Add(2, Resources.Load<GameObject>("Prefabs/Grids/HolyMother"));
-        IntToObj.Add(3, Resources.Load<GameObject>("Prefabs/Grids/Partial"));
-        IntToObj.Add(4, Resources.Load<GameObject>("Prefabs/Grids/Devoted"));
-        IntToObj.Add(5, Resources.Load<GameObject>("Prefabs/Grids/Coin"));
-        IntToObj.Add(6, Resources.Load<GameObject>("Prefabs/Grids/Mechanism_1"));
-        IntToObj.Add(7, Resources.Load<GameObject>("Prefabs/Grids/Mechanism_2"));
-        IntToObj.Add(8, Resources.Load<GameObject>("Prefabs/Grids/Mechanism_3"));
+        IntToObj.Add(3, Resources.Load<GameObject>("Prefabs/Grids/QiQi"));
+        IntToObj.Add(4, Resources.Load<GameObject>("Prefabs/Grids/TaiYi"));
+        IntToObj.Add(5, Resources.Load<GameObject>("Prefabs/Grids/YiShu"));
+        IntToObj.Add(6, Resources.Load<GameObject>("Prefabs/Grids/YongDao"));
+        IntToObj.Add(7, Resources.Load<GameObject>("Prefabs/Grids/ChuJia"));
+        IntToObj.Add(8, Resources.Load<GameObject>("Prefabs/Grids/TaiQi"));
     }
 
     void GenerateMap()
@@ -256,7 +256,7 @@ public class GridMapGenerator : MonoBehaviour
             Quaternion coinRotation = CoinPrefab.transform.rotation;
             GameObject coin = Instantiate(CoinPrefab, coinPosition, coinRotation, parentTile.transform);
             coin.GetComponent<SpriteRenderer>().sortingOrder = 10 * pos.x + pos.y + 100;
-            coin.name = "Coin";
+            coin.name = "YiShu";
         }
     }
 
@@ -277,7 +277,7 @@ public class GridMapGenerator : MonoBehaviour
             GameObject tile;
             if (tileInstances.TryGetValue(pos, out tile))
             {
-                Transform coin = tile.transform.Find("Coin");
+                Transform coin = tile.transform.Find("YiShu");
                 if (coin != null)
                 {
                     Destroy(coin.gameObject);
@@ -292,15 +292,15 @@ public class GridMapGenerator : MonoBehaviour
     {
         switch (type)
         {
-            case 1: return GridType.Native;
+            case 1: return GridType.XuTai;
             case 2: return GridType.HolyMother;
-            case 3: return GridType.Partial;
-            case 4: return GridType.Devoted;
-            case 5: return GridType.Coin;
-            case 6: return GridType.Mechanism_1;
-            case 7: return GridType.Mechanism_2;
-            case 8: return GridType.Mechanism_3;
-            default: return GridType.Native;
+            case 3: return GridType.QiQi;
+            case 4: return GridType.TaiYi;
+            case 5: return GridType.YiShu;
+            case 6: return GridType.YongDao;
+            case 7: return GridType.ChuJia;
+            case 8: return GridType.TaiQi;
+            default: return GridType.XuTai;
         }
     }
 

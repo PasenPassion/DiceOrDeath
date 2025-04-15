@@ -8,7 +8,8 @@ using UnityEngine.UI;
 
 public class DiceUI_Info : MonoBehaviour
 {
-    DiceManager diceManager;
+    bool isNew = true;
+    public DiceManager diceManager;
     DiceConstructionSystem diceConstructionSystem;
     public TextAsset DescriptionData;
     Dictionary<DiceEffect, string> effectDescription = new();
@@ -19,9 +20,10 @@ public class DiceUI_Info : MonoBehaviour
     public TextMeshProUGUI materialText;
     public TextMeshProUGUI sealText;
     int index;
-    void Start()
+    void Init()
     {
         diceConstructionSystem = FindObjectOfType<DiceConstructionSystem>();
+        diceManager = FindObjectOfType<DiceManager>();
         //读取效果描述文本，存入字典
         foreach (string line in DescriptionData.text.Split('\n'))
         {
@@ -36,6 +38,11 @@ public class DiceUI_Info : MonoBehaviour
     }
     public void ShowDetail(int index)
     {
+        if (isNew)
+        {
+            isNew = false;
+            Init();
+        }
         gameObject.SetActive(true);
         this.index = index;
         UpdateSprite();
@@ -43,7 +50,6 @@ public class DiceUI_Info : MonoBehaviour
     }
     void UpdateText()
     {
-        diceManager = FindObjectOfType<DiceManager>();
         //获取该骰子面的信息
         var dice = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>();
         var points = dice.Points;
@@ -87,8 +93,6 @@ public class DiceUI_Info : MonoBehaviour
     }
     public void UpdateSprite()
     {
-        diceManager = FindObjectOfType<DiceManager>();
-
         var dice = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>();
 
         //基础点数

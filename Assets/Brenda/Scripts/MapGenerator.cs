@@ -28,14 +28,14 @@ public class MapGenerator : MonoBehaviour
 
     void LoadPrefabs()
     {
-        IntToObj.Add(1, Resources.Load<GameObject>("Prefabs/Grids/Native"));
+        IntToObj.Add(1, Resources.Load<GameObject>("Prefabs/Grids/XuTai"));
         IntToObj.Add(2, Resources.Load<GameObject>("Prefabs/Grids/HolyMother"));
-        IntToObj.Add(3, Resources.Load<GameObject>("Prefabs/Grids/Partial"));
-        IntToObj.Add(4, Resources.Load<GameObject>("Prefabs/Grids/Devoted"));
-        IntToObj.Add(5, Resources.Load<GameObject>("Prefabs/Grids/Coin"));
-        IntToObj.Add(6, Resources.Load<GameObject>("Prefabs/Grids/Mechanism_1"));
-        IntToObj.Add(7, Resources.Load<GameObject>("Prefabs/Grids/Mechanism_2"));
-        IntToObj.Add(8, Resources.Load<GameObject>("Prefabs/Grids/Mechanism_3"));
+        IntToObj.Add(3, Resources.Load<GameObject>("Prefabs/Grids/QiQi"));
+        IntToObj.Add(4, Resources.Load<GameObject>("Prefabs/Grids/TaiYi"));
+        IntToObj.Add(5, Resources.Load<GameObject>("Prefabs/Grids/YiShu"));
+        IntToObj.Add(6, Resources.Load<GameObject>("Prefabs/Grids/YongDao"));
+        IntToObj.Add(7, Resources.Load<GameObject>("Prefabs/Grids/ChuJia"));
+        IntToObj.Add(8, Resources.Load<GameObject>("Prefabs/Grids/TaiQi"));
     }
 
     void InitializeMapData()
@@ -180,21 +180,21 @@ public class MapGenerator : MonoBehaviour
     {
         switch (type)
         {
-            case GridType.Native:
+            case GridType.XuTai:
                 return 1;
             case GridType.HolyMother:
                 return 2;
-            case GridType.Partial:
+            case GridType.QiQi:
                 return 3;
-            case GridType.Devoted:
+            case GridType.TaiYi:
                 return 4;
-            case GridType.Coin:
+            case GridType.YiShu:
                 return 5;
-            case GridType.Mechanism_1:
+            case GridType.YongDao:
                 return 6;
-            case GridType.Mechanism_2:
+            case GridType.ChuJia:
                 return 7;
-            case GridType.Mechanism_3:
+            case GridType.TaiQi:
                 return 8;
                 default: return 0;
         }

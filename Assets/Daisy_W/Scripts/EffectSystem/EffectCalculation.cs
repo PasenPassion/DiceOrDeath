@@ -150,7 +150,7 @@ public class EffectCalculation : MonoBehaviour
         diceScore = CalculateDiceScore(dice, point);
 
         //通过坐标获取格子类型
-        GridType gridType = GridType.Native;
+        GridType gridType = GridType.XuTai;
         if (grids.ContainsKey(coordinate))
         {
             gridType = grids[coordinate];
@@ -160,7 +160,7 @@ public class EffectCalculation : MonoBehaviour
         gridScore = CalculateGridScore(gridType, point);
 
         //先列出特殊情况
-        if (gridType == GridType.Mechanism_3)
+        if (gridType == GridType.TaiQi)
         {
             result = gridScore;
             return result;
@@ -224,35 +224,41 @@ public class EffectCalculation : MonoBehaviour
         float result = 0;
         var grid = GridManager.AllActiveGrids[gridType];
         int level = grid.level;
-        var effect = grid.effectType;
+        //var effect = grid.effectType;
         grid.touchCount++;
         int touchCount = grid.touchCount;
 
         switch (gridType)
         {
-            case GridType.Native:
+            case GridType.XuTai:
                 result = Native_Effect(level);
                 break;
             case GridType.HolyMother:
                 result = HolyMother(level, point);
                 break;
-            case GridType.Partial:
-                result = Partial(level, point, effect);
+            case GridType.QiQi:
+                result = QiQi(level, point);
                 break;
-            case GridType.Devoted:
-                result = Devoted(level, point, effect);
+            case GridType.XueMeng:
+                result = XueMeng(level, point);
                 break;
-            case GridType.Coin:
-                result = Coin(level);
+            case GridType.TaiYi:
+                result = TaiYi(level, point);
                 break;
-            case GridType.Mechanism_1:
-                result = Mechanism_1(level);
+            case GridType.LingShu:
+                result = LingShu(level, point);
                 break;
-            case GridType.Mechanism_2:
-                result = Mechanism_2(level, touchCount);
+            case GridType.YiShu:
+                result = YiShu(level);
                 break;
-            case GridType.Mechanism_3:
-                result = Mechanism_3(level);
+            case GridType.YongDao:
+                result = YongDao(level);
+                break;
+            case GridType.ChuJia:
+                result = ChuJia(level, touchCount);
+                break;
+            case GridType.TaiQi:
+                result = TaiQi(level);
                 break;
             default:
                 break;
@@ -267,44 +273,53 @@ public class EffectCalculation : MonoBehaviour
     {
         return (level * 5 + 20) * (1 + point) + (have_AddGridValue ? Add_Grid_Value : 0);
     }
-    float Partial(int level, int point, GridEffectType effectType)
+    float QiQi(int level, int point)
     {
-        Debug.Log(effectType);
-        if ((point % 2 == 1 && effectType == GridEffectType.PartialOddAdd)
-            || (point % 2 == 0 && effectType == GridEffectType.PartialEvenAdd))
+        if (point % 2 == 1)
         {
             return (level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0)) * (1.5f + 0.25f * level);
         }
         return level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
     }
-    float Devoted(int level, int point, GridEffectType effectType)
+    float XueMeng(int level, int point)
     {
-        Debug.Log(effectType);
-        if (point == 1 && effectType == GridEffectType.Devoted_1Add)
+        if (point % 2 == 0)
+        {
+            return (level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0)) * (1.5f + 0.25f * level);
+        }
+        return level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+    }
+    float TaiYi(int level, int point)
+    {
+        if (point == 1)
         {
             return (level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0)) * (2 + 0.5f * level);
         }
-        else if (point == 2 && effectType == GridEffectType.Devoted_2Add)
+        return level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+    }
+    float LingShu(int level, int point)
+    {
+        if (point == 2)
         {
             return (level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0)) * (2.5f + 0.25f * level);
         }
         return level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
     }
-    float Coin(int level)
+    float YiShu(int level)
     {
         processManager.ChangeCoinsNumber(2);
         return level * 5 + 10 + (have_AddGridValue ? Add_Grid_Value : 0);
     }
-    float Mechanism_1(int level)
+    float YongDao(int level)
     {
         int steps = diceManager.currentRightMoveSteps;
         return ((level * 0.5f + 5) * steps + (have_AddGridValue ? Add_Grid_Value : 0)) + (level * 0.5f + 5) * steps;
     }
-    float Mechanism_2(int level, int touchCount)
+    float ChuJia(int level, int touchCount)
     {
         return (5 * level + (have_AddGridValue ? Add_Grid_Value : 0)) * touchCount * 2;
     }
-    float Mechanism_3(int level)
+    float TaiQi(int level)
     {
         return 100 * level + (have_AddGridValue ? Add_Grid_Value : 0);
     }

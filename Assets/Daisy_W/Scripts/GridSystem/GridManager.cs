@@ -17,9 +17,9 @@ public class GridManager : MonoBehaviour
             grid.Value.touchCount = 0;
         }
         //初始化需要被激活的格子，使其变成静态实例（在格子被激活时调用）
-        //GridBase.NativeGrid = new GridBase(GridType.Native, false, GridEffectType.None, 0.8f);
+        //GridBase.NativeGrid = new GridBase(GridType.XuTai, false, GridEffectType.None, 0.8f);
         //添加到字典中
-        //AllActiveGrids.Add(GridType.Native, GridBase.NativeGrid);
+        //AllActiveGrids.Add(GridType.XuTai, GridBase.NativeGrid);
     }
     public void AddEffect(GridType gridType, GridEffectType effect)
     {

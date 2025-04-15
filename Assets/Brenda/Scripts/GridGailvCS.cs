@@ -27,14 +27,14 @@ public class GridGailvCS : MonoBehaviour
         processManager = ProcessManager.Instance;
         if (processManager.isNewGame)
         {
-            NeedCreateObj.Add(GridType.Native, Resources.Load<GameObject>("Prefabs/UI/Native"));
+            NeedCreateObj.Add(GridType.XuTai, Resources.Load<GameObject>("Prefabs/UI/XuTai"));
             NeedCreateObj.Add(GridType.HolyMother, Resources.Load<GameObject>("Prefabs/UI/HolyMother"));
-            NeedCreateObj.Add(GridType.Partial, Resources.Load<GameObject>("Prefabs/UI/Partial"));
-            NeedCreateObj.Add(GridType.Devoted, Resources.Load<GameObject>("Prefabs/UI/Devoted"));
-            NeedCreateObj.Add(GridType.Coin, Resources.Load<GameObject>("Prefabs/UI/Coin"));
-            NeedCreateObj.Add(GridType.Mechanism_1, Resources.Load<GameObject>("Prefabs/UI/Mechanism_1"));
-            NeedCreateObj.Add(GridType.Mechanism_2, Resources.Load<GameObject>("Prefabs/UI/Mechanism_2"));
-            NeedCreateObj.Add(GridType.Mechanism_3, Resources.Load<GameObject>("Prefabs/UI/Mechanism_3"));
+            NeedCreateObj.Add(GridType.QiQi, Resources.Load<GameObject>("Prefabs/UI/QiQi"));
+            NeedCreateObj.Add(GridType.TaiYi, Resources.Load<GameObject>("Prefabs/UI/TaiYi"));
+            NeedCreateObj.Add(GridType.YiShu, Resources.Load<GameObject>("Prefabs/UI/YiShu"));
+            NeedCreateObj.Add(GridType.YongDao, Resources.Load<GameObject>("Prefabs/UI/YongDao"));
+            NeedCreateObj.Add(GridType.ChuJia, Resources.Load<GameObject>("Prefabs/UI/ChuJia"));
+            NeedCreateObj.Add(GridType.TaiQi, Resources.Load<GameObject>("Prefabs/UI/TaiQi"));
         }
         ImgParent = transform.Find("Imgs");
         Create();
