@@ -218,7 +218,7 @@ public class ProcessManager : MonoBehaviour
     }
     void EnterNewLevel()
     {
-        TransitionManager.Instance.LoadScene(1, TransitionName, 0f);
+        TransitionManager.Instance.LoadScene(2, TransitionName, 0f);
     }
     void DisplaySettleImage(Sprite sprite)
     {
@@ -231,7 +231,7 @@ public class ProcessManager : MonoBehaviour
     {
         processState = ProcessState.EndGame;
         SceneManager.sceneLoaded -= ChangeLevel;
-        TransitionManager.Instance.LoadScene(0, TransitionName, settleTime);//返回开始界面
+        TransitionManager.Instance.LoadScene(1, TransitionName, settleTime);//返回主界面
         Destroy(gameObject);
         ResetData();
     }

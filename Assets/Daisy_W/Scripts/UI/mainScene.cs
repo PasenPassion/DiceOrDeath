@@ -1,0 +1,43 @@
+using DG.Tweening;
+using EasyTransition;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class mainScene : MonoBehaviour
+{
+    public string TransitionName;
+    public int changeSceneIndex;
+    Button[] buttons;
+    Vector3 originalScale;
+    public float bigMultiple;
+    public float smallMultiple;
+    private void Start()
+    {
+        buttons = GetComponentsInChildren<Button>();
+        originalScale = buttons[0].transform.localScale;
+    }
+    public void StartGame()
+    {
+        TransitionManager.Instance.LoadScene(changeSceneIndex, TransitionName, 0f);
+    }
+    public void EnterNewButton(int index)
+    {
+        buttons[index].transform.DOScale(bigMultiple, 0.5f);
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            if (i != index)
+            {
+                buttons[i].transform.DOScale(smallMultiple, 0.5f);
+            }
+        }
+    }
+    public void ExitButton()
+    {
+        foreach (var button in buttons)
+        {
+            button.transform.DOScale(originalScale, 0.5f);
+        }
+    }
+}
