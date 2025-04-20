@@ -129,23 +129,20 @@ public class GridEffectCS : MonoBehaviour
         {
             GridImageList[i].sprite = Resources.Load<Sprite>("Arts/" + TempGrids[i].gridType.ToString());
             spendMoneyAndUpdateText(GridMoneyCostTextList[i], TempGrids[i].Cost, true);
-
+            int a = Random.Range(0, TempGrids[i].Effect.Count);
+            TempGrids[i].CurrentEffect = TempGrids[i].Effect[a];
             if (!TempGrids[i].isActivated)
             {
-                int a = Random.Range(0, TempGrids[i].Effect.Count);
-                TempGrids[i].CurrentEffect = TempGrids[i].Effect[a];
                 ButtonImageList[i].sprite = BuyImg;
             }
             else
             {
                 ButtonImageList[i].sprite = QiangHuaImg;
             }
-
             GridEffectTextList[i].text = TempGrids[i].CurrentEffect;
             GridNameTextList[i].text = TempGrids[i].Name;
             spendMoneyAndUpdateText(GridLevelTextList[i], TempGrids[i].level, false);
         }
-
         ShuaXinCount++;
         spendMoneyAndUpdateText(ShuaXinMoneyCostText, 2 * ShuaXinCount + 4, true);
     }
@@ -289,6 +286,15 @@ public class GridEffectCS : MonoBehaviour
     
     public void ResetGridsValue()
     {
-        AllGrids[1].ResetValue(true, 1, 0.15f, 0, 0, "", 8);
+        AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[1].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[2].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[3].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[4].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[5].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[6].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[7].ResetValue(false, 1, 0.15f, 0, 2, "", 15);
+        AllGrids[8].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[9].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
     }
 }

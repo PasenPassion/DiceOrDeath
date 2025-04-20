@@ -151,10 +151,13 @@ public class GridMapGenerator : MonoBehaviour
             else
                 NeedCreate.Add(kvp.Value.IntType, GridCount);
             Total += GridCount;
+            foreach (var a in NeedCreate)
+            {
+                Debug.Log(a.Key);
+            }
+            NeedCreate[1] = occupiedPositions.Count - Total;
         }
-        NeedCreate[1] = occupiedPositions.Count - Total;
     }
-
     void ReplaceOnesWithGridTypes()
     {
         int Num = 0;
@@ -295,11 +298,13 @@ public class GridMapGenerator : MonoBehaviour
             case 1: return GridType.XuTai;
             case 2: return GridType.HolyMother;
             case 3: return GridType.QiQi;
-            case 4: return GridType.TaiYi;
-            case 5: return GridType.YiShu;
-            case 6: return GridType.YongDao;
-            case 7: return GridType.ChuJia;
-            case 8: return GridType.TaiQi;
+            case 4: return GridType.XueMeng;
+            case 5: return GridType.TaiYi;
+            case 6: return GridType.LingShu;
+            case 7: return GridType.YiShu;
+            case 8: return GridType.YongDao;
+            case 9: return GridType.ChuJia;
+            case 10: return GridType.TaiQi;
             default: return GridType.XuTai;
         }
     }

@@ -8378,7 +8378,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1256754513513832982, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
       propertyPath: JianGe
-      value: 210
+      value: 160
       objectReference: {fileID: 0}
     - target: {fileID: 1875440068933116602, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
       propertyPath: m_Name

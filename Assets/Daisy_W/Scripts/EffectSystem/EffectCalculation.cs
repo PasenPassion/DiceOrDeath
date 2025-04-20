@@ -153,7 +153,6 @@ public class EffectCalculation : MonoBehaviour
         if (grids.ContainsKey(coordinate))
         {
             gridType = grids[coordinate];
-
         }
         //算格子分数
         gridScore = CalculateGridScore(gridType, point);
@@ -222,6 +221,7 @@ public class EffectCalculation : MonoBehaviour
     {
         float result = 0;
         var grid = GridEffectCS.AllActiveGrids[gridType];
+        
         int level = grid.level;
         //var effect = grid.effectType;
         grid.touchCount++;

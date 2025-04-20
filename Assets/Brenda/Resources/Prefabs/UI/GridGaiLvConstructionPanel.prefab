@@ -758,7 +758,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   processManager: {fileID: 0}
   Frame: {fileID: 9218794544888492085}
-  JianGe: 200
+  JianGe: 160
   IncreaseCostText: {fileID: 1736705531958887383}
   DecreaseCostText: {fileID: 4327642308505722031}
 --- !u!1 &2691513655372714609
@@ -869,7 +869,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 120}
+  m_AnchoredPosition: {x: 0, y: 116}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &9218794544888492085
