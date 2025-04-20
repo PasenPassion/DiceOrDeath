@@ -47,8 +47,8 @@ public class ProcessManager : MonoBehaviour
 
     [Header("骰子管理器")]
     public DiceManager diceManager;
-    [Header("格子管理器")]
-    public GridManager gridManager;
+    //[Header("格子管理器")]
+    //public GridManager gridManager;
     [Header("骰子构筑系统")]
     public DiceConstructionSystem diceConstructionSystem;
     [Header("格子效果构筑系统")]
@@ -270,7 +270,8 @@ public class ProcessManager : MonoBehaviour
     //重置静态数据
     void ResetData()
     {
-        GridManager.AllActiveGrids.Clear();
+        GridEffectCS.AllActiveGrids.Clear();
+        gridEffectCS.ResetGridsValue();
         DiceManager.DiceSideDatas = new List<DiceSideData>() {
             new DiceSideData() { index = 0, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
             new DiceSideData() { index = 1, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
@@ -284,7 +285,7 @@ public class ProcessManager : MonoBehaviour
     {
         //重新赋值管理器
         diceManager = FindObjectOfType<DiceManager>();
-        gridManager = FindObjectOfType<GridManager>();
+        //gridManager = FindObjectOfType<GridManager>();
         gridMapGenerator = FindObjectOfType<GridMapGenerator>();
         effectCalculation = FindObjectOfType<EffectCalculation>();
 
@@ -350,5 +351,9 @@ public class ProcessManager : MonoBehaviour
             moneytext = moneytext + "<sprite=" + c + ">";
         }
         CS_coinsText.text = moneytext;
+    }
+    private void OnApplicationQuit()
+    {
+        gridEffectCS.ResetGridsValue();
     }
 }

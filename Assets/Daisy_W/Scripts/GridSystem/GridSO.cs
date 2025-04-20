@@ -16,4 +16,14 @@ public class GridSO : ScriptableObject
     public string CurrentEffect;
     public int Cost;
     public int IntType;//类型的整数值（从1开始）
+    public void ResetValue(bool isActivated, int level, float probability, int touchCount, int N, string CurrentEffect, int Cost)
+    {
+        this.isActivated = isActivated;
+        this.level = level;
+        this.probability = probability;
+        this.touchCount = touchCount;
+        this.N = N;
+        this.CurrentEffect = CurrentEffect;
+        this.Cost = Cost;
+    }
 }

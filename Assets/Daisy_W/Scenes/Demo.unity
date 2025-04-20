@@ -3954,7 +3954,6 @@ MonoBehaviour:
   CS_coinsText: {fileID: 0}
   settleImage: {fileID: 0}
   diceManager: {fileID: 0}
-  gridManager: {fileID: 0}
   diceConstructionSystem: {fileID: 0}
   gridEffectCS: {fileID: 0}
   gridProbabilityCS: {fileID: 0}
@@ -8379,7 +8378,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1256754513513832982, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
       propertyPath: JianGe
-      value: 180
+      value: 210
       objectReference: {fileID: 0}
     - target: {fileID: 1875440068933116602, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
       propertyPath: m_Name

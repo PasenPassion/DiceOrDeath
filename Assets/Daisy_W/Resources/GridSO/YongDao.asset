@@ -21,6 +21,6 @@ MonoBehaviour:
   Effect:
   - "\u752C\u9053\u6548\u679C"
   N: 2
-  CurrentEffect: 
+  CurrentEffect: "\u752C\u9053\u6548\u679C"
   Cost: 10
   IntType: 8

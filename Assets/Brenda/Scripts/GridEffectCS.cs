@@ -25,7 +25,7 @@ public class GridEffectCS : MonoBehaviour
     public List<TextMeshProUGUI> GridLevelTextList = new List<TextMeshProUGUI>();
     [Header("地块激活强化金币Text")]
     public List<TextMeshProUGUI> GridMoneyCostTextList = new List<TextMeshProUGUI>();
-   
+
     List<GridSO> BuyGridList = new List<GridSO>();
     [Header("购买图片")]
     public Sprite BuyImg;
@@ -43,7 +43,7 @@ public class GridEffectCS : MonoBehaviour
         {
             AllGrids.Add(Resources.Load("GridSO/XuTai") as GridSO);
             AllGrids.Add(Resources.Load("GridSO/HolyMother") as GridSO);
-            AllGrids.Add(Resources.Load("GridSO/QiQi") as GridSO );
+            AllGrids.Add(Resources.Load("GridSO/QiQi") as GridSO);
             AllGrids.Add(Resources.Load("GridSO/XueMeng") as GridSO);
             AllGrids.Add(Resources.Load("GridSO/TaiYi") as GridSO);
             AllGrids.Add(Resources.Load("GridSO/LingShu") as GridSO);
@@ -177,7 +177,7 @@ public class GridEffectCS : MonoBehaviour
             }
             processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
             OtherTotal += 0.15f;
-            
+
             BuyGridList.Add(TempGrids[ButtonID]);
             AllActiveGrids.Add(TempGrids[ButtonID].gridType, TempGrids[ButtonID]);
             TempGrids[ButtonID].N++;
@@ -235,7 +235,7 @@ public class GridEffectCS : MonoBehaviour
         }
         text.text = moneytext;
     }
-    
+
     void Check()
     {
         OtherTotal = 0;
@@ -285,5 +285,10 @@ public class GridEffectCS : MonoBehaviour
         AudioManager.Instance.PlaySfx("click");
         gameObject.SetActive(false);
         processManager.changeState(nextProcessState, ProcessState.None);
+    }
+    
+    public void ResetGridsValue()
+    {
+        AllGrids[1].ResetValue(true, 1, 0.15f, 0, 0, "", 8);
     }
 }

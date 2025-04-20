@@ -8,7 +8,6 @@ using UnityEngine.UI;
 public class EffectCalculation : MonoBehaviour
 {
     ProcessManager processManager;
-    GridManager gridManager;
     DiceManager diceManager;
     public TextMeshProUGUI levelText;
     public TextMeshProUGUI scoreText;
@@ -43,7 +42,7 @@ public class EffectCalculation : MonoBehaviour
     void Start()
     {
         processManager = ProcessManager.Instance;
-        gridManager = FindObjectOfType<GridManager>();
+        //gridManager = FindObjectOfType<GridManager>();
         diceManager = FindObjectOfType<DiceManager>();
 
         addScoreTextColor = addScoreText.color;
@@ -222,7 +221,7 @@ public class EffectCalculation : MonoBehaviour
     float CalculateGridScore(GridType gridType, int point)
     {
         float result = 0;
-        var grid = GridManager.AllActiveGrids[gridType];
+        var grid = GridEffectCS.AllActiveGrids[gridType];
         int level = grid.level;
         //var effect = grid.effectType;
         grid.touchCount++;
