@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New GridSO", menuName = "Grid System/GridSO", order = 0)]
-public class CreateGridSO : ScriptableObject
+public class GridSO : ScriptableObject
 {
     public GridType gridType;//格子类型
     public string Name;
