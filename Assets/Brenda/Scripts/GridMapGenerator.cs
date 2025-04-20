@@ -211,7 +211,6 @@ public class GridMapGenerator : MonoBehaviour
                     int index = occupiedPositions.IndexOf(gridPos);
                     // 缩放动画（协程）
                     StartCoroutine(ScaleUp(gridObject.transform, index));
-
                     yield return new WaitForSeconds(0.05f); // 每个地块延迟出现
                 }
             }
@@ -226,7 +225,6 @@ public class GridMapGenerator : MonoBehaviour
             yield return null;
         }
         objTransform.localScale = targetScale;
-
         //所有地块生成完成
         if (index == occupiedPositions.Count - 1)
         {

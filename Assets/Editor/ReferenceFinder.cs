@@ -11,8 +11,8 @@ public static class ReferenceFinder
     static string[] allAssetPaths;
     static Thread thread;
 
-    [MenuItem("Assets/Find References In Project", false)]
-    [MenuItem("Assets/Find References In Project", false, 25)]
+    //[MenuItem("Assets/Find References In Project", false)]
+    //[MenuItem("Assets/Find References In Project", false, 25)]
     static void FindreAssetFerencesMenu()
     {
         Debug.LogError("查找资源引用");
