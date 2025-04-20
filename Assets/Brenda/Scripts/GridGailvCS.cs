@@ -15,7 +15,7 @@ public class GridGailvCS : MonoBehaviour
     Transform ImgParent;
     public static Dictionary<GridType, GameObject> NeedCreateObj = new Dictionary<GridType, GameObject>();
     List<GameObject> CreateObj = new List<GameObject>();
-    Dictionary<GameObject, GridBase> ObjectToGridMap = new Dictionary<GameObject, GridBase>();
+    Dictionary<GameObject, GridSO> ObjectToGridMap = new Dictionary<GameObject, GridSO>();
     [SerializeField] private float JianGe;
     private float fillAnimationDuration = 1f;
 
@@ -30,7 +30,9 @@ public class GridGailvCS : MonoBehaviour
             NeedCreateObj.Add(GridType.XuTai, Resources.Load<GameObject>("Prefabs/UI/XuTai"));
             NeedCreateObj.Add(GridType.HolyMother, Resources.Load<GameObject>("Prefabs/UI/HolyMother"));
             NeedCreateObj.Add(GridType.QiQi, Resources.Load<GameObject>("Prefabs/UI/QiQi"));
+            NeedCreateObj.Add(GridType.XueMeng, Resources.Load<GameObject>("Prefabs/UI/XueMeng"));
             NeedCreateObj.Add(GridType.TaiYi, Resources.Load<GameObject>("Prefabs/UI/TaiYi"));
+            NeedCreateObj.Add(GridType.LingShu, Resources.Load<GameObject>("Prefabs/UI/LingShu"));
             NeedCreateObj.Add(GridType.YiShu, Resources.Load<GameObject>("Prefabs/UI/YiShu"));
             NeedCreateObj.Add(GridType.YongDao, Resources.Load<GameObject>("Prefabs/UI/YongDao"));
             NeedCreateObj.Add(GridType.ChuJia, Resources.Load<GameObject>("Prefabs/UI/ChuJia"));
@@ -46,14 +48,14 @@ public class GridGailvCS : MonoBehaviour
     }
     void Create()
     {
-        int count = GridManager.AllActiveGrids.Count;
+        int count = GridEffectCS.AllActiveGrids.Count;
         if (count == 0) return;
 
         int i = 0;
-        foreach (var kvp in GridManager.AllActiveGrids)
+        foreach (var kvp in GridEffectCS.AllActiveGrids)
         {
             GridType gridType = kvp.Key;
-            GridBase gridBase = kvp.Value;
+            GridSO GridSO = kvp.Value;
 
             if (NeedCreateObj.TryGetValue(gridType, out GameObject prefab))
             {
@@ -61,7 +63,7 @@ public class GridGailvCS : MonoBehaviour
                 GameObject instance = Instantiate(prefab, spawnPosition, Quaternion.identity, ImgParent);
 
                 CreateObj.Add(instance);
-                ObjectToGridMap[instance] = gridBase;
+                ObjectToGridMap[instance] = GridSO;
 
                 Image img = instance.transform.Find("FillAmount").gameObject.GetComponent<Image>();
                 if (img != null)
@@ -228,9 +230,9 @@ public class GridGailvCS : MonoBehaviour
         foreach (GameObject obj in CreateObj)
         {
             obj.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount /= total;
-            if (ObjectToGridMap.TryGetValue(obj, out GridBase gridBase))
+            if (ObjectToGridMap.TryGetValue(obj, out GridSO GridSO))
             {
-                gridBase.probability = obj.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount;
+                GridSO.probability = obj.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount;
             }
         }
     }
