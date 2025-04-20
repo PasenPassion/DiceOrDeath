@@ -9,9 +9,10 @@ public class GridEffectCS : MonoBehaviour
 {
     public ProcessManager processManager;
     ProcessState nextProcessState;
+    public static Dictionary<GridType, GridSO> AllActiveGrids = new();
     //Dictionary<string,string> EffectDiscription=new Dictionary<string, string>();
-    List<GridBase> TempGrids = new List<GridBase>();
-    public static List<GridBase> AllGrids = new List<GridBase>();
+    List<GridSO> TempGrids = new List<GridSO>();
+    public static List<GridSO> AllGrids = new List<GridSO>();
     [Header("地块图片")]
     public List<Image> GridImageList = new List<Image>();
     [Header("按钮的切换图片（初始为购买")]
@@ -24,15 +25,8 @@ public class GridEffectCS : MonoBehaviour
     public List<TextMeshProUGUI> GridLevelTextList = new List<TextMeshProUGUI>();
     [Header("地块激活强化金币Text")]
     public List<TextMeshProUGUI> GridMoneyCostTextList = new List<TextMeshProUGUI>();
-    List<string> NativeGridsEffect = new List<string>() { "NativeGridsEffect" };
-    List<string> HolyMotherGridsEffect = new List<string>() { "HolyMotherGridsEffect" };
-    List<string> PartialGridsEffect = new List<string>() { "PartialOddAdd", "PartialEvenAdd" };
-    List<string> DevotedGridsEffect = new List<string>() { "Devoted_1Add", "Devoted_2Add" };
-    List<string> CoinGridsEffect = new List<string>() { "CoinGridsEffect" };
-    List<string> Mechanism_1GridsEffect = new List<string>() { "Mechanism_1GridsEffect" };
-    List<string> Mechanism_2GridsEffect = new List<string>() { "Mechanism_2GridsEffect" };
-    List<string> Mechanism_3GridsEffect = new List<string>() { "Mechanism_3GridsEffect" };
-    List<GridBase> BuyGridList = new List<GridBase>();
+   
+    List<GridSO> BuyGridList = new List<GridSO>();
     [Header("购买图片")]
     public Sprite BuyImg;
     [Header("强化图片")]
@@ -47,27 +41,24 @@ public class GridEffectCS : MonoBehaviour
         processManager = ProcessManager.Instance;
         if (processManager.isNewGame)
         {
-            GridBase.NativeGrid = new(GridType.XuTai, "普通", true, GridEffectType.None, 0f, NativeGridsEffect, 6, 1);
-            GridBase.HolyMotherGrid = new(GridType.HolyMother, "圣母", false, GridEffectType.None, 0.15f, HolyMotherGridsEffect, 10, 2);
-            GridBase.PartialGrid = new(GridType.QiQi, "偏心", false, GridEffectType.None, 0.15f, PartialGridsEffect, 10, 3);
-            GridBase.DevotedGrid = new(GridType.TaiYi, "专注", false, GridEffectType.None, 0.15f, DevotedGridsEffect, 10, 4);
-            GridBase.CoinGrid = new(GridType.YiShu, "金币", false, GridEffectType.None, 0.15f, CoinGridsEffect, 15, 5);
-            GridBase.Mechanism1Grid = new(GridType.YongDao, "机制1", false, GridEffectType.None, 0.15f, Mechanism_1GridsEffect, 10, 6);
-            GridBase.Mechanism2Grid = new(GridType.ChuJia, "机制2", false, GridEffectType.None, 0.15f, Mechanism_2GridsEffect, 10, 7);
-            GridBase.Mechanism3Grid = new(GridType.TaiQi, "机制3", false, GridEffectType.None, 0.15f, Mechanism_3GridsEffect, 10, 8);
-            AllGrids.Add(GridBase.NativeGrid);
-            AllGrids.Add(GridBase.HolyMotherGrid);
-            AllGrids.Add(GridBase.PartialGrid);
-            AllGrids.Add(GridBase.DevotedGrid);
-            AllGrids.Add(GridBase.CoinGrid);
-            AllGrids.Add(GridBase.Mechanism1Grid);
-            AllGrids.Add(GridBase.Mechanism2Grid);
-            AllGrids.Add(GridBase.Mechanism3Grid);
-            if (!GridManager.AllActiveGrids.ContainsKey(GridType.XuTai))
-                GridManager.AllActiveGrids.Add(GridType.XuTai, GridBase.NativeGrid);
+            AllGrids.Add(Resources.Load("GridSO/XuTai") as GridSO);
+            AllGrids.Add(Resources.Load("GridSO/HolyMother") as GridSO);
+            AllGrids.Add(Resources.Load("GridSO/QiQi") as GridSO );
+            AllGrids.Add(Resources.Load("GridSO/XueMeng") as GridSO);
+            AllGrids.Add(Resources.Load("GridSO/TaiYi") as GridSO);
+            AllGrids.Add(Resources.Load("GridSO/LingShu") as GridSO);
+            AllGrids.Add(Resources.Load("GridSO/YiShu") as GridSO);
+            AllGrids.Add(Resources.Load("GridSO/YongDao") as GridSO);
+            AllGrids.Add(Resources.Load("GridSO/ChuJia") as GridSO);
+            AllGrids.Add(Resources.Load("GridSO/TaiQi") as GridSO);
+            if (!AllActiveGrids.ContainsKey(GridType.XuTai))
+                AllActiveGrids.Add(GridType.XuTai, AllGrids[0]);
 
         }
-
+        foreach (var so in AllActiveGrids)
+        {
+            so.Value.touchCount = 0;
+        }
         Create();
         isFirst = false;
     }
@@ -79,25 +70,66 @@ public class GridEffectCS : MonoBehaviour
     {
         if (!isFirst)
         {
-            if (!processManager.isEnoughCoins(2 * ShuaXinCount + 4))
-            {
-                return;
-            }
+            if (!processManager.isEnoughCoins(2 * ShuaXinCount + 4)) return;
             processManager.ChangeCoinsNumber(-(2 * ShuaXinCount + 4));
         }
+
         TempGrids.Clear();
-        while (TempGrids.Count < GridImageList.Count)
+
+        // 第一步：构造一个候选列表
+        List<GridSO> candidates = new List<GridSO>(AllGrids);
+
+        GridSO qiqi = AllGrids.FirstOrDefault(g => g.gridType.ToString() == "QiQi");
+        GridSO xueMeng = AllGrids.FirstOrDefault(g => g.gridType.ToString() == "XueMeng");
+        GridSO taiYi = AllGrids.FirstOrDefault(g => g.gridType.ToString() == "TaiYi");
+        GridSO lingShu = AllGrids.FirstOrDefault(g => g.gridType.ToString() == "LingShu");
+
+        // 第二步：根据规则排除不合法项
+        if (!qiqi.isActivated && !xueMeng.isActivated)
         {
-            int a = Random.Range(0, AllGrids.Count);
-            if (!TempGrids.Contains(AllGrids[a]))
+            // 两个都没激活，可以保留一个
+            // 什么都不做，稍后判断组合
+        }
+        else if (qiqi.isActivated)
+        {
+            candidates.Remove(xueMeng);
+        }
+        else if (xueMeng.isActivated)
+        {
+            candidates.Remove(qiqi);
+        }
+
+        if (!taiYi.isActivated && !lingShu.isActivated)
+        {
+            // 两个都没激活，可以保留一个
+        }
+        else if (taiYi.isActivated)
+        {
+            candidates.Remove(lingShu);
+        }
+        else if (lingShu.isActivated)
+        {
+            candidates.Remove(taiYi);
+        }
+
+        // 第三步：不断尝试随机组合三个不重复的 GridSO
+        int tryCount = 100;
+        while (tryCount-- > 0)
+        {
+            List<GridSO> pick = candidates.OrderBy(x => Random.value).Take(3).ToList();
+            if (IsValidCombo(pick, qiqi, xueMeng, taiYi, lingShu))
             {
-                TempGrids.Add(AllGrids[a]);
+                TempGrids = pick;
+                break;
             }
         }
+
+        // 第四步：UI 更新等逻辑保持不变
         for (int i = 0; i < GridImageList.Count; i++)
         {
             GridImageList[i].sprite = Resources.Load<Sprite>("Arts/" + TempGrids[i].gridType.ToString());
             spendMoneyAndUpdateText(GridMoneyCostTextList[i], TempGrids[i].Cost, true);
+
             if (!TempGrids[i].isActivated)
             {
                 int a = Random.Range(0, TempGrids[i].Effect.Count);
@@ -108,17 +140,32 @@ public class GridEffectCS : MonoBehaviour
             {
                 ButtonImageList[i].sprite = QiangHuaImg;
             }
+
             GridEffectTextList[i].text = TempGrids[i].CurrentEffect;
             GridNameTextList[i].text = TempGrids[i].Name;
             spendMoneyAndUpdateText(GridLevelTextList[i], TempGrids[i].level, false);
         }
+
         ShuaXinCount++;
         spendMoneyAndUpdateText(ShuaXinMoneyCostText, 2 * ShuaXinCount + 4, true);
     }
 
-    void Buy(int ButtonID)
+    bool IsValidCombo(List<GridSO> list, GridSO qiqi, GridSO xueMeng, GridSO taiYi, GridSO lingShu)
     {
-        if (GridManager.AllActiveGrids.Count >= 5)
+        // 判断 QiQi 和 XueMeng 同时存在
+        if (list.Contains(qiqi) && list.Contains(xueMeng) && !qiqi.isActivated && !xueMeng.isActivated)
+            return false;
+
+        // 判断 TaiYi 和 LingShu 同时存在
+        if (list.Contains(taiYi) && list.Contains(lingShu) && !taiYi.isActivated && !lingShu.isActivated)
+            return false;
+
+        return true;
+    }
+
+    public void Buy(int ButtonID)
+    {
+        if (AllActiveGrids.Count >= 5)
         {
             return;
         }
@@ -130,12 +177,9 @@ public class GridEffectCS : MonoBehaviour
             }
             processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
             OtherTotal += 0.15f;
-            if (TempGrids[ButtonID].gridType == GridType.TaiYi || TempGrids[ButtonID].gridType == GridType.QiQi)
-            {
-                TempGrids[ButtonID].effectType = Change(TempGrids[ButtonID].CurrentEffect);
-            }
+            
             BuyGridList.Add(TempGrids[ButtonID]);
-            GridManager.AllActiveGrids.Add(TempGrids[ButtonID].gridType, TempGrids[ButtonID]);
+            AllActiveGrids.Add(TempGrids[ButtonID].gridType, TempGrids[ButtonID]);
             TempGrids[ButtonID].N++;
             if (TempGrids[ButtonID].gridType.ToString() == "TaiQi")
             {
@@ -177,26 +221,6 @@ public class GridEffectCS : MonoBehaviour
             spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost, true);
         }
     }
-    GridEffectType Change(string effectName)
-    {
-        switch (effectName)
-        {
-            case "PartialOddAdd":
-                GridEffectType effectType1 = GridEffectType.PartialOddAdd;
-                return effectType1;
-            case "PartialEvenAdd":
-                GridEffectType effectType2 = GridEffectType.PartialEvenAdd;
-                return effectType2;
-            case "Devoted_1Add":
-                GridEffectType effectType3 = GridEffectType.Devoted_1Add;
-                return effectType3;
-            case "Devoted_2Add":
-                GridEffectType effectType4 = GridEffectType.Devoted_2Add;
-                return effectType4;
-            default:
-                return GridEffectType.None;
-        }
-    }
     void spendMoneyAndUpdateText(TextMeshProUGUI text, int cost, bool isMoney)
     {
         string moneyStr = cost.ToString();
@@ -211,23 +235,11 @@ public class GridEffectCS : MonoBehaviour
         }
         text.text = moneytext;
     }
-    public void Buy1()
-    {
-        Buy(0);
-    }
-    public void Buy2()
-    {
-        Buy(1);
-    }
-
-    public void Buy3()
-    {
-        Buy(2);
-    }
+    
     void Check()
     {
         OtherTotal = 0;
-        foreach (var grids in GridManager.AllActiveGrids)
+        foreach (var grids in AllActiveGrids)
         {
             if (grids.Key != GridType.XuTai)
             {
@@ -236,14 +248,14 @@ public class GridEffectCS : MonoBehaviour
         }
         if (OtherTotal <= 1)
         {
-            GridBase.NativeGrid.probability = 1 - OtherTotal;
+            AllGrids[0].probability = 1 - OtherTotal;
         }
         else
         {
             float exceed = OtherTotal - 1;
-            GridBase.NativeGrid.probability = 0;
+            AllGrids[0].probability = 0;
 
-            var previousGrids = GridManager.AllActiveGrids
+            var previousGrids = AllActiveGrids
                 .Where(pair => !BuyGridList.Contains(pair.Value))
                 .ToList();
 
@@ -259,7 +271,7 @@ public class GridEffectCS : MonoBehaviour
             }
         }
         // 新添加的地块保持原概率
-        foreach (var pair in GridManager.AllActiveGrids)
+        foreach (var pair in AllActiveGrids)
         {
             //if (BuyGridList.Contains(pair.Value)) continue;
             Debug.Log($"Grid: {pair.Key}, Final Probability: {pair.Value.probability}");

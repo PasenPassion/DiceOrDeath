@@ -18,8 +18,9 @@ MonoBehaviour:
   level: 1
   probability: 0.15
   touchCount: 0
-  Effect: []
+  Effect:
+  - "\u5723\u6BCD\u6548\u679C"
   N: 2
-  CurrentEffect: 
-  Cost: 0
-  IntType: 0
+  CurrentEffect: "\u5723\u6BCD\u6548\u679C"
+  Cost: 10
+  IntType: 2

@@ -58,11 +58,13 @@ public class GridMapGenerator : MonoBehaviour
         IntToObj.Add(1, Resources.Load<GameObject>("Prefabs/Grids/XuTai"));
         IntToObj.Add(2, Resources.Load<GameObject>("Prefabs/Grids/HolyMother"));
         IntToObj.Add(3, Resources.Load<GameObject>("Prefabs/Grids/QiQi"));
-        IntToObj.Add(4, Resources.Load<GameObject>("Prefabs/Grids/TaiYi"));
-        IntToObj.Add(5, Resources.Load<GameObject>("Prefabs/Grids/YiShu"));
-        IntToObj.Add(6, Resources.Load<GameObject>("Prefabs/Grids/YongDao"));
-        IntToObj.Add(7, Resources.Load<GameObject>("Prefabs/Grids/ChuJia"));
-        IntToObj.Add(8, Resources.Load<GameObject>("Prefabs/Grids/TaiQi"));
+        IntToObj.Add(4, Resources.Load<GameObject>("Prefabs/Grids/XueMeng"));
+        IntToObj.Add(5, Resources.Load<GameObject>("Prefabs/Grids/TaiYi"));
+        IntToObj.Add(6, Resources.Load<GameObject>("Prefabs/Grids/LingShu"));
+        IntToObj.Add(7, Resources.Load<GameObject>("Prefabs/Grids/YiShu"));
+        IntToObj.Add(8, Resources.Load<GameObject>("Prefabs/Grids/YongDao"));
+        IntToObj.Add(9, Resources.Load<GameObject>("Prefabs/Grids/ChuJia"));
+        IntToObj.Add(10, Resources.Load<GameObject>("Prefabs/Grids/TaiQi"));
     }
 
     void GenerateMap()
@@ -141,7 +143,7 @@ public class GridMapGenerator : MonoBehaviour
             }
         }
         int Total = 0;
-        foreach (var kvp in GridManager.AllActiveGrids)
+        foreach (var kvp in GridEffectCS.AllActiveGrids)
         {
             int GridCount = (int)(kvp.Value.probability * occupiedPositions.Count);
             if (NeedCreate.ContainsKey(kvp.Value.IntType))
