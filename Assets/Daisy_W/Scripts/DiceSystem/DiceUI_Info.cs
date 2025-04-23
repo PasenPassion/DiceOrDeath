@@ -11,8 +11,7 @@ public class DiceUI_Info : MonoBehaviour
     bool isNew = true;
     public DiceManager diceManager;
     DiceConstructionSystem diceConstructionSystem;
-    public TextAsset DescriptionData;
-    Dictionary<DiceEffect, string> effectDescription = new();
+    
     public Image[] pointImage;
     public Image materialImage;
     public Image sealImage;
@@ -24,17 +23,6 @@ public class DiceUI_Info : MonoBehaviour
     {
         diceConstructionSystem = FindObjectOfType<DiceConstructionSystem>();
         diceManager = FindObjectOfType<DiceManager>();
-        //读取效果描述文本，存入字典
-        foreach (string line in DescriptionData.text.Split('\n'))
-        {
-            string[] effectInfo = line.Split('|');
-            if (effectInfo.Length == 2)
-            {
-                DiceEffect effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), effectInfo[0]);
-                string description = effectInfo[1];
-                effectDescription.Add(effect, description);
-            }
-        }
     }
     public void ShowDetail(int index)
     {
@@ -71,8 +59,7 @@ public class DiceUI_Info : MonoBehaviour
         if (material != DiceMaterial.None)
         {
             effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), material.ToString());
-            Debug.Log($"effect:{effect}+{material}");
-            materialText.text = effectDescription[effect];
+            materialText.text = ProcessManager.diceEffectDescription[effect];
         }
         else
         {
@@ -83,8 +70,7 @@ public class DiceUI_Info : MonoBehaviour
         if (seal != Seal.None)
         {
             effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), seal.ToString());
-            Debug.Log($"effect:{effect}+{seal}");
-            sealText.text = effectDescription[effect];
+            sealText.text = ProcessManager.diceEffectDescription[effect];
         }
         else
         {

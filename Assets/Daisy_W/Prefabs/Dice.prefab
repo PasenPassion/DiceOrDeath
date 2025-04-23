@@ -501,7 +501,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: 21300000, guid: 7a530c00c3518124f80be68ab28ba67f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 97d1204d628c4a0419a8fef0006da89f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -563,8 +563,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  detailPanel: {fileID: 0}
   detailImage: {fileID: 0}
-  offset: {x: 0, y: 0}
+  parent: {fileID: 0}
+  isEnter: 0
 --- !u!210 &5026051205379000395
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -826,7 +828,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: 21300000, guid: 7a530c00c3518124f80be68ab28ba67f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 97d1204d628c4a0419a8fef0006da89f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -888,8 +890,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  detailPanel: {fileID: 0}
   detailImage: {fileID: 0}
-  offset: {x: 0, y: 0}
+  parent: {fileID: 0}
+  isEnter: 0
 --- !u!210 &2194718159844311232
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -1378,7 +1382,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: 21300000, guid: 7a530c00c3518124f80be68ab28ba67f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 97d1204d628c4a0419a8fef0006da89f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1440,8 +1444,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  detailPanel: {fileID: 0}
   detailImage: {fileID: 0}
-  offset: {x: 0, y: 0}
+  parent: {fileID: 0}
+  isEnter: 0
 --- !u!210 &6707263547707425792
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -1871,7 +1877,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: 21300000, guid: 7a530c00c3518124f80be68ab28ba67f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 97d1204d628c4a0419a8fef0006da89f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1933,8 +1939,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  detailPanel: {fileID: 0}
   detailImage: {fileID: 0}
-  offset: {x: 0, y: 0}
+  parent: {fileID: 0}
+  isEnter: 0
 --- !u!210 &5496920080482103420
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -2364,7 +2372,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: 21300000, guid: 7a530c00c3518124f80be68ab28ba67f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 97d1204d628c4a0419a8fef0006da89f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2426,8 +2434,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  detailPanel: {fileID: 0}
   detailImage: {fileID: 0}
-  offset: {x: 0, y: 0}
+  parent: {fileID: 0}
+  isEnter: 0
 --- !u!210 &9097402351334025005
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -2605,7 +2615,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: 21300000, guid: 7a530c00c3518124f80be68ab28ba67f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 97d1204d628c4a0419a8fef0006da89f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2667,8 +2677,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  detailPanel: {fileID: 0}
   detailImage: {fileID: 0}
-  offset: {x: 0, y: 0}
+  parent: {fileID: 0}
+  isEnter: 0
 --- !u!210 &8495409507219311355
 SortingGroup:
   m_ObjectHideFlags: 0

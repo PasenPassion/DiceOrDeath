@@ -8,6 +8,19 @@ using TMPro;
 using UnityEngine.UI;
 using DG.Tweening;
 
+public enum GridType
+{
+    XuTai,//原生
+    HolyMother,//圣母
+    QiQi,//偏心
+    XueMeng,
+    TaiYi,//专一
+    LingShu,
+    YiShu,//金币
+    YongDao,//机制1
+    ChuJia,//机制2
+    TaiQi,//机制3
+}
 //结算达标后先进入新关卡，在进入新关卡后出现构筑界面
 public enum ProcessState
 {
@@ -29,49 +42,109 @@ public enum ConstructionType
     GridProbability//格子概率
 
 }
+[Tooltip("所有debuff效果，方便字典读取")]
+public enum Debuff
+{
+    None,
+    ChiLun,
+    AnXi,
+    DuShenJiJia,
+    HuiYueLianJia,
+    GuShenShiTaiLv,
+    ShuangShengKuiNongZhou,
+    JinShu,
+    FuDuJi,
+    YeGongYan
+}
 public class ProcessManager : MonoBehaviour
 {
+    #region         变量
     public static ProcessManager Instance;
     public ProcessState processState = ProcessState.GridEffectConstruction;
-    [Header("场景切换ID")]
+    [Header("场景切换方式")]
     public string TransitionName;
     [Header("关卡信息")]
     public int currentLevel = 0;
+    [Tooltip("星期显示")]
+    public Dictionary<int, string> dates = new()
+    {
+        {1,"周一"},
+        {2,"周二"},
+        {3,"周三"},
+        {4,"周四"},
+        {5,"周五"},
+        {6,"周六"},
+        {7,"周日"}
+    };
+    public int currentDate = 1;
     public float currentScore = 0;
     public int levelTargetScore;
+
+    static List<Debuff> DateDebuffType = new()
+    { Debuff.None, Debuff.ChiLun, Debuff.AnXi, Debuff.DuShenJiJia, Debuff.HuiYueLianJia };
+    static List<Debuff> GridDiceDebuffType = new()
+    { Debuff.None, Debuff.GuShenShiTaiLv, Debuff.ShuangShengKuiNongZhou, Debuff.JinShu, Debuff.FuDuJi, Debuff.YeGongYan };
+    public Debuff currentGridDiceDebuff = Debuff.None;
+    public Debuff currentDateDebuff = Debuff.None;
+
     public TextMeshProUGUI levelText;
+    public TextMeshProUGUI dateText;
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI coinsText;
     public TextMeshProUGUI CS_coinsText;
     public Image settleImage;
 
-    [Header("骰子管理器")]
+    [Tooltip("骰子管理器")]
     public DiceManager diceManager;
-    //[Header("格子管理器")]
+    //[Tooltip("格子管理器")]
     //public GridManager gridManager;
-    [Header("骰子构筑系统")]
+    [Tooltip("骰子构筑系统")]
     public DiceConstructionSystem diceConstructionSystem;
-    [Header("格子效果构筑系统")]
+    [Tooltip("格子效果构筑系统")]
     public GridEffectCS gridEffectCS;
-    [Header("格子概率构筑系统")]
+    [Tooltip("格子概率构筑系统")]
     public GridGailvCS gridProbabilityCS;
-    [Header("地图生成器")]
+    [Tooltip("地图生成器")]
     public GameObject GridsGenerator;
-    [Header("游戏地图类")]
+    [Tooltip("游戏地图类")]
     public GridMapGenerator gridMapGenerator;
-    [Header("效果计算器")]
+    [Tooltip("效果计算器")]
     public EffectCalculation effectCalculation;
 
-    [Header("玩家可移动步数")]
+    [Tooltip("玩家可移动步数")]
     public int maxMoveTimes = 21;
-    [Header("玩家金币数")]
+    [Tooltip("玩家金币数")]
     public int coins = 0;
 
     [Header("结算界面图片")]
     public Sprite[] settleSprites;
+    [Tooltip("Debuff名字")]
+    Dictionary<Debuff, string> DebuffName = new()
+    {
+        { Debuff.None, "无" },
+        { Debuff.ChiLun, "齿轮" },
+        { Debuff.AnXi, "安息" },
+        { Debuff.DuShenJiJia, "独神祭枷" },
+        { Debuff.HuiYueLianJia, "秽月连枷" },
+        { Debuff.GuShenShiTaiLv, "孤神蚀胎律" },
+        { Debuff.ShuangShengKuiNongZhou, "双生溃脓咒" },
+        { Debuff.JinShu, "禁数" },
+        { Debuff.FuDuJi, "肤渎祭" },
+        { Debuff.YeGongYan, "夜宫魇" }
+    };
+    [Header("debuff效果描述文本")]
+    public TextAsset debuffDescriptionData;
+    static Dictionary<Debuff, string> debuffEffectDescription = new();
 
-    float settleTime = 2.5f;
+    [Header("骰子效果描述文本")]
+    public TextAsset diceDescriptionData;
+    public static Dictionary<DiceEffect, string> diceEffectDescription = new();
+
+    [Tooltip("结算时间")]
+    public float settleTime = 3f;
+
     public bool isNewGame = true;//是否是新流程
+    #endregion
     private void Awake()
     {
         if (Instance == null)
@@ -88,11 +161,42 @@ public class ProcessManager : MonoBehaviour
     }
     void Start()
     {
-
         if (isNewGame)
         {
             changeState(ProcessState.GridEffectConstruction, ProcessState.GridProbabilityConstruction);
             //changeState(ProcessState.DiceConstruction, ProcessState.GridEffectConstruction);
+        }
+        //读取效果描述文本，存入字典
+        LoadEffectData();
+    }
+    void LoadEffectData()
+    {
+        if (diceEffectDescription.Count == 0)
+        {
+            foreach (string line in diceDescriptionData.text.Split('\n'))
+            {
+                string[] effectInfo = line.Split('|');
+                if (effectInfo.Length == 2)
+                {
+                    DiceEffect effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), effectInfo[0]);
+                    string description = effectInfo[1];
+                    diceEffectDescription.Add(effect, description);
+                }
+            }
+        }
+
+        if (debuffEffectDescription.Count == 0)
+        {
+            foreach (string line in debuffDescriptionData.text.Split('\n'))
+            {
+                string[] effectInfo = line.Split('|');
+                if (effectInfo.Length == 2)
+                {
+                    Debuff effect = (Debuff)System.Enum.Parse(typeof(Debuff), effectInfo[0]);
+                    string description = effectInfo[1];
+                    debuffEffectDescription.Add(effect, description);
+                }
+            }
         }
     }
     public void changeState(ProcessState state, ProcessState nextState)
@@ -197,6 +301,7 @@ public class ProcessManager : MonoBehaviour
         processState = ProcessState.LevelCompletion;
         if (currentScore >= levelTargetScore)
         {
+            coins += 4;
             if (currentLevel == 40)
             {
                 //显示胜利结算界面
@@ -271,6 +376,7 @@ public class ProcessManager : MonoBehaviour
     void ResetData()
     {
         GridEffectCS.AllActiveGrids.Clear();
+        GridGailvCS.NeedCreateObj.Clear();
         gridEffectCS.ResetGridsValue();
         DiceManager.DiceSideDatas = new List<DiceSideData>() {
             new DiceSideData() { index = 0, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
@@ -290,8 +396,10 @@ public class ProcessManager : MonoBehaviour
         effectCalculation = FindObjectOfType<EffectCalculation>();
 
         currentLevel++;
+        currentDate = 1;
+        AddDebuff();
         //TODO:根据关卡信息初始化分数等信息
-        levelTargetScore += 100;
+        levelTargetScore += 300;
         currentScore = 0;
         SetUI(false);
 
@@ -302,6 +410,15 @@ public class ProcessManager : MonoBehaviour
         gridProbabilityCS = FindObjectOfType<GridGailvCS>();
         gridProbabilityCS.gameObject.SetActive(false);
 
+    }
+    public void ChangeDate()
+    {
+        currentDate++;
+        if (currentDate > 7)
+        {
+            currentDate = 1;
+        }
+        dateText.text = dates[currentDate];
     }
     void DisplayConstrutionWindow()
     {
@@ -323,22 +440,24 @@ public class ProcessManager : MonoBehaviour
         {
             changeState(ProcessState.DiceConstruction, ProcessState.GridProbabilityConstruction);
         }
-
     }
     void SetUI(bool isActivate)
     {
         levelText = effectCalculation.levelText;
+        dateText = effectCalculation.dateText;
         scoreText = effectCalculation.scoreText;
         coinsText = effectCalculation.coinsText;
         CS_coinsText = effectCalculation.CS_coinsText;
         settleImage = effectCalculation.settleImage;
 
         levelText.gameObject.SetActive(isActivate);
+        dateText.gameObject.SetActive(isActivate);
         scoreText.gameObject.SetActive(isActivate);
         coinsText.gameObject.SetActive(isActivate);
         settleImage.gameObject.SetActive(false);
 
         levelText.text = "Level " + currentLevel;
+        dateText.text = dates[currentDate];
         scoreText.text = "Score: " + currentScore + "/" + levelTargetScore;
         coinsText.text = "Coins: " + coins;
     }
@@ -351,6 +470,29 @@ public class ProcessManager : MonoBehaviour
             moneytext = moneytext + "<sprite=" + c + ">";
         }
         CS_coinsText.text = moneytext;
+    }
+    //根据关卡数上debuff
+    void AddDebuff()
+    {
+        //第三关小boss加日期debuff
+        if ((currentLevel - 1) % 4 == 2)
+        {
+            int ran = Random.Range(0, DateDebuffType.Count);
+            currentDateDebuff = DateDebuffType[ran];
+        }
+        //第四关boss加日期+格子debuff
+        else if ((currentLevel - 1) % 4 == 3)
+        {
+            int ran = Random.Range(0, DateDebuffType.Count);
+            currentDateDebuff = GridDiceDebuffType[ran];
+            ran = Random.Range(0, GridDiceDebuffType.Count);
+            currentGridDiceDebuff = GridDiceDebuffType[ran];
+        }
+        else
+        {
+            currentDateDebuff = Debuff.None;
+            currentGridDiceDebuff = Debuff.None;
+        }
     }
     private void OnApplicationQuit()
     {

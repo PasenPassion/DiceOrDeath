@@ -1,0 +1,10 @@
+None|无
+ChiLun|工作日得分*75%
+AnXi|周末得分*40%
+DuShenJiJia|单数日得分*70%
+HuiYueLianJia|双数日得分*60%
+GuShenShiTaiLv|单数胎素得分*75%
+ShuangShengKuiNongZhou|双数胎素得分*75%
+JinShu|胎素为4时得分*50%
+FuDuJi|概率刷新蜕皮祭坛，嵌合时总得分献祭10%
+YeGongYan|概率刷新梦魇，嵌合后得分*50%

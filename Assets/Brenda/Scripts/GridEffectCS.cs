@@ -177,7 +177,7 @@ public class GridEffectCS : MonoBehaviour
 
             BuyGridList.Add(TempGrids[ButtonID]);
             AllActiveGrids.Add(TempGrids[ButtonID].gridType, TempGrids[ButtonID]);
-            TempGrids[ButtonID].N++;
+            //TempGrids[ButtonID].N++;
             if (TempGrids[ButtonID].gridType.ToString() == "TaiQi")
             {
                 TempGrids[ButtonID].Cost = 5 * TempGrids[ButtonID].N + 5;
@@ -199,6 +199,7 @@ public class GridEffectCS : MonoBehaviour
                     return;
                 }
                 processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
+                TempGrids[ButtonID].N++;
                 TempGrids[ButtonID].Cost = 5 * TempGrids[ButtonID].N + 5;
             }
             else
@@ -208,13 +209,13 @@ public class GridEffectCS : MonoBehaviour
                     return;
                 }
                 processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
+                TempGrids[ButtonID].N++;
                 TempGrids[ButtonID].Cost = 2 * TempGrids[ButtonID].N + 4;
 
             }
             TempGrids[ButtonID].level++;
             spendMoneyAndUpdateText(GridLevelTextList[ButtonID], TempGrids[ButtonID].level, false);
             //Debug.Log("name: " + TempGrids[ButtonID].gridType.ToString() + "n: " + TempGrids[ButtonID].N + "level: " + TempGrids[ButtonID].level);
-            TempGrids[ButtonID].N++;
             spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost, true);
         }
     }
@@ -283,17 +284,17 @@ public class GridEffectCS : MonoBehaviour
         gameObject.SetActive(false);
         processManager.changeState(nextProcessState, ProcessState.None);
     }
-    
+
     public void ResetGridsValue()
     {
-        AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "", 8);
         AllGrids[1].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
         AllGrids[2].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
         AllGrids[3].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
         AllGrids[4].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
         AllGrids[5].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
-        AllGrids[6].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
-        AllGrids[7].ResetValue(false, 1, 0.15f, 0, 2, "", 15);
+        AllGrids[6].ResetValue(false, 1, 0.15f, 0, 2, "", 15);
+        AllGrids[7].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
         AllGrids[8].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
         AllGrids[9].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
     }

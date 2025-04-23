@@ -15,12 +15,12 @@ MonoBehaviour:
   gridType: 0
   Name: "\u865A\u80CE"
   isActivated: 1
-  level: 2
-  probability: 0.65999997
+  level: 1
+  probability: 0.15
   touchCount: 0
   Effect:
   - "\u865A\u80CE\u6548\u679C"
-  N: 3
-  CurrentEffect: "\u865A\u80CE\u6548\u679C"
+  N: 2
+  CurrentEffect: 
   Cost: 8
   IntType: 1

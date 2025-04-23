@@ -23,6 +23,11 @@ public enum InputType
     RollDice,//在场景中翻滚骰子
     None
 }
+public enum MoveMode
+{
+    OneStep,
+    TwoStep
+}
 public class DiceManager : MonoBehaviour
 {
     #region 变量
@@ -69,6 +74,8 @@ public class DiceManager : MonoBehaviour
     public int currentRightMoveSteps = 0;
     [Tooltip("当前前移步数")]
     public int currentfrontMoveSteps = 0;
+    [Header("当前总共移动步数")]
+    public int currentTotalMoveSteps = 0;
 
     public Vector2Int currentPos = new Vector2Int(0, 0);//x表示行，y表示列
     [SerializeField] float xCameraMove = 0.5f;
@@ -431,6 +438,7 @@ public class DiceManager : MonoBehaviour
         isMoving = true;
 
         AudioManager.Instance.PlaySfx("move");
+
         //更新数据
         if (direction == Vector3.right)
         {
@@ -458,7 +466,7 @@ public class DiceManager : MonoBehaviour
         Vector3 camTargetPos = new Vector3(camTransform.position.x + direction.x * xCameraMove,
             camTransform.position.y, camTransform.position.z + direction.z * zCameraMove);
         sequence.Join(camTransform.DOMove(camTargetPos, moveTime)).SetEase(Ease.OutBounce);
-        
+
     }
     void OnMoveComplete(Vector3 direction)
     {
@@ -473,6 +481,12 @@ public class DiceManager : MonoBehaviour
         if (RemainingMoveSteps == 0)
         {
             processManager.changeState(ProcessState.LevelCompletion, ProcessState.None);
+        }
+        //更新星期
+        currentTotalMoveSteps++;
+        if (currentTotalMoveSteps % 3 == 0)
+        {
+            processManager.ChangeDate();
         }
         //处理待处理的移动方向
         if (pendingMoveDirection != Vector3.zero)

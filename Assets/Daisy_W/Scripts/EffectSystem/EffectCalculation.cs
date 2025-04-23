@@ -10,6 +10,7 @@ public class EffectCalculation : MonoBehaviour
     ProcessManager processManager;
     DiceManager diceManager;
     public TextMeshProUGUI levelText;
+    public TextMeshProUGUI dateText;
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI coinsText;
     public TextMeshProUGUI CS_coinsText;
@@ -34,6 +35,9 @@ public class EffectCalculation : MonoBehaviour
 
     //TODO:从地图类获取坐标与格子类型的对应关系
     Dictionary<Vector2Int, GridType> grids;
+
+    List<int> weekdays = new() { 1, 2, 3, 4, 5 };
+    List<int> restDays = new() { 6, 7 };
     public void SetGrids(Dictionary<Vector2Int, GridType> grids)
     {
         this.grids = grids;
@@ -90,6 +94,7 @@ public class EffectCalculation : MonoBehaviour
             result *= Multiply_Value;
             have_Multiply_Effect = false;
         }
+        result = CalculateDateDebuff(result);
         //分数显示
         processManager.currentScore += result;
         addScoreOrCoins(result, true);
@@ -221,7 +226,7 @@ public class EffectCalculation : MonoBehaviour
     {
         float result = 0;
         var grid = GridEffectCS.AllActiveGrids[gridType];
-        
+
         int level = grid.level;
         //var effect = grid.effectType;
         grid.touchCount++;
@@ -230,7 +235,7 @@ public class EffectCalculation : MonoBehaviour
         switch (gridType)
         {
             case GridType.XuTai:
-                result = Native_Effect(level);
+                result = XuTai(level);
                 break;
             case GridType.HolyMother:
                 result = HolyMother(level, point);
@@ -264,13 +269,14 @@ public class EffectCalculation : MonoBehaviour
         }
         return result;
     }
-    float Native_Effect(int level)
+    #region 各种格子效果
+    float XuTai(int level)
     {
         return level * 5 + 5;
     }
     float HolyMother(int level, int point)
     {
-        return (level * 5 + 20) * (1 + point) + (have_AddGridValue ? Add_Grid_Value : 0);
+        return (level * 5 + 20) * (1 + point*0.75f) + (have_AddGridValue ? Add_Grid_Value : 0);
     }
     float QiQi(int level, int point)
     {
@@ -321,5 +327,44 @@ public class EffectCalculation : MonoBehaviour
     float TaiQi(int level)
     {
         return 100 * level + (have_AddGridValue ? Add_Grid_Value : 0);
+    }
+    #endregion
+    float CalculateDateDebuff(float result)
+    {
+        if (processManager.currentDateDebuff != Debuff.None)
+        {
+            int date = processManager.currentDate;
+            var debuff = processManager.currentDateDebuff;
+            switch (debuff)
+            {
+                case Debuff.None:
+                    break;
+                case Debuff.ChiLun:
+                    if (weekdays.Contains(date))
+                    {
+                        result *= 0.75f;
+                    }
+                    break;
+                case Debuff.AnXi:
+                    if (restDays.Contains(date))
+                    {
+                        result *= 0.4f;
+                    }
+                    break;
+                case Debuff.DuShenJiJia:
+                    if (date % 2 == 1)
+                    {
+                        result *= 0.7f;
+                    }
+                    break;
+                case Debuff.HuiYueLianJia:
+                    if (date % 2 == 0)
+                    {
+                        result *= 0.6f;
+                    }
+                    break;
+            }
+        }
+        return result;
     }
 }

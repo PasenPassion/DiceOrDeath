@@ -41,7 +41,7 @@ public class MapGenerator : MonoBehaviour
     void InitializeMapData()
     {
 
-        foreach (var kvp in GridManager.AllActiveGrids)
+        foreach (var kvp in GridEffectCS.AllActiveGrids)
         {
             NeedCreate.Add(GetNeedCreateID(kvp.Key), (int)(kvp.Value.probability * path.Count));
 

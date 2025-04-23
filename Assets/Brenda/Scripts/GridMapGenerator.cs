@@ -151,10 +151,6 @@ public class GridMapGenerator : MonoBehaviour
             else
                 NeedCreate.Add(kvp.Value.IntType, GridCount);
             Total += GridCount;
-            foreach (var a in NeedCreate)
-            {
-                Debug.Log(a.Key);
-            }
             NeedCreate[1] = occupiedPositions.Count - Total;
         }
     }

@@ -15,12 +15,12 @@ MonoBehaviour:
   gridType: 6
   Name: "\u75AB\u8D4E"
   isActivated: 0
-  level: 4
+  level: 1
   probability: 0.15
   touchCount: 0
   Effect:
   - "\u75AB\u8D4E\u6548\u679C"
-  N: 6
-  CurrentEffect: "\u75AB\u8D4E\u6548\u679C"
-  Cost: 14
+  N: 2
+  CurrentEffect: 
+  Cost: 15
   IntType: 7

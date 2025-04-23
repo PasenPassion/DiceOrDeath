@@ -20,7 +20,7 @@ MonoBehaviour:
   touchCount: 0
   Effect:
   - "\u80CE\u4EEA\u6548\u679C"
-  N: 5
-  CurrentEffect: "\u80CE\u4EEA\u6548\u679C"
-  Cost: 14
+  N: 2
+  CurrentEffect: 
+  Cost: 15
   IntType: 5

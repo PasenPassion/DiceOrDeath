@@ -3,43 +3,26 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
-public interface IMakeable
-{
-    float damage { get; set; }
-    void Make();
-}
+
 public class TEST : MonoBehaviour
 {
-    public GameObject DiceRoot;
-
-    private void Awake()
+    enum testEnum
     {
-        StartCoroutine(AnimateInstantiateGrids());
+        test1,
+        test2
     }
-
-    private void Update()
+    string testString = "test1";
+    void ParseNeedEnum()
     {
-        if (Input.GetKeyDown(KeyCode.A))
+        testEnum enumValue_1 = (testEnum)System.Enum.Parse(typeof(testEnum), testString);//失败时会抛出异常
+        //频繁调用时建议改用 Enum.TryParse（更安全且避免异常）
+        if (System.Enum.TryParse(testString, out testEnum enumValue_2))
         {
-            Instantiate(DiceRoot);
+            //解析成功
         }
-    }
-    IEnumerator AnimateInstantiateGrids()
-    {
-        for (int i = 0; i < 2; i++)
+        else
         {
-            for (int j = 0; j < 2; j++)
-            {
-                // 缩放动画（协程）
-                StartCoroutine("ScaleUp");
-                Debug.Log("one coroutine end.");
-                yield return new WaitForSeconds(0.05f); // 每个地块延迟出现
-            }
+            //解析失败，但不会抛出异常
         }
-    }
-    IEnumerator ScaleUp()
-    {
-        Debug.Log("one ScaleUp coroutine end.");
-        yield return null;
     }
 }

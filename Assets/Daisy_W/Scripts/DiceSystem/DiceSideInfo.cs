@@ -13,6 +13,8 @@ public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     public GameObject detailPanel;
     public Image detailImage;
     TextMeshProUGUI detailText;
+    
+
     //UI与非UI物体的区分
     RectTransform rectTransform;
     public ShowDiceUI_Info parent;
@@ -36,33 +38,54 @@ public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
             parent = transform.parent.GetComponent<ShowDiceUI_Info>();
         }
     }
+    void UpdateText()
+    {
+        //获取该骰子面的信息
+        var dice = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>();
+        var points = dice.Points;
+        DiceMaterial material = dice.Material;
+        Seal seal = dice.Seal;
+        DiceEffect effect;
 
+        string str = "点数:";
+        for (int i = 0; i < points.Count; i++)
+        {
+            if (i == 0)
+                str += points[i].ToString();
+            else
+                str += "." + points[i].ToString();
+        }
+        str += '\n';
+
+        if (material != DiceMaterial.None)
+        {
+            effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), material.ToString());
+            str += ProcessManager.diceEffectDescription[effect];
+        }
+        else
+        {
+            str += "无材质";
+        }
+        str += '\n';
+
+        if (seal != Seal.None)
+        {
+            effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), seal.ToString());
+            str += ProcessManager.diceEffectDescription[effect];
+        }
+        else
+        {
+            str += "无印章";
+        }
+        detailText.text = str;
+    }
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (rectTransform == null)
         {
             detailImage.gameObject.SetActive(true);
 
-            //获取该骰子面的信息
-            var dice = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>();
-            var points = dice.Points;
-            PointAddMode addMode = dice.AddMode;
-            Seal seal = dice.Seal;
-            DiceMaterial material = dice.Material;
-
-            string str = "当前点数:";
-            for (int i = 0; i < points.Count; i++)
-            {
-                if (i == 0)
-                    str += points[i].ToString();
-                else
-                    str += "." + points[i].ToString();
-            }
-            str += "\n加点方式:" + addMode.ToString();
-            str += "\n印章:" + seal.ToString();
-            str += "\n材质:" + material.ToString();
-
-            detailText.text = str;
+            UpdateText();
         }
         else
         {
