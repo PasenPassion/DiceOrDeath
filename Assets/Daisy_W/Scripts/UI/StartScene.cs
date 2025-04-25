@@ -4,16 +4,28 @@ using UnityEngine;
 using EasyTransition;
 using DG.Tweening;
 using TMPro;
+using UnityEngine.UI;
 
 public class StartScene : MonoBehaviour
 {
-    public string TransitionName;
-    public int changeSceneIndex;
+    public float loadTime;
     public GameObject dice;
     public TextMeshProUGUI enterGame;
-    public void StartGame()
+    public void EnterMainScene()
     {
-        TransitionManager.Instance.LoadScene(changeSceneIndex, TransitionName, 0f);
+        //TransitionManager.Instance.LoadScene(changeSceneName, TransitionName, 0f);
+        enterGame.gameObject.SetActive(false);
+        var objs = GetComponentsInChildren<Image>();
+        var sequence = DOTween.Sequence();
+        foreach (var obj in objs)
+        {
+            sequence.Join(obj.DOFade(0, loadTime).SetEase(Ease.Linear));
+        }
+        sequence.OnComplete(() =>
+        {
+            gameObject.SetActive(false);
+        });
+        //transform.GetComponent<Image>().DOFade(0, 1f).SetEase(Ease.Linear);
     }
     private void Start()
     {
@@ -23,7 +35,7 @@ public class StartScene : MonoBehaviour
             .SetEase(Ease.Linear);
         enterGame.DOFade(0.1f, 0.8f).SetSpeedBased(true).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.Linear);
     }
-    private void OnDestroy()
+    private void OnDisable()
     {
         dice.transform.DOKill();
         enterGame.DOKill();

@@ -11,7 +11,7 @@ public class DiceUI_Info : MonoBehaviour
     bool isNew = true;
     public DiceManager diceManager;
     DiceConstructionSystem diceConstructionSystem;
-    
+
     public Image[] pointImage;
     public Image materialImage;
     public Image sealImage;
@@ -33,8 +33,8 @@ public class DiceUI_Info : MonoBehaviour
         }
         gameObject.SetActive(true);
         this.index = index;
-        UpdateSprite();
         UpdateText();
+        UpdateSprite();
     }
     void UpdateText()
     {
@@ -45,14 +45,21 @@ public class DiceUI_Info : MonoBehaviour
         Seal seal = dice.Seal;
 
         string str = "点数:";
-        for (int i = 0; i < points.Count; i++)
+        if (points.Count > 1)
         {
-            if (i == 0)
-                str += points[i].ToString();
-            else
-                str += "." + points[i].ToString();
+            for (int i = 0; i < points.Count; i++)
+            {
+                if (i == 0)
+                    str += points[i].ToString();
+                else
+                    str += "." + points[i].ToString();
+            }
+            pointText.text = str;
         }
-        pointText.text = str;
+        else
+        {
+            pointText.transform.parent.gameObject.SetActive(false);
+        }
 
         DiceEffect effect;
 
@@ -63,7 +70,8 @@ public class DiceUI_Info : MonoBehaviour
         }
         else
         {
-            materialText.text = "无材质";
+            //materialText.text = "无材质";
+            materialText.transform.parent.gameObject.SetActive(false);
         }
 
 
@@ -74,7 +82,8 @@ public class DiceUI_Info : MonoBehaviour
         }
         else
         {
-            sealText.text = "无印章";
+            //sealText.text = "无印章";
+            sealText.transform.parent.gameObject.SetActive(false);
         }
     }
     public void UpdateSprite()

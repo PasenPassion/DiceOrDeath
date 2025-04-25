@@ -33,7 +33,6 @@ public class EffectCalculation : MonoBehaviour
     bool have_AddGridValue = false;
     float Add_Grid_Value = 0;
 
-    //TODO:从地图类获取坐标与格子类型的对应关系
     Dictionary<Vector2Int, GridType> grids;
 
     List<int> weekdays = new() { 1, 2, 3, 4, 5 };

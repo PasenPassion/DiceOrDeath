@@ -639,7 +639,7 @@ Transform:
   m_GameObject: {fileID: 130319138}
   serializedVersion: 2
   m_LocalRotation: {x: 0.55483323, y: -0.20392458, z: -0.14251822, w: 0.7938914}
-  m_LocalPosition: {x: 2.37, y: 1.23, z: -1.71}
+  m_LocalPosition: {x: 0.67, y: 1.87, z: 0.93}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1435,6 +1435,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TransitionManager
       objectReference: {fileID: 0}
+    - target: {fileID: 8331963757060551720, guid: f7fcb0343953fa0409e2340d6152c7c7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1831,10 +1835,10 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 235f0b981bbdea646b7d736fc9433c5a, type: 3}
   - {fileID: 21300000, guid: 95cbeb2c3b3223f44a3fae294ae0db2d, type: 3}
   pointSprites:
-  - {fileID: 21300000, guid: 1ab918d53d265cc4f89fa8abdd8f2ec4, type: 3}
-  - {fileID: 21300000, guid: dd71636d0294053409f7480a25993b2e, type: 3}
-  - {fileID: 21300000, guid: 6cbcf3bd11224e94ba1069e310043546, type: 3}
-  - {fileID: 21300000, guid: d50eea487bf147d4bbcaaf726f6317f3, type: 3}
+  - {fileID: 21300000, guid: 5e746deb360d17241977dec4e98deb98, type: 3}
+  - {fileID: 21300000, guid: 307635641232b1e42aecda4d355f5dd5, type: 3}
+  - {fileID: 21300000, guid: 23c8eb66b58b82245a8cf8f9f9366202, type: 3}
+  - {fileID: 21300000, guid: 0868c6b8f3eaf0f40b748a452ba75492, type: 3}
   sealSprites:
   - {fileID: 21300000, guid: 6c600c7a343391c4d8ec246b03582f98, type: 3}
   - {fileID: 21300000, guid: bc6b007e346c484459c209a4877430e7, type: 3}
@@ -1931,6 +1935,10 @@ PrefabInstance:
     - target: {fileID: 5307676928999730805, guid: b65c0071d60a14e4ebb37a5caf655594, type: 3}
       propertyPath: m_Name
       value: AudioManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 5307676928999730805, guid: b65c0071d60a14e4ebb37a5caf655594, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3881,7 +3889,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -494327514, guid: f093abe956c3a5f4ca2a1136ee0cb6a4, type: 3}
+  m_Sprite: {fileID: -442157605, guid: c4c1b288bfd448c45aa38c6281262a82, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3957,7 +3965,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Score:100
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9edaccaebe42fab4c872859c1c21fa1e, type: 2}
   m_sharedMaterial: {fileID: 7822521570855478118, guid: 9edaccaebe42fab4c872859c1c21fa1e, type: 2}
@@ -4078,12 +4086,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2570c921c815ae40911a7df9eca5171, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  processState: 0
+  processState: 1
   TransitionName: PaintSplash
   currentLevel: 0
   currentDate: 1
   currentScore: 0
-  levelTargetScore: 100
+  levelTargetScore: 500
   currentGridDiceDebuff: 0
   currentDateDebuff: 0
   levelText: {fileID: 0}
@@ -4096,15 +4104,23 @@ MonoBehaviour:
   diceConstructionSystem: {fileID: 0}
   gridEffectCS: {fileID: 0}
   gridProbabilityCS: {fileID: 0}
-  GridsGenerator: {fileID: 5788106505054990971, guid: edc40fefae8d5b04fad2bc74e2673b02, type: 3}
-  gridMapGenerator: {fileID: 826958083}
+  GridsGenerator: {fileID: 0}
+  gridMapGenerator: {fileID: 0}
   effectCalculation: {fileID: 0}
-  maxMoveTimes: 21
-  coins: 30
+  coins: 20
   settleSprites:
   - {fileID: 21300000, guid: a6f3c57aaa0703c4c986835c954d0799, type: 3}
-  - {fileID: 21300000, guid: df127789ed5082c42acbaad210cc76b5, type: 3}
   debuffDescriptionData: {fileID: 4900000, guid: f36e95c3c01b476478ceb51a6e4ab538, type: 3}
+  debuffSprites:
+  - {fileID: -1550641730, guid: 0a9eab4ee6f25da4792536397de938d6, type: 3}
+  - {fileID: -1245165845, guid: 0a9eab4ee6f25da4792536397de938d6, type: 3}
+  - {fileID: -489994549, guid: 0a9eab4ee6f25da4792536397de938d6, type: 3}
+  - {fileID: 2096246155, guid: 0a9eab4ee6f25da4792536397de938d6, type: 3}
+  - {fileID: -1769184193, guid: 0a9eab4ee6f25da4792536397de938d6, type: 3}
+  - {fileID: 49316236, guid: 0a9eab4ee6f25da4792536397de938d6, type: 3}
+  - {fileID: -1944245928, guid: 0a9eab4ee6f25da4792536397de938d6, type: 3}
+  - {fileID: -1963119654, guid: 0a9eab4ee6f25da4792536397de938d6, type: 3}
+  - {fileID: -2045434541, guid: 0a9eab4ee6f25da4792536397de938d6, type: 3}
   diceDescriptionData: {fileID: 4900000, guid: f10a0501660a8b74687515b9560a8c78, type: 3}
   settleTime: 3
   isNewGame: 1
@@ -4996,7 +5012,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Score:100
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9edaccaebe42fab4c872859c1c21fa1e, type: 2}
   m_sharedMaterial: {fileID: 7822521570855478118, guid: 9edaccaebe42fab4c872859c1c21fa1e, type: 2}
@@ -6266,67 +6282,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!1001 &1805806394
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 505957898330377341, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 505957898330377341, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.28
-      objectReference: {fileID: 0}
-    - target: {fileID: 505957898330377341, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 505957898330377341, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 505957898330377341, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.000000021855694
-      objectReference: {fileID: 0}
-    - target: {fileID: 505957898330377341, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 505957898330377341, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 505957898330377341, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 505957898330377341, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 505957898330377341, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3751406225670305728, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
-      propertyPath: m_Name
-      value: coin
-      objectReference: {fileID: 0}
-    - target: {fileID: 3751406225670305728, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
 --- !u!1 &1817424507
 GameObject:
   m_ObjectHideFlags: 0
@@ -6813,7 +6768,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -41180201, guid: f093abe956c3a5f4ca2a1136ee0cb6a4, type: 3}
+  m_Sprite: {fileID: -1080573932, guid: c4c1b288bfd448c45aa38c6281262a82, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8548,6 +8503,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GridGaiLvConstructionPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 1875440068933116602, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8463186461320762172, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -8673,4 +8632,3 @@ SceneRoots:
   - {fileID: 4179425088804502205}
   - {fileID: 2007143432}
   - {fileID: 293196746}
-  - {fileID: 1805806394}

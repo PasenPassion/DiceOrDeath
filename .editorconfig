@@ -1,7 +1,0 @@
-# 设置所有文件使用 LF（跨平台推荐）
-[*]
-end_of_line = lf
-
-# 或针对特定文件类型
-[*.cs]
-end_of_line = crlf

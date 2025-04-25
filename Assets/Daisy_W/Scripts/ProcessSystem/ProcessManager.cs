@@ -56,6 +56,12 @@ public enum Debuff
     FuDuJi,
     YeGongYan
 }
+public enum levelInfo
+{
+    Normal,
+    Hard,
+    Boss
+}
 public class ProcessManager : MonoBehaviour
 {
     #region         变量
@@ -111,10 +117,8 @@ public class ProcessManager : MonoBehaviour
     [Tooltip("效果计算器")]
     public EffectCalculation effectCalculation;
 
-    [Tooltip("玩家可移动步数")]
-    public int maxMoveTimes = 21;
     [Tooltip("玩家金币数")]
-    public int coins = 0;
+    public int coins = 20;
 
     [Header("结算界面图片")]
     public Sprite[] settleSprites;
@@ -135,6 +139,7 @@ public class ProcessManager : MonoBehaviour
     [Header("debuff效果描述文本")]
     public TextAsset debuffDescriptionData;
     static Dictionary<Debuff, string> debuffEffectDescription = new();
+    public List<Sprite> debuffSprites;
 
     [Header("骰子效果描述文本")]
     public TextAsset diceDescriptionData;
@@ -301,10 +306,18 @@ public class ProcessManager : MonoBehaviour
         processState = ProcessState.LevelCompletion;
         if (currentScore >= levelTargetScore)
         {
-            coins += 4;
+            //成功，获得金币
+            if (GetCurrentLevelInfo() == levelInfo.Boss)
+                coins += 5;
+            else if (GetCurrentLevelInfo() == levelInfo.Hard)
+                coins += 4;
+            else
+                coins += 3;
+            effectCalculation.addScoreOrCoins(coins, false);
+
             if (currentLevel == 40)
             {
-                //显示胜利结算界面
+                //流程结束，显示胜利结算界面
                 DisplaySettleImage(settleSprites[0]);
                 changeState(ProcessState.EndGame, ProcessState.None);
                 return;
@@ -323,6 +336,7 @@ public class ProcessManager : MonoBehaviour
     }
     void EnterNewLevel()
     {
+        //TODO:增加关卡衔接
         TransitionManager.Instance.LoadScene(2, TransitionName, 0f);
     }
     void DisplaySettleImage(Sprite sprite)
@@ -336,7 +350,7 @@ public class ProcessManager : MonoBehaviour
     {
         processState = ProcessState.EndGame;
         SceneManager.sceneLoaded -= ChangeLevel;
-        TransitionManager.Instance.LoadScene(1, TransitionName, settleTime);//返回主界面
+        TransitionManager.Instance.LoadScene("main", TransitionName, settleTime);//返回主界面
         Destroy(gameObject);
         ResetData();
     }
@@ -398,8 +412,9 @@ public class ProcessManager : MonoBehaviour
         currentLevel++;
         currentDate = 1;
         AddDebuff();
-        //TODO:根据关卡信息初始化分数等信息
-        levelTargetScore += 300;
+
+        if (!isNewGame)
+            levelTargetScore += 300;
         currentScore = 0;
         SetUI(false);
 
@@ -474,14 +489,15 @@ public class ProcessManager : MonoBehaviour
     //根据关卡数上debuff
     void AddDebuff()
     {
+        //TODO:ui显示debuff
         //第三关小boss加日期debuff
-        if ((currentLevel - 1) % 4 == 2)
+        if (GetCurrentLevelInfo() == levelInfo.Hard)
         {
             int ran = Random.Range(0, DateDebuffType.Count);
             currentDateDebuff = DateDebuffType[ran];
         }
         //第四关boss加日期+格子debuff
-        else if ((currentLevel - 1) % 4 == 3)
+        else if (GetCurrentLevelInfo() == levelInfo.Boss)
         {
             int ran = Random.Range(0, DateDebuffType.Count);
             currentDateDebuff = GridDiceDebuffType[ran];
@@ -493,6 +509,20 @@ public class ProcessManager : MonoBehaviour
             currentDateDebuff = Debuff.None;
             currentGridDiceDebuff = Debuff.None;
         }
+    }
+    levelInfo GetCurrentLevelInfo()
+    {
+        levelInfo info = levelInfo.Normal;
+        if ((currentLevel - 1) % 4 == 2)
+        {
+            info = levelInfo.Hard;
+        }
+        else if ((currentLevel - 1) % 4 == 3)
+        {
+            info = levelInfo.Boss;
+        }
+        return info;
+
     }
     private void OnApplicationQuit()
     {
