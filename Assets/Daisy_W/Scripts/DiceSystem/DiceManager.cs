@@ -64,8 +64,6 @@ public class DiceManager : MonoBehaviour
     public List<Sprite> coexistLeftSprites;
     [Header("右上角共用点数")]
     public List<Sprite> coexistRightSprites;
-    [Header("骰子详情面板")]
-    public Image detailImage;
 
     Vector2Int dicePos = new Vector2Int(0, 0);
     public float gridSize = 1.2f;

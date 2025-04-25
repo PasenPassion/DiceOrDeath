@@ -4339,7 +4339,7 @@ MonoBehaviour:
   yHeight: -1.5
   upHeight: 0.5
   duration: 0.5
-  CoinPrefab: {fileID: 6716816084630943485, guid: 640edaff335ec984b8aa0d1ec85e33e0, type: 3}
+  CoinPrefab: {fileID: 3751406225670305728, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
 --- !u!4 &826958084
 Transform:
   m_ObjectHideFlags: 0
@@ -4861,9 +4861,7 @@ MonoBehaviour:
   diceConstructionSystem: {fileID: 0}
   gridEffectCS: {fileID: 0}
   gridProbabilityCS: {fileID: 0}
-  GridsGenerator: {fileID: 5788106505054990971, guid: edc40fefae8d5b04fad2bc74e2673b02, type: 3}
-  gridMapGenerator: {fileID: 826958083}
-  gridMap: {fileID: 826958087}
+  gridMap: {fileID: 0}
   effectCalculation: {fileID: 0}
   coins: 20
   settleSprites:

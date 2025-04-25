@@ -53,7 +53,7 @@ public class GridMapGenerator : MonoBehaviour
             {
                 if (gridMap.grid[i, j] == 0) continue;
 
-                Vector3 position = new Vector3(j * gridSpacing, yHeight, -i * gridSpacing) ;
+                Vector3 position = new Vector3(j * gridSpacing, yHeight, -i * gridSpacing);
                 Vector2Int gridPos = new Vector2Int(i, j);
 
                 if (IntToObj.ContainsKey(gridMap.grid[i, j]))
@@ -109,10 +109,10 @@ public class GridMapGenerator : MonoBehaviour
         foreach (var pos in selectedPositions)
         {
             GameObject parentTile = tileInstances[pos];
-            Vector3 coinPosition = parentTile.transform.position + Vector3.up * 1f;
+            Vector3 coinPosition = parentTile.transform.position + Vector3.up * 0.8f;
             Quaternion coinRotation = CoinPrefab.transform.rotation;
             GameObject coin = Instantiate(CoinPrefab, coinPosition, coinRotation, parentTile.transform);
-            coin.GetComponent<SpriteRenderer>().sortingOrder = 10 * pos.x + pos.y + 100;
+            //coin.GetComponent<SpriteRenderer>().sortingOrder = 10 * pos.x + pos.y + 100;
             coin.name = "YiShu";
         }
     }
@@ -137,9 +137,9 @@ public class GridMapGenerator : MonoBehaviour
                 Transform coin = tile.transform.Find("YiShu");
                 if (coin != null)
                 {
-                    Destroy(coin.gameObject);
                     processManager.ChangeCoinsNumber(1);
                     selectedPositions.Remove(pos);
+                    Destroy(coin.gameObject);
                 }
             }
         }
@@ -176,7 +176,7 @@ public class GridMapGenerator : MonoBehaviour
         go.transform.DOMove(targetPosition, duration);
         go.transform.position = targetPosition;
     }
-    
+
 
     void OnGenerateComplete()
     {

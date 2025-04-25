@@ -8,7 +8,7 @@ using UnityEngine.UI;
 public class mainScene : MonoBehaviour
 {
     public string TransitionName;
-    public int changeSceneIndex;
+    public string changeSceneName;
     Button[] buttons;
     Vector3 originalScale;
     public float bigMultiple;
@@ -20,7 +20,7 @@ public class mainScene : MonoBehaviour
     }
     public void StartGame()
     {
-        TransitionManager.Instance.LoadScene(changeSceneIndex, TransitionName, 0f);
+        TransitionManager.Instance.LoadScene(changeSceneName, TransitionName, 0f);
     }
     public void EnterNewButton(int index)
     {

@@ -110,10 +110,7 @@ public class ProcessManager : MonoBehaviour
     public GridEffectCS gridEffectCS;
     [Tooltip("格子概率构筑系统")]
     public GridGailvCS gridProbabilityCS;
-    [Tooltip("地图生成器")]
-    public GameObject GridsGenerator;
     [Tooltip("游戏地图类")]
-    public GridMapGenerator gridMapGenerator;
     public GridMap gridMap;
     [Tooltip("效果计算器")]
     public EffectCalculation effectCalculation;
@@ -338,7 +335,7 @@ public class ProcessManager : MonoBehaviour
     void EnterNewLevel()
     {
         //TODO:增加关卡衔接
-        TransitionManager.Instance.LoadScene(2, TransitionName, 0f);
+        TransitionManager.Instance.LoadScene("Demo", TransitionName, 0f);
     }
     void DisplaySettleImage(Sprite sprite)
     {
@@ -407,7 +404,7 @@ public class ProcessManager : MonoBehaviour
         //重新赋值管理器
         diceManager = FindObjectOfType<DiceManager>();
         //gridManager = FindObjectOfType<GridManager>();
-        gridMapGenerator = FindObjectOfType<GridMapGenerator>();
+        gridMap = FindObjectOfType<GridMap>();
         effectCalculation = FindObjectOfType<EffectCalculation>();
 
         currentLevel++;
