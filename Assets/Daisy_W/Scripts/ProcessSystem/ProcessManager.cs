@@ -114,6 +114,7 @@ public class ProcessManager : MonoBehaviour
     public GameObject GridsGenerator;
     [Tooltip("游戏地图类")]
     public GridMapGenerator gridMapGenerator;
+    public GridMap gridMap;
     [Tooltip("效果计算器")]
     public EffectCalculation effectCalculation;
 
@@ -285,7 +286,7 @@ public class ProcessManager : MonoBehaviour
     {
         CS_coinsText.gameObject.SetActive(false);
         processState = ProcessState.GenerateMap;
-        gridMapGenerator.StartGenerate(nextState);
+        gridMap.StartGenerate(nextState);
     }
     void GameStart()
     {
