@@ -36,7 +36,8 @@ public class GridEffectCS : MonoBehaviour
     bool isFirst = true;
     int ShuaXinCount = 0;
     float OtherTotal = 0;
-    bool isXinShou = true;
+    [SerializeField]bool isXinShou = true;   //是否是新手流程管理器
+    [SerializeField] bool isXinShouFirstTime=true;   //新手流程管理器中是否是第一次，类似于isNewGame
     void Start()
     {
         processManager = ProcessManager.Instance;
@@ -52,8 +53,17 @@ public class GridEffectCS : MonoBehaviour
             AllGrids.Add(Resources.Load("GridSO/YongDao") as GridSO);
             AllGrids.Add(Resources.Load("GridSO/ChuJia") as GridSO);
             AllGrids.Add(Resources.Load("GridSO/TaiQi") as GridSO);
-            AllActiveGrids.Add(GridType.XuTai, AllGrids[0]);
-            AllActiveGrids.Add(GridType.XueMeng, AllGrids[3]);
+            if (isXinShou) {
+                AllGrids[0].ResetValue(true, 1, 0.7f, 0, 2, "", 8);
+                AllGrids[3].ResetValue(true, 1, 0.3f, 0, 2, "", 10);
+                AllActiveGrids.Add(GridType.XuTai, AllGrids[0]);
+                AllActiveGrids.Add(GridType.XueMeng, AllGrids[3]);
+            }
+            else
+            {
+                AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "", 8);
+                AllGrids[3].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
+                AllActiveGrids.Add(GridType.XuTai, AllGrids[0]); }
         }
         foreach (var so in AllActiveGrids)
         {
@@ -66,7 +76,7 @@ public class GridEffectCS : MonoBehaviour
     {
         nextProcessState = state;
     }
-    void Create(int howmany)
+    void Create()
     {
         // 第一步：构造一个候选列表
         List<GridSO> candidates = new List<GridSO>(AllGrids);
@@ -108,7 +118,7 @@ public class GridEffectCS : MonoBehaviour
         int tryCount = 100;
         while (tryCount-- > 0)
         {
-            List<GridSO> pick = candidates.OrderBy(x => Random.value).Take(howmany).ToList();
+            List<GridSO> pick = candidates.OrderBy(x => Random.value).Take(3).ToList();
             if (IsValidCombo(pick, qiqi, xueMeng, taiYi, lingShu))
             {
                 TempGrids=TempGrids.Concat(pick).ToList<GridSO>();
@@ -118,22 +128,29 @@ public class GridEffectCS : MonoBehaviour
     }
     public void Display()
     {
-        if (!isXinShou)
+        if (isXinShouFirstTime)
+        {
+            TempGrids.Add(AllGrids[0]);
+            TempGrids.Add(AllGrids[3]);
+            while(TempGrids.Count < 3)
+            {
+                int a=Random.Range(0,AllGrids.Count);
+                if (!TempGrids.Contains(AllGrids[a])&& !TempGrids.Contains(AllGrids[2]))
+                {
+                    TempGrids.Add(AllGrids[a]);
+                }
+            }
+            isXinShouFirstTime = false;
+        }
+        else
         {
             if (!isFirst)
             {
                 if (!processManager.isEnoughCoins(2 * ShuaXinCount + 4)) return;
                 processManager.ChangeCoinsNumber(-(2 * ShuaXinCount + 4));
             }
-
             TempGrids.Clear();
-            Create(3);
-        }
-        else
-        {
-            TempGrids.Add(AllGrids[0]);
-            TempGrids.Add(AllGrids[3]);
-            Create(1);
+            Create();
         }
             // 第四步：UI 更新等逻辑保持不变
             for (int i = 0; i < GridImageList.Count; i++)
@@ -257,27 +274,49 @@ public class GridEffectCS : MonoBehaviour
         {
             OtherTotal = 0f;
 
-            // 计算除虚台和血盟外的总概率
+            if (isXinShou)
+            {
+                foreach (var grids in AllActiveGrids)
+                {
+                    if (grids.Key != GridType.XuTai && grids.Key != GridType.XueMeng)
+                    {
+                        OtherTotal += grids.Value.probability;
+                    }
+                }
+                if (OtherTotal <= 1f)
+                {
+                    // 总概率没超限，对虚台和血盟概率压缩
+                    List<GridSO> prevTotalProb = new List<GridSO>() {
+            AllActiveGrids[GridType.XuTai],
+            AllActiveGrids[GridType.XueMeng]
+        };
+                    ComputeGaiLv(OtherTotal, prevTotalProb);
+                }
+            else
+            {
+                float exceed = OtherTotal - 1f;
+                var previousGrids = AllActiveGrids
+                    .Where(pair => !BuyGridList.Contains(pair.Value))
+                    .Select(pair => pair.Value)
+                    .ToList();
+
+                ComputeGaiLv(exceed, previousGrids);
+            }
+        }
+            
+            else
+            {
             foreach (var grids in AllActiveGrids)
             {
-                if (grids.Key != GridType.XuTai && grids.Key != GridType.XueMeng)
+                if (grids.Key != GridType.XuTai)
                 {
                     OtherTotal += grids.Value.probability;
                 }
             }
-
             if (OtherTotal <= 1f)
-            {
-                // 总概率没超限，对虚台和血盟概率压缩
-                List<GridSO> prevTotalProb = new List<GridSO>() {
-            AllActiveGrids[GridType.XuTai],
-            AllActiveGrids[GridType.XueMeng]
-        };
-                ComputeGaiLv(OtherTotal, prevTotalProb);
-            }
+            { AllActiveGrids[GridType.XuTai].probability = 1 - OtherTotal; }
             else
             {
-                // 超限，减去未购买格子的概率
                 float exceed = OtherTotal - 1f;
 
                 var previousGrids = AllActiveGrids
@@ -286,6 +325,7 @@ public class GridEffectCS : MonoBehaviour
                     .ToList();
 
                 ComputeGaiLv(exceed, previousGrids);
+            }
             }
         }
 
@@ -299,10 +339,17 @@ public class GridEffectCS : MonoBehaviour
 
         public void ResetGridsValue()
         {
+        if (isXinShou)
+        {
             AllGrids[0].ResetValue(true, 1, 0.7f, 0, 2, "", 8);
-            AllGrids[1].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
-            AllGrids[2].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
             AllGrids[3].ResetValue(true, 1, 0.3f, 0, 2, "", 10);
+        }
+        else
+        {
+            AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "", 8);
+            AllGrids[3].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
+        }
+            AllGrids[2].ResetValue(false, 1, 0.15f, 0, 2, "", 10);           
             AllGrids[4].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
             AllGrids[5].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
             AllGrids[6].ResetValue(false, 1, 0.15f, 0, 2, "", 15);
