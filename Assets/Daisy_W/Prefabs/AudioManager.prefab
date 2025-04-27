@@ -48,10 +48,50 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   musicSounds: []
   sfxSounds:
-  - name: move
-    clip: {fileID: 8300000, guid: 19f89c6e740e7447f9e12a8310d3e973, type: 3}
+  - name: title_sing
+    clip: {fileID: 8300000, guid: 3897f5f34158c6742bbde12e54bde038, type: 3}
+  - name: title_click
+    clip: {fileID: 8300000, guid: 0c8d57d86e339c54483fa9bc6dd2eae4, type: 3}
   - name: click
-    clip: {fileID: 8300000, guid: 29bde6326b4c34ad8a12da475f79b50a, type: 3}
+    clip: {fileID: 8300000, guid: e6f91f11338f8214a80f07c83d3b61ef, type: 3}
+  - name: enter_button
+    clip: {fileID: 8300000, guid: cf7e4fe2413fc4742acb5e86987349ba, type: 3}
+  - name: mouse_zhi
+    clip: {fileID: 8300000, guid: a5f9f940d34824f409db28d87a3676ee, type: 3}
+  - name: update
+    clip: {fileID: 8300000, guid: 8e277fc99b3fb104eac66f334a2f587c, type: 3}
+  - name: inspire
+    clip: {fileID: 8300000, guid: cea442a378f57ef4a8d925908c5e020b, type: 3}
+  - name: uograde
+    clip: {fileID: 8300000, guid: 3a9cd8a6d0b50b24295cfc9e6d47ea98, type: 3}
+  - name: add_gailv
+    clip: {fileID: 8300000, guid: 32bb5f7b5386e1d47897c9b9d5589073, type: 3}
+  - name: minus_gailv
+    clip: {fileID: 8300000, guid: 2b2ecad744fe7314ab46339516e964df, type: 3}
+  - name: grid_appear
+    clip: {fileID: 8300000, guid: 76183f4390572624bbc491f7bbe5b4dd, type: 3}
+  - name: move
+    clip: {fileID: 8300000, guid: ffedb53471963ff4eaecaf56ed05f9fe, type: 3}
+  - name: score_explode
+    clip: {fileID: 8300000, guid: 9a00e6a791d0494478ebfea53048c88e, type: 3}
+  - name: upgrade
+    clip: {fileID: 8300000, guid: 2a2ca073e00e05543beedbe190772ca0, type: 3}
+  - name: upgrade
+    clip: {fileID: 8300000, guid: 94781ec7af8492b4791e4c47c83be4af, type: 3}
+  - name: upgrade
+    clip: {fileID: 8300000, guid: 814df6c78c56cde41845bd4beab29058, type: 3}
+  - name: upgrade
+    clip: {fileID: 8300000, guid: 13a68f61dad324a48905d8c675268d49, type: 3}
+  - name: upgrade
+    clip: {fileID: 8300000, guid: 280f23a56c2313b4aa73c0c464772ddd, type: 3}
+  - name: upgrade
+    clip: {fileID: 8300000, guid: 6c1cf76636a4c3c40aa908c905842c8f, type: 3}
+  - name: upgrade
+    clip: {fileID: 8300000, guid: 974a9e59723e4a440b1220159df02d1c, type: 3}
+  - name: upgrade
+    clip: {fileID: 8300000, guid: 1a83ce439a61d6f43b70ce674ee11187, type: 3}
+  - name: upgrade
+    clip: {fileID: 8300000, guid: 19272e41dbb287f4a95e765d316d25f3, type: 3}
   musicSource: {fileID: 5926037738383558952}
   sfxSource: {fileID: 4450223182976825349}
 --- !u!1 &7706137895833125977
