@@ -4358,7 +4358,7 @@ MonoBehaviour:
   debuffDescriptionData: {fileID: 4900000, guid: f36e95c3c01b476478ceb51a6e4ab538, type: 3}
   settleImage: {fileID: 1527529920}
   settleSprites:
-  - {fileID: 21300000, guid: a6f3c57aaa0703c4c986835c954d0799, type: 3}
+  - {fileID: 21300000, guid: d2835c1924415a44b841e6f19a2190aa, type: 3}
   levelChangeImage: {fileID: 829715817}
   changeLevelSprites:
   - {fileID: 21300000, guid: 969bf077341b5474e9c1fe008b83ecc8, type: 3}
@@ -8754,7 +8754,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: d2835c1924415a44b841e6f19a2190aa, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
