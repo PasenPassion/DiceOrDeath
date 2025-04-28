@@ -8343,6 +8343,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GridDetail
       objectReference: {fileID: 0}
+    - target: {fileID: 9040404912009502970, guid: 45f27b54b46971c41a406f3fcf2ffffd, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

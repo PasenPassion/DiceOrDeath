@@ -18,12 +18,9 @@ public class GridDetail : MonoBehaviour
     public Image UpLeftbg;
     public Image UpRightbg;
     public Transform TextRightPos;
-    public Transform TextDownPos;  //为了方便调试调整所以前期先把显示地块详情的text的transform开放出来了，后期确定下来可以关上
     TextMeshProUGUI showGridDetailText;
     Image gridImg;
     public GameObject Detail;
-    /*public Vector2Int TestLeft;
-    public Vector2Int TestRight;*/
     private void Start()
     {
         gridMapGenerator = FindObjectOfType<GridMapGenerator>();
@@ -54,6 +51,7 @@ public class GridDetail : MonoBehaviour
             if (kvp.Value.Equals(ButtonID))
             {
                 gridType = kvp.Key;
+                if(gridType== GridType.XuTai) { return; }
             }
         }
         Vector3 pos = TextRightPos.position;
@@ -87,7 +85,7 @@ public class GridDetail : MonoBehaviour
         if (gridMapGenerator.grids.ContainsKey(whichGrid))
         {
             GridType gridType = gridMapGenerator.grids[whichGrid];
-            Vector3 pos = TextDownPos.position;
+            Vector3 pos = TextRightPos.position;
             Detail.transform.position = pos;
             showGridDetailText.text = GridEffectCS.AllActiveGrids[gridType].CurrentEffect;
             gridImg.sprite = GridEffectCS.AllActiveGrids[gridType].sprite;

@@ -16,9 +16,16 @@ public class GridSO : ScriptableObject
     public string CurrentEffect;
     public int Cost;
     public int IntType;//类型的整数值（从1开始）
+    public float a;
+    public int b;
+    public float GridScore;
     public Sprite sprite;
     public Debuff gridDebuffType;
-    public void ResetValue(bool isActivated, int level, float probability, int touchCount, int N, string CurrentEffect, int Cost, Debuff gridDebuffType)
+    public float ComputeGridScore(int level)
+    {
+        return a * level + b ;
+    }
+    public void ResetValue(bool isActivated, int level, float probability, int touchCount, int N, string CurrentEffect, int Cost, float GridScore,Debuff gridDebuffType)
     {
         this.isActivated = isActivated;
         this.level = level;
@@ -28,5 +35,6 @@ public class GridSO : ScriptableObject
         this.CurrentEffect = CurrentEffect;
         this.Cost = Cost;
         this.gridDebuffType = gridDebuffType;
+        this.GridScore= GridScore;
     }
 }
