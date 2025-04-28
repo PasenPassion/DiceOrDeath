@@ -118,35 +118,38 @@ public class GridGailvCS : MonoBehaviour
     {
         int a = UnityEngine.Random.Range(0, CreateObj.Count);
         ChooseOne = CreateObj[a];
-        StartRollAnimation(3, 0.1f);
+        StartRollAnimation(3, 0.05f, 0.3f);
     }
-    public void StartRollAnimation(int loops, float stayTime)
+    public void StartRollAnimation(int loops, float initialStayTime, float finalStayTime)
     {
-        StartCoroutine(RollToChooseOne(loops, stayTime));
+        StartCoroutine(RollToChooseOne(loops, initialStayTime, finalStayTime));
     }
 
-    IEnumerator RollToChooseOne(int loops, float stayTime)
+    IEnumerator RollToChooseOne(int loops, float initialStayTime, float finalStayTime)
     {
         if (CreateObj.Count == 0 || ChooseOne == null || Frame == null) yield break;
 
         int totalSteps = loops * CreateObj.Count;
         int currentIndex = 0;
 
-        // 计算最终位置的 index
         int finalIndex = CreateObj.IndexOf(ChooseOne);
-        totalSteps += finalIndex; // 多走到目标为止
+        totalSteps += finalIndex; // 多走到目标
 
         for (int step = 0; step <= totalSteps; step++)
         {
             GameObject targetObj = CreateObj[currentIndex];
             Frame.transform.position = targetObj.transform.position;
 
-            yield return new WaitForSeconds(stayTime);
+            // 计算当前停顿时间
+            float t = (float)step / totalSteps; // 0到1
+            float currentStayTime = Mathf.Lerp(initialStayTime, finalStayTime, t); // 线性增加，也可以改成其他插值，比如 Mathf.SmoothStep
+
+            yield return new WaitForSeconds(currentStayTime);
 
             currentIndex = (currentIndex + 1) % CreateObj.Count;
         }
 
-        // 确保最后停在 ChooseOne 上
+        // 最后确保停在目标
         Frame.transform.position = ChooseOne.transform.position;
     }
 

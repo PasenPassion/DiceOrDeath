@@ -29,6 +29,7 @@ public class GridMap : XinShouGridMap
         InitializeMapData();
         ReplaceOnesWithGridTypes();
         ShuffleGridTypes();
+        PrintGrid();
         gridMapGenerator.InstantiateGridObjects();
     }
 

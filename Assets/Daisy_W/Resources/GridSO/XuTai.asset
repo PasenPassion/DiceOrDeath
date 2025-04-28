@@ -21,6 +21,7 @@ MonoBehaviour:
   Effect:
   - "\u865A\u80CE\u6548\u679C"
   N: 2
-  CurrentEffect: 
+  CurrentEffect: "\u865A\u80CE\u6548\u679C"
   Cost: 8
   IntType: 1
+  sprite: {fileID: 21300000, guid: cde86285b705ede4cbeec8a0b24f1d55, type: 3}

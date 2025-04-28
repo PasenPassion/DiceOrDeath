@@ -24,3 +24,4 @@ MonoBehaviour:
   CurrentEffect: 
   Cost: 15
   IntType: 7
+  sprite: {fileID: 21300000, guid: 8b11ab12d1a022d468f98c6a968a3e38, type: 3}

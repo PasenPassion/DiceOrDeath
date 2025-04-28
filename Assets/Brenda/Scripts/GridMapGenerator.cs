@@ -1,27 +1,28 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using DG.Tweening;
-using TMPro;
 
 public class GridMapGenerator : MonoBehaviour
 {
-    public XinShouGridMap gridMap;
+    public XinShouGridMap gridMap;   //TODO:还有想起来procesmanager里用的是GridMap类，应该改成XinShouGridMap，因为XinShouGridMap继承的GridMap（汗。。
+    
     ProcessManager processManager;
     public Dictionary<Vector2Int, GridType> grids = new Dictionary<Vector2Int, GridType>();
     [SerializeField] private float gridSpacing = 1.0f;
     [SerializeField] private float minScale = 0.2f;         // 起始缩放值
     [SerializeField] private float appearSpeed = 5.0f;      // 缩放速度（越大越快）
     [SerializeField] private float maxScale = 1.1f;
-    [SerializeField] private float yHeight = -1.1f;
-    [SerializeField] private float upHeight = 1.1f;
-    [SerializeField] private float duration;
+    [SerializeField] private float yHeight = -1.5f;
+    [SerializeField] private float upHeight = 0.4f;
+    [SerializeField] private float duration=1;
     public static Dictionary<int, GameObject> IntToObj = new Dictionary<int, GameObject>();
 
     int CoinNumber = 4;
     List<Vector2Int> selectedPositions = new List<Vector2Int>();
     public GameObject CoinPrefab;
+    public GameObject FuDuJiPrefab;
+    public GameObject YeGongYanPrefab;
     Dictionary<Vector2Int, GameObject> tileInstances = new Dictionary<Vector2Int, GameObject>(); // 用于查找tile上金币
     void LoadPrefabs()
     {
@@ -39,6 +40,7 @@ public class GridMapGenerator : MonoBehaviour
     public void InstantiateGridObjects()
     {
         processManager = ProcessManager.Instance;
+        
         if (processManager.isNewGame && IntToObj.Count == 0)
         {
             LoadPrefabs();
@@ -89,10 +91,52 @@ public class GridMapGenerator : MonoBehaviour
         {
             processManager.SetGrids(grids);
             SpawnCoins();
+            if (processManager.currentGridDiceDebuff == Debuff.FuDuJi)
+            {
+                SpawnPrefab(FuDuJiPrefab);
+            }
+            else if (processManager.currentGridDiceDebuff == Debuff.YeGongYan)
+            {
+                SpawnPrefab(YeGongYanPrefab);
+            }
             GridUp(new Vector2Int(0, 0));
             OnGenerateComplete();
         }
     }
+    void SpawnPrefab(GameObject prefab)
+    {
+        int spawnCount = Mathf.FloorToInt(gridMap.occupiedPositions.Count * 0.2f); // 取20%
+        List<Vector2Int> availablePositions = new List<Vector2Int>(gridMap.occupiedPositions);
+
+        // 先剔除（0,0）和有金币的
+        availablePositions.RemoveAll(pos => pos == new Vector2Int(0, 0) || selectedPositions.Contains(pos));
+
+        for (int i = 0; i < spawnCount && availablePositions.Count > 0; i++)
+        {
+            int index = Random.Range(0, availablePositions.Count);
+            Vector2Int pos = availablePositions[index];
+            availablePositions.RemoveAt(index);
+
+            if (tileInstances.TryGetValue(pos, out GameObject parentTile))
+            {
+                Vector3 spawnPosition = parentTile.transform.position + Vector3.up * 0.8f; // 稍微浮起一点
+                GameObject instance = Instantiate(prefab, spawnPosition, prefab.transform.rotation, parentTile.transform);
+
+                // 更新GridSO的Debuff
+                if (grids.TryGetValue(pos, out GridType gridType))
+                {
+                    if (GridEffectCS.AllActiveGrids.TryGetValue(gridType, out GridSO gridSO))
+                    {
+                        if (processManager.currentGridDiceDebuff == Debuff.FuDuJi)
+                            gridSO.gridDebuffType = Debuff.FuDuJi;
+                        else if (processManager.currentGridDiceDebuff == Debuff.YeGongYan)
+                            gridSO.gridDebuffType = Debuff.YeGongYan;
+                    }
+                }
+            }
+        }
+    }
+
     void SpawnCoins()
     {
         List<Vector2Int> availablePositions = new List<Vector2Int>(grids.Keys);
@@ -144,6 +188,17 @@ public class GridMapGenerator : MonoBehaviour
             }
         }
     }
+    public Debuff WhichDebuff(Vector2Int pos)
+    {
+        if (grids.TryGetValue(pos, out GridType gridType))
+        {
+            if (GridEffectCS.AllActiveGrids.TryGetValue(gridType, out GridSO gridSO))
+            {
+                return gridSO.gridDebuffType;
+            }
+        }
+        return Debuff.None;
+    }
 
     GridType GetNeedGridType(int type)
     {
@@ -167,14 +222,12 @@ public class GridMapGenerator : MonoBehaviour
         GameObject go = tileInstances[whichGridPos];
         Vector3 targetPosition = new Vector3(go.transform.position.x, go.transform.position.y + upHeight, go.transform.position.z);
         go.transform.DOMove(targetPosition, duration);
-        go.transform.position = targetPosition;
     }
     public void GridDown(Vector2Int whichGridPos)
     {
         GameObject go = tileInstances[whichGridPos];
         Vector3 targetPosition = new Vector3(go.transform.position.x, yHeight, go.transform.position.z);
         go.transform.DOMove(targetPosition, duration);
-        go.transform.position = targetPosition;
     }
 
 
