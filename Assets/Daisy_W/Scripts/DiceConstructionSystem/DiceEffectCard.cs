@@ -100,8 +100,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
             highlightGrid.gameObject.SetActive(false);
         }
     }
-
-    // Process the card drop, apply effects, and reset position
+    //处理卡片覆盖
     private void ProcessCardDrop()
     {
         RectTransform targetUIWithMaxOverlap = GetTargetUIWithMaxOverlap();
@@ -167,7 +166,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         return targetUIWithMaxOverlap;
     }
 
-    //更新骰子面的效果，播放卡片动效
+    //成功添加效果，更新骰子面的效果，播放卡片动效
     private void ApplyEffectAndAnimate(RectTransform targetUIWithMaxOverlap)
     {
         AudioManager.Instance.PlaySfx("add_dice_effect");

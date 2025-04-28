@@ -40,7 +40,7 @@ public class GridGailvCS : MonoBehaviour
         }
         ImgParent = transform.Find("Imgs");
         Create();
-        int spendMoney = clickCount * 3 + 1;
+        spendMoney = clickCount * 3 + 1;
         spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
         spendMoneyAndUpdateText(IncreaseCostText, spendMoney);
         Choose();

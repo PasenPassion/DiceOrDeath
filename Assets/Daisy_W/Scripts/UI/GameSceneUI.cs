@@ -244,7 +244,7 @@ public class GameSceneUI : MonoBehaviour
     }
     public void LevelChangeAnim()
     {
-        levelChangeImage.gameObject.SetActive(true);
+        levelChangeImage.transform.parent.gameObject.SetActive(true);
         levelChangeImage.sprite = changeLevelSprites[processManager.currentLevel % 4];
     }
     public void ChangeCoins(int num)

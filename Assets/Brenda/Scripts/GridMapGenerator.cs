@@ -220,7 +220,6 @@ public class GridMapGenerator : MonoBehaviour
     }
     public void GridUp(Vector2Int whichGridPos)
     {
-        Debug.Log("grid up"+whichGridPos);
         AudioManager.Instance.PlaySfx("grid_up");
         GameObject go = tileInstances[whichGridPos];
         Vector3 targetPosition = new Vector3(go.transform.position.x, go.transform.position.y + upHeight, go.transform.position.z);

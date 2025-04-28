@@ -464,7 +464,6 @@ public class DiceManager : MonoBehaviour
     void PrepareMove(Vector3 direction)
     {
         Vector2Int targetPos = new Vector2Int(currentPos.x - (int)direction.z, currentPos.y + (int)direction.x);
-        Debug.Log($"{targetPos}:{gridMapGenerator.HasTileAtPosition(targetPos)}");
         if (RemainingMoveSteps == 0 || !gridMapGenerator.HasTileAtPosition(targetPos))
         {
             isPrepared = false;
@@ -477,7 +476,6 @@ public class DiceManager : MonoBehaviour
             gridDetail.UpUIAnima(true);
 
         gridDetail.ChangeText(targetPos);
-        Debug.Log("prepare:" + direction);
         gridMapGenerator.GridUp(targetPos);
         lastPreparedPos = targetPos;
 

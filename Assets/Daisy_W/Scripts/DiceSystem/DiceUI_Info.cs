@@ -43,10 +43,10 @@ public class DiceUI_Info : MonoBehaviour
         var points = dice.Points;
         DiceMaterial material = dice.Material;
         Seal seal = dice.Seal;
-
         string str = "µãÊý:";
         if (points.Count > 1)
         {
+            pointText.transform.parent.gameObject.SetActive(true);
             for (int i = 0; i < points.Count; i++)
             {
                 if (i == 0)
@@ -65,6 +65,7 @@ public class DiceUI_Info : MonoBehaviour
 
         if (material != DiceMaterial.None)
         {
+            materialText.transform.parent.gameObject.SetActive(true);
             effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), material.ToString());
             materialText.text = GameSceneUI.diceEffectDescription[effect];
         }
@@ -77,6 +78,7 @@ public class DiceUI_Info : MonoBehaviour
 
         if (seal != Seal.None)
         {
+            sealText.transform.parent.gameObject.SetActive(true);
             effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), seal.ToString());
             sealText.text = GameSceneUI.diceEffectDescription[effect];
         }
