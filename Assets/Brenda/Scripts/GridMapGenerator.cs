@@ -24,6 +24,7 @@ public class GridMapGenerator : MonoBehaviour
     public GameObject CoinPrefab;
     public GameObject FuDuJiPrefab;
     public GameObject YeGongYanPrefab;
+    public GameObject FinalPrefab;
     Dictionary<Vector2Int, GameObject> tileInstances = new Dictionary<Vector2Int, GameObject>(); // 用于查找tile上金币
     void LoadPrefabs()
     {
@@ -100,10 +101,21 @@ public class GridMapGenerator : MonoBehaviour
             {
                 SpawnPrefab(YeGongYanPrefab);
             }
+            SpawnFinalPrefab();
             GridUp(new Vector2Int(0, 0));
             OnGenerateComplete();
         }
     }
+    void SpawnFinalPrefab()
+    {
+        Vector2Int finalPos = gridMap.occupiedPositions[gridMap.occupiedPositions.Count - 1];
+        if (tileInstances.TryGetValue(finalPos, out GameObject parentTile))
+        {
+            Vector3 spawnPosition = parentTile.transform.position + Vector3.up * 0.8f;
+            Instantiate(FinalPrefab, spawnPosition, FinalPrefab.transform.rotation, parentTile.transform);
+        }
+    }
+
     void SpawnPrefab(GameObject prefab)
     {
         int spawnCount = Mathf.FloorToInt(gridMap.occupiedPositions.Count * 0.2f); // 取20%
@@ -159,6 +171,7 @@ public class GridMapGenerator : MonoBehaviour
             GameObject coin = Instantiate(CoinPrefab, coinPosition, coinRotation, parentTile.transform);
             //coin.GetComponent<SpriteRenderer>().sortingOrder = 10 * pos.x + pos.y + 100;
             coin.name = "YiShu";
+            Debug.Log("selectedPositions"+pos);
         }
     }
 
@@ -174,14 +187,17 @@ public class GridMapGenerator : MonoBehaviour
 
     public void CheckAndCollectCoin(Vector2Int pos)
     {
+        Debug.Log("jinru" + pos);
         if (selectedPositions.Contains(pos))
         {
+            Debug.Log("baohan");
             GameObject tile;
             if (tileInstances.TryGetValue(pos, out tile))
             {
                 Transform coin = tile.transform.Find("YiShu");
                 if (coin != null)
                 {
+                    Debug.Log("find");
                     processManager.ChangeCoinsNumber(1);
                     selectedPositions.Remove(pos);
                     Destroy(coin.gameObject);

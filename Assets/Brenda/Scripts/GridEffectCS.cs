@@ -10,7 +10,8 @@ public class GridEffectCS : MonoBehaviour
     public ProcessManager processManager;
     ProcessState nextProcessState;
     public static Dictionary<GridType, GridSO> AllActiveGrids = new();
-    //Dictionary<string,string> EffectDiscription=new Dictionary<string, string>();
+    public List<TextMeshProUGUI> CurrentScoreText;
+    public List<TextMeshProUGUI> AfterScoreText;
     List<GridSO> TempGrids = new List<GridSO>();
     public static List<GridSO> AllGrids = new List<GridSO>();
     [Header("µØ¿éÍ¼Æ¬")]
@@ -174,6 +175,9 @@ public class GridEffectCS : MonoBehaviour
             GridEffectTextList[i].text = TempGrids[i].CurrentEffect;
             GridNameTextList[i].text = TempGrids[i].Name;
             spendMoneyAndUpdateText(GridLevelTextList[i], TempGrids[i].level, false);
+            spendMoneyAndUpdateText(CurrentScoreText[i], TempGrids[i].GridScore, false);
+            float nextScore = TempGrids[i].ComputeGridScore(TempGrids[i].level + 1);
+            spendMoneyAndUpdateText(AfterScoreText[i], nextScore, false);
         }
         ShuaXinCount++;
         spendMoneyAndUpdateText(ShuaXinMoneyCostText, 2 * ShuaXinCount + 4, true);
@@ -248,11 +252,14 @@ public class GridEffectCS : MonoBehaviour
             }
             TempGrids[ButtonID].level++;
             TempGrids[ButtonID].GridScore=TempGrids[ButtonID].ComputeGridScore(TempGrids[ButtonID].level);
+            float nextScore= TempGrids[ButtonID].ComputeGridScore(TempGrids[ButtonID].level+1);
             spendMoneyAndUpdateText(GridLevelTextList[ButtonID], TempGrids[ButtonID].level, false);
+            spendMoneyAndUpdateText(CurrentScoreText[ButtonID], TempGrids[ButtonID].GridScore, false);
+            spendMoneyAndUpdateText(AfterScoreText[ButtonID], nextScore, false);
             spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost, true);
         }
     }
-    void spendMoneyAndUpdateText(TextMeshProUGUI text, int cost, bool isMoney)
+    void spendMoneyAndUpdateText(TextMeshProUGUI text, float cost, bool isMoney)
     {
         string moneyStr = cost.ToString();
         string moneytext = "";

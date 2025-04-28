@@ -2626,6 +2626,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   processManager: {fileID: 0}
+  CurrentScoreText:
+  - {fileID: 6233084242722574396}
+  - {fileID: 2034627528090394508}
+  - {fileID: 4071347311410270951}
+  AfterScoreText:
+  - {fileID: 975367095252440593}
+  - {fileID: 3196902876427340638}
+  - {fileID: 2929809005524032334}
   GridImageList:
   - {fileID: 238488995313693054}
   - {fileID: 888684755409720121}
