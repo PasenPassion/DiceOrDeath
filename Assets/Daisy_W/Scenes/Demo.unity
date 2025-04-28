@@ -2368,8 +2368,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 19567a2d5281c8e48a9387048cba844b, type: 3}
   - {fileID: 21300000, guid: d94098efa1d78a546bd03109086212e3, type: 3}
   gridSize: 1.2
-  isPrepared: 0
-  preDir: {x: 0, y: 0}
   currentRightMoveSteps: 0
   currentLeftMoveSteps: 0
   currentTotalMoveSteps: 0

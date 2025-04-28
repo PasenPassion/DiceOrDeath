@@ -71,8 +71,8 @@ public class DiceManager : MonoBehaviour
     Vector2Int dicePos = new Vector2Int(0, 0);
     public float gridSize = 1.2f;
     [Header("坐标和移动相关属性")]
-    public bool isPrepared = false;
-    public Vector2 preDir = Vector2.zero;
+    bool isPrepared = false;
+    Vector2 preDir = Vector2.zero;
     Vector2Int lastPreparedPos = new Vector2Int(0, 0);
     [Tooltip("当前右移步数")]
     public int currentRightMoveSteps = 0;
@@ -290,7 +290,7 @@ public class DiceManager : MonoBehaviour
     }
     void CheckInput()
     {
-        if (Input.GetKeyDown(KeyCode.A) && !isRolling)
+        if (Input.GetKeyDown(KeyCode.A) && !isRolling && !isMoving)
         {
             if (isPrepared && preDir == Vector2.left)
             {
@@ -307,7 +307,7 @@ public class DiceManager : MonoBehaviour
                 CurrentInputType = InputType.LeftPrepare;
             }
         }
-        else if (Input.GetKeyDown(KeyCode.D) && !isRolling)
+        else if (Input.GetKeyDown(KeyCode.D) && !isRolling && !isMoving)
         {
             if (isPrepared && preDir == Vector2.right)
             {
@@ -332,7 +332,7 @@ public class DiceManager : MonoBehaviour
         {
             CurrentInputType = InputType.DontDisplayDiceBack;
         }
-        else if (Input.GetKeyDown(KeyCode.W))
+        else if (Input.GetKeyDown(KeyCode.W) && !isMoving)
         {
             CurrentInputType = InputType.RollDice;
         }
@@ -563,7 +563,7 @@ public class DiceManager : MonoBehaviour
         RemainingMoveSteps--;
         //拾取金币
         gridMapGenerator.CheckAndCollectCoin(currentPos);
-
+        Debug.Log("currentPos:" + currentPos);
         //分数更新
         float result = scoreVec.z;
         processManager.currentScore += result;
