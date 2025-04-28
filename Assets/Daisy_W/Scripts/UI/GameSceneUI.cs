@@ -238,6 +238,7 @@ public class GameSceneUI : MonoBehaviour
         else
         {
             settleImage.sprite = settleSprites[0];
+
             settleImage.color = new Color(1, 1, 1, 0);
             settleImage.DOFade(1, 1f);
         }
