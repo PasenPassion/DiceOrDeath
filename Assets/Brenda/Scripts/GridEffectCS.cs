@@ -54,15 +54,15 @@ public class GridEffectCS : MonoBehaviour
             AllGrids.Add(Resources.Load("GridSO/ChuJia") as GridSO);
             AllGrids.Add(Resources.Load("GridSO/TaiQi") as GridSO);
             if (isXinShou) {
-                AllGrids[0].ResetValue(true, 1, 0.7f, 0, 2, "", 8);
-                AllGrids[3].ResetValue(true, 1, 0.3f, 0, 2, "", 10);
+                AllGrids[0].ResetValue(true, 1, 0.7f, 0, 2, "虚胎效果", 8,Debuff.None);
+                AllGrids[3].ResetValue(true, 1, 0.3f, 0, 2, "血盟效果", 10, Debuff.None);
                 AllActiveGrids.Add(GridType.XuTai, AllGrids[0]);
                 AllActiveGrids.Add(GridType.XueMeng, AllGrids[3]);
             }
             else
             {
-                AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "", 8);
-                AllGrids[3].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
+                AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "虚胎效果", 8, Debuff.None);
+                AllGrids[3].ResetValue(false, 1, 0.15f, 0, 2, "", 10,Debuff.None);
                 AllActiveGrids.Add(GridType.XuTai, AllGrids[0]); }
         }
         foreach (var so in AllActiveGrids)
@@ -155,7 +155,7 @@ public class GridEffectCS : MonoBehaviour
             // 第四步：UI 更新等逻辑保持不变
             for (int i = 0; i < GridImageList.Count; i++)
             {
-                GridImageList[i].sprite = Resources.Load<Sprite>("Arts/" + TempGrids[i].gridType.ToString());
+                GridImageList[i].sprite = TempGrids[i].sprite;
                 spendMoneyAndUpdateText(GridMoneyCostTextList[i], TempGrids[i].Cost, true);
                 int a = Random.Range(0, TempGrids[i].Effect.Count);
                 TempGrids[i].CurrentEffect = TempGrids[i].Effect[a];
@@ -205,7 +205,7 @@ public class GridEffectCS : MonoBehaviour
 
                 BuyGridList.Add(TempGrids[ButtonID]);
                 AllActiveGrids.Add(TempGrids[ButtonID].gridType, TempGrids[ButtonID]);
-                if (TempGrids[ButtonID].gridType.ToString() == "TaiQi")
+                if (TempGrids[ButtonID].name == "TaiQi")
                 {
                     TempGrids[ButtonID].Cost = 5 * TempGrids[ButtonID].N + 5;
                 }
@@ -219,7 +219,7 @@ public class GridEffectCS : MonoBehaviour
             }
             else
             {
-                if (TempGrids[ButtonID].gridType.ToString() == "TaiQi")
+                if (TempGrids[ButtonID].name == "TaiQi")
                 {
                     if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
                     {
@@ -242,7 +242,6 @@ public class GridEffectCS : MonoBehaviour
                 }
                 TempGrids[ButtonID].level++;
                 spendMoneyAndUpdateText(GridLevelTextList[ButtonID], TempGrids[ButtonID].level, false);
-                //Debug.Log("name: " + TempGrids[ButtonID].gridType.ToString() + "n: " + TempGrids[ButtonID].N + "level: " + TempGrids[ButtonID].level);
                 spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost, true);
             }
         }
@@ -341,20 +340,21 @@ public class GridEffectCS : MonoBehaviour
         {
         if (isXinShou)
         {
-            AllGrids[0].ResetValue(true, 1, 0.7f, 0, 2, "", 8);
-            AllGrids[3].ResetValue(true, 1, 0.3f, 0, 2, "", 10);
+            AllGrids[0].ResetValue(true, 1, 0.7f, 0, 2, "", 8, Debuff.None);
+            AllGrids[3].ResetValue(true, 1, 0.3f, 0, 2, "", 10, Debuff.None);
         }
         else
         {
-            AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "", 8);
-            AllGrids[3].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
+            AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "", 8, Debuff.None);
+            AllGrids[3].ResetValue(false, 1, 0.15f, 0, 2, "", 10, Debuff.None);
         }
-            AllGrids[2].ResetValue(false, 1, 0.15f, 0, 2, "", 10);           
-            AllGrids[4].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
-            AllGrids[5].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
-            AllGrids[6].ResetValue(false, 1, 0.15f, 0, 2, "", 15);
-            AllGrids[7].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
-            AllGrids[8].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
-            AllGrids[9].ResetValue(false, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[1].ResetValue(false, 1, 0.15f, 0, 2, "", 10, Debuff.None);
+        AllGrids[2].ResetValue(false, 1, 0.15f, 0, 2, "", 10, Debuff.None);           
+            AllGrids[4].ResetValue(false, 1, 0.15f, 0, 2, "", 10, Debuff.None);
+            AllGrids[5].ResetValue(false, 1, 0.15f, 0, 2, "", 10, Debuff.None);
+            AllGrids[6].ResetValue(false, 1, 0.15f, 0, 2, "", 15, Debuff.None);
+            AllGrids[7].ResetValue(false, 1, 0.15f, 0, 2, "", 10, Debuff.None);
+            AllGrids[8].ResetValue(false, 1, 0.15f, 0, 2, "", 10, Debuff.None);
+            AllGrids[9].ResetValue(false, 1, 0.15f, 0, 2, "", 10, Debuff.None);
         }
     } 
