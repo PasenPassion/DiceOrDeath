@@ -1,0 +1,267 @@
+using DG.Tweening;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.U2D;
+using UnityEngine.UI;
+
+public class GameSceneUI : MonoBehaviour
+{
+    public ProcessManager processManager;
+
+    public TextMeshProUGUI weekText;
+    public TextMeshProUGUI dateText;
+    //[Tooltip("星期显示")]
+    //Dictionary<int, string> dates = new()
+    //{
+    //    {1,"周一"},
+    //    {2,"周二"},
+    //    {3,"周三"},
+    //    {4,"周四"},
+    //    {5,"周五"},
+    //    {6,"周六"},
+    //    {7,"周日"}
+    //};
+
+    [Header("金币数")]
+    public TextMeshProUGUI coinsText;
+    //public TextMeshProUGUI addCoinsText;
+    //Color addCoinsTextColor;
+    public TextMeshProUGUI CS_coinsText;
+
+    [Header("预估分数")]
+    public TextMeshProUGUI pointScore;
+    public TextMeshProUGUI gridScore;
+    public TextMeshProUGUI totalScore;
+    [Header("总分")]
+    public TextMeshProUGUI currentScore;
+    //public TextMeshProUGUI addScoreText;
+    //Color addScoreTextColor;
+    //public TextMeshProUGUI currentScore;
+    public TextMeshProUGUI targetScore;
+
+    [Header("Debuff")]
+    public TextMeshProUGUI gridDiceDebuffDetailText;
+    public TextMeshProUGUI dateDebuffDetailText;
+    public Image gridDiceDebuffIcon;
+    public Image dateDebuffIcon;
+    public Sprite[] debuffIcons;
+    [Tooltip("Debuff名字")]
+    Dictionary<Debuff, string> DebuffName = new()
+    {
+        { Debuff.None, "无" },
+        { Debuff.ChiLun, "齿轮" },
+        { Debuff.AnXi, "安息" },
+        { Debuff.DuShenJiJia, "独神祭枷" },
+        { Debuff.HuiYueLianJia, "秽月连枷" },
+        { Debuff.GuShenShiTaiLv, "孤神蚀胎律" },
+        { Debuff.ShuangShengKuiNongZhou, "双生溃脓咒" },
+        { Debuff.JinShu, "禁数" },
+        { Debuff.FuDuJi, "肤渎祭" },
+        { Debuff.YeGongYan, "夜宫魇" }
+    };
+    [Tooltip("debuff效果描述文本")]
+    public TextAsset debuffDescriptionData;
+    static Dictionary<Debuff, string> debuffEffectDescription = new();
+
+    [Header("结算界面图片")]
+    public Image settleImage;
+    public Sprite[] settleSprites;
+    [Header("关卡衔接图片")]
+    public Image levelChangeImage;
+    public Sprite[] changeLevelSprites;
+
+
+    [Header("骰子效果描述文本")]
+    public TextAsset diceDescriptionData;
+    public static Dictionary<DiceEffect, string> diceEffectDescription = new();
+
+
+    void Start()
+    {
+        processManager = ProcessManager.Instance;
+        //addScoreTextColor = addScoreText.color;
+        //addCoinsTextColor = addCoinsText.color;
+        //读取效果描述文本，存入字典
+        LoadEffectData();
+    }
+    void LoadEffectData()
+    {
+        if (diceEffectDescription.Count == 0)
+        {
+            foreach (string line in diceDescriptionData.text.Split('\n'))
+            {
+                string[] effectInfo = line.Split('|');
+                if (effectInfo.Length == 2)
+                {
+                    DiceEffect effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), effectInfo[0]);
+                    string description = effectInfo[1];
+                    diceEffectDescription.Add(effect, description);
+                }
+            }
+        }
+
+    }
+    public void UpdateCS_CoinsText()
+    {
+        CS_coinsText.gameObject.SetActive(true);
+        string moneyStr = processManager.coins.ToString("f0");
+        string moneytext = "Coins: <sprite=10>";
+        foreach (char c in moneyStr)
+        {
+            moneytext = moneytext + "<sprite=" + c + ">";
+        }
+        CS_coinsText.text = moneytext;
+    }
+    public void EndConstruction()
+    {
+        CS_coinsText.gameObject.SetActive(false);
+    }
+    public void SetUI(bool isActivate)
+    {
+        weekText.gameObject.SetActive(isActivate);
+        dateText.gameObject.SetActive(isActivate);
+        currentScore.gameObject.SetActive(isActivate);
+        targetScore.gameObject.SetActive(isActivate);
+        coinsText.gameObject.SetActive(isActivate);
+        settleImage.gameObject.SetActive(false);
+
+        string week = processManager.currentLevel.ToString("f0");
+        weekText.text = "";
+        foreach (char c in week)
+        {
+            weekText.text = weekText.text + "<sprite=" + c + ">";
+        }
+        dateText.text = "<sprite=" + (processManager.currentDate - 1) + ">";
+        currentScore.text = processManager.currentScore.ToString("f0");
+        targetScore.text = processManager.levelTargetScore.ToString("f0");
+        coinsText.text = processManager.coins.ToString("f0");
+    }
+    public void addScoreOrCoins(float num, bool isScore)
+    {
+        //TextMeshProUGUI addText;
+        TextMeshProUGUI totalText;
+        //Color addColor;
+        if (isScore)
+        {
+            totalText = currentScore;
+            //addText = addScoreText;
+            //addColor = addScoreTextColor;
+        }
+        else
+        {
+            totalText = coinsText;
+            //addText = addCoinsText;
+            //addColor = addCoinsTextColor;
+        }
+
+        //addText.gameObject.SetActive(true);
+        //addText.color = addScoreTextColor;
+        //addText.text = "+" + num.ToString("f0");
+
+        var sequence = DOTween.Sequence();
+        //sequence.Append(addText.transform.DOScale(1.1f, 0.2f));
+        sequence.AppendCallback(() =>
+        {
+            if (isScore)
+                totalText.text = processManager.currentScore.ToString("f0");
+            else
+                totalText.text = processManager.coins.ToString("f0");
+        });
+        //Color color = addColor;
+        //color.a = 0;
+        sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
+            /* .Join(addText.transform.DOScale(1f, 0.2f))
+             .Join(addText.DOColor(color, 0.3f))*/;
+        sequence.Append(totalText.transform.DOScale(1f, 0.2f));
+        sequence.OnComplete(() =>
+        {
+            //addText.gameObject.SetActive(false);
+        });
+    }
+    public void updatePreScore(Vector3 preScoreVec)
+    {
+        pointScore.text = preScoreVec.x.ToString("f0");
+        gridScore.text = preScoreVec.y.ToString("f0");
+        totalScore.text = preScoreVec.z.ToString("f0");
+    }
+    public void ShowDebuff()
+    {
+        if (debuffEffectDescription.Count == 0)
+        {
+            foreach (string line in debuffDescriptionData.text.Split('\n'))
+            {
+                string[] effectInfo = line.Split('|');
+                if (effectInfo.Length == 2)
+                {
+                    Debuff effect = (Debuff)System.Enum.Parse(typeof(Debuff), effectInfo[0]);
+                    string description = effectInfo[1];
+                    debuffEffectDescription.Add(effect, description);
+                }
+            }
+        }
+        if (processManager.currentDateDebuff != Debuff.None)
+        {
+            Debuff debuff = processManager.currentDateDebuff;
+            dateDebuffIcon.transform.parent.gameObject.SetActive(true);
+            dateDebuffIcon.sprite = debuffIcons[(int)debuff-1];
+            dateDebuffDetailText.transform.parent.gameObject.SetActive(true);
+            dateDebuffDetailText.text = DebuffName[debuff] + '\n' + debuffEffectDescription[debuff];
+        }
+        else
+        {
+            dateDebuffIcon.transform.parent.gameObject.SetActive(false);
+            dateDebuffDetailText.transform.parent.gameObject.SetActive(false);
+        }
+        if (processManager.currentGridDiceDebuff != Debuff.None)
+        {
+            Debuff debuff = processManager.currentGridDiceDebuff;
+            gridDiceDebuffIcon.transform.parent.gameObject.SetActive(true);
+            gridDiceDebuffIcon.sprite = debuffIcons[(int)debuff-1];
+            gridDiceDebuffDetailText.transform.parent.gameObject.SetActive(true);
+            gridDiceDebuffDetailText.text = DebuffName[debuff] + '\n' + debuffEffectDescription[debuff];
+        }
+        else
+        {
+            gridDiceDebuffIcon.transform.parent.gameObject.SetActive(false);
+            gridDiceDebuffDetailText.transform.parent.gameObject.SetActive(false);
+        }
+    }
+    public void SettleAnim(bool isWin)
+    {
+        settleImage.gameObject.SetActive(true);
+        if (!isWin)
+        {
+            settleImage.GetComponent<Animator>().SetTrigger("lose");
+        }
+        else
+        {
+            settleImage.sprite = settleSprites[0];
+            settleImage.color = new Color(1, 1, 1, 0);
+            settleImage.DOFade(1, 1f);
+        }
+    }
+    public void LevelChangeAnim()
+    {
+        levelChangeImage.gameObject.SetActive(true);
+        levelChangeImage.sprite = changeLevelSprites[processManager.currentLevel % 4];
+    }
+    public void ChangeCoins(int num)
+    {
+        if (num > 0)
+        {
+            addScoreOrCoins(num, false);
+            AudioManager.Instance.PlaySfx("get_coin");
+        }
+        else
+        {
+            coinsText.text =processManager.coins.ToString("f0");
+            UpdateCS_CoinsText();
+        }
+    }
+    public void ChangeDate()
+    {
+        dateText.text = "<sprite=" + (processManager.currentDate - 1) + ">";
+    }
+}

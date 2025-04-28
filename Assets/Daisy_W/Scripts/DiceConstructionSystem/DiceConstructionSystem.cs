@@ -102,7 +102,7 @@ public class DiceConstructionSystem : MonoBehaviour
         }
 
         GetRandomEffect();
-        
+
         //设置刷新按钮可交互性
         SetUpdateButtonActive();
 
@@ -121,6 +121,7 @@ public class DiceConstructionSystem : MonoBehaviour
     }
     public void ShowDiceDetailPanel(Sequence sequence)
     {
+        AudioManager.Instance.PlaySfx("window_appear");
         diceDetailPanel.SetActive(true);
         Vector3 pos = diceDetailPanel.transform.position;
         pos.x = detailPanelExitX;
@@ -140,6 +141,8 @@ public class DiceConstructionSystem : MonoBehaviour
     }
     public void UpdateEffect()
     {
+        AudioManager.Instance.PlaySfx("update");
+
         int spendMoney = updateTimes * 2 + 4;
         //先看钱够不够
         if (!processManager.isEnoughCoins(spendMoney))
@@ -160,7 +163,7 @@ public class DiceConstructionSystem : MonoBehaviour
         //下次刷新需要花费的钱
         int spendMoney = updateTimes * 2 + 4;
         string moneyStr = spendMoney.ToString();
-        string moneytext = "";
+        string moneytext = "<sprite=10>";
         foreach (char c in moneyStr)
         {
             moneytext = moneytext + "<sprite=" + c + ">";

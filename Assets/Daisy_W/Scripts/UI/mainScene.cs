@@ -20,10 +20,12 @@ public class mainScene : MonoBehaviour
     }
     public void StartGame()
     {
+        AudioManager.Instance.PlaySfx("click");
         TransitionManager.Instance.LoadScene(changeSceneName, TransitionName, 0f);
     }
     public void EnterNewButton(int index)
     {
+        AudioManager.Instance.PlaySfx("enter_button");
         buttons[index].transform.DOScale(bigMultiple, 0.5f);
         for (int i = 0; i < buttons.Length; i++)
         {

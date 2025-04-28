@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     DiceManager diceManager;
     DiceConstructionSystem diceConstructionSystem;
@@ -60,7 +60,7 @@ public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         if (material != DiceMaterial.None)
         {
             effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), material.ToString());
-            str += ProcessManager.diceEffectDescription[effect];
+            str += GameSceneUI.diceEffectDescription[effect];
         }
         else
         {
@@ -71,7 +71,7 @@ public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         if (seal != Seal.None)
         {
             effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), seal.ToString());
-            str += ProcessManager.diceEffectDescription[effect];
+            str += GameSceneUI.diceEffectDescription[effect];
         }
         else
         {
@@ -83,9 +83,9 @@ public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     {
         if (rectTransform == null)
         {
-            detailImage.gameObject.SetActive(true);
+            //detailImage.gameObject.SetActive(true);
 
-            UpdateText();
+            //UpdateText();
         }
         else
         {
@@ -148,12 +148,12 @@ public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         }
     }
 
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        var sequence = DOTween.Sequence();
-        if (rectTransform == null)
-        {
-            diceConstructionSystem.ShowDiceDetailPanel(sequence);
-        }
-    }
+    //public void OnPointerClick(PointerEventData eventData)
+    //{
+    //    var sequence = DOTween.Sequence();
+    //    if (rectTransform == null)
+    //    {
+    //        diceConstructionSystem.ShowDiceDetailPanel(sequence);
+    //    }
+    //}
 }

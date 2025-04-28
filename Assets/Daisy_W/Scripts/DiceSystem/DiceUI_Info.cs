@@ -66,7 +66,7 @@ public class DiceUI_Info : MonoBehaviour
         if (material != DiceMaterial.None)
         {
             effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), material.ToString());
-            materialText.text = ProcessManager.diceEffectDescription[effect];
+            materialText.text = GameSceneUI.diceEffectDescription[effect];
         }
         else
         {
@@ -78,7 +78,7 @@ public class DiceUI_Info : MonoBehaviour
         if (seal != Seal.None)
         {
             effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), seal.ToString());
-            sealText.text = ProcessManager.diceEffectDescription[effect];
+            sealText.text = GameSceneUI.diceEffectDescription[effect];
         }
         else
         {

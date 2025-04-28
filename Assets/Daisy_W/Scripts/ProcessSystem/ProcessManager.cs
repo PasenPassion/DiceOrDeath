@@ -66,82 +66,33 @@ public class ProcessManager : MonoBehaviour
 {
     #region         变量
     public static ProcessManager Instance;
+    public GameSceneUI UIManager;
     public ProcessState processState = ProcessState.GridEffectConstruction;
     [Header("场景切换方式")]
     public string TransitionName;
     [Header("关卡信息")]
     public int currentLevel = 0;
-    [Tooltip("星期显示")]
-    public Dictionary<int, string> dates = new()
-    {
-        {1,"周一"},
-        {2,"周二"},
-        {3,"周三"},
-        {4,"周四"},
-        {5,"周五"},
-        {6,"周六"},
-        {7,"周日"}
-    };
     public int currentDate = 1;
     public float currentScore = 0;
     public int levelTargetScore;
+    public int coins = 20;
 
-    static List<Debuff> DateDebuffType = new()
+    List<Debuff> DateDebuffType = new()
     { Debuff.None, Debuff.ChiLun, Debuff.AnXi, Debuff.DuShenJiJia, Debuff.HuiYueLianJia };
-    static List<Debuff> GridDiceDebuffType = new()
+    List<Debuff> GridDiceDebuffType = new()
     { Debuff.None, Debuff.GuShenShiTaiLv, Debuff.ShuangShengKuiNongZhou, Debuff.JinShu, Debuff.FuDuJi, Debuff.YeGongYan };
     public Debuff currentGridDiceDebuff = Debuff.None;
     public Debuff currentDateDebuff = Debuff.None;
 
-    public TextMeshProUGUI levelText;
-    public TextMeshProUGUI dateText;
-    public TextMeshProUGUI scoreText;
-    public TextMeshProUGUI coinsText;
-    public TextMeshProUGUI CS_coinsText;
-    public Image settleImage;
-
-    [Tooltip("骰子管理器")]
+    [Header("各种管理器")]
     public DiceManager diceManager;
     //[Tooltip("格子管理器")]
     //public GridManager gridManager;
-    [Tooltip("骰子构筑系统")]
     public DiceConstructionSystem diceConstructionSystem;
-    [Tooltip("格子效果构筑系统")]
     public GridEffectCS gridEffectCS;
-    [Tooltip("格子概率构筑系统")]
     public GridGailvCS gridProbabilityCS;
-    [Tooltip("游戏地图类")]
     public GridMap gridMap;
-    [Tooltip("效果计算器")]
     public EffectCalculation effectCalculation;
-
-    [Tooltip("玩家金币数")]
-    public int coins = 20;
-
-    [Header("结算界面图片")]
-    public Sprite[] settleSprites;
-    [Tooltip("Debuff名字")]
-    Dictionary<Debuff, string> DebuffName = new()
-    {
-        { Debuff.None, "无" },
-        { Debuff.ChiLun, "齿轮" },
-        { Debuff.AnXi, "安息" },
-        { Debuff.DuShenJiJia, "独神祭枷" },
-        { Debuff.HuiYueLianJia, "秽月连枷" },
-        { Debuff.GuShenShiTaiLv, "孤神蚀胎律" },
-        { Debuff.ShuangShengKuiNongZhou, "双生溃脓咒" },
-        { Debuff.JinShu, "禁数" },
-        { Debuff.FuDuJi, "肤渎祭" },
-        { Debuff.YeGongYan, "夜宫魇" }
-    };
-    [Header("debuff效果描述文本")]
-    public TextAsset debuffDescriptionData;
-    static Dictionary<Debuff, string> debuffEffectDescription = new();
-    public List<Sprite> debuffSprites;
-
-    [Header("骰子效果描述文本")]
-    public TextAsset diceDescriptionData;
-    public static Dictionary<DiceEffect, string> diceEffectDescription = new();
 
     [Tooltip("结算时间")]
     public float settleTime = 3f;
@@ -169,39 +120,9 @@ public class ProcessManager : MonoBehaviour
             changeState(ProcessState.GridEffectConstruction, ProcessState.GridProbabilityConstruction);
             //changeState(ProcessState.DiceConstruction, ProcessState.GridEffectConstruction);
         }
-        //读取效果描述文本，存入字典
-        LoadEffectData();
-    }
-    void LoadEffectData()
-    {
-        if (diceEffectDescription.Count == 0)
-        {
-            foreach (string line in diceDescriptionData.text.Split('\n'))
-            {
-                string[] effectInfo = line.Split('|');
-                if (effectInfo.Length == 2)
-                {
-                    DiceEffect effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), effectInfo[0]);
-                    string description = effectInfo[1];
-                    diceEffectDescription.Add(effect, description);
-                }
-            }
-        }
 
-        if (debuffEffectDescription.Count == 0)
-        {
-            foreach (string line in debuffDescriptionData.text.Split('\n'))
-            {
-                string[] effectInfo = line.Split('|');
-                if (effectInfo.Length == 2)
-                {
-                    Debuff effect = (Debuff)System.Enum.Parse(typeof(Debuff), effectInfo[0]);
-                    string description = effectInfo[1];
-                    debuffEffectDescription.Add(effect, description);
-                }
-            }
-        }
     }
+
     public void changeState(ProcessState state, ProcessState nextState)
     {
         Debug.Log($"change {state}");
@@ -252,8 +173,8 @@ public class ProcessManager : MonoBehaviour
     /// </summary>
     void DisplayGridEffectConstructionWindow(ProcessState nextState)
     {
-        CS_coinsText.gameObject.SetActive(true);
-        UpdateCS_CoinsText();
+        AudioManager.Instance.PlayMusic("construction");
+        UIManager.UpdateCS_CoinsText();
         processState = ProcessState.GridEffectConstruction;
         gridEffectCS.gameObject.SetActive(true);
         gridEffectCS.IdentifyNextProcess(nextState);
@@ -263,8 +184,9 @@ public class ProcessManager : MonoBehaviour
     /// </summary>
     void DisplayGridProbabilityConstructionWindow(ProcessState nextState)
     {
-        CS_coinsText.gameObject.SetActive(true);
-        UpdateCS_CoinsText();
+        AudioManager.Instance.PlayMusic("construction");
+
+        UIManager.UpdateCS_CoinsText();
         processState = ProcessState.GridProbabilityConstruction;
         gridProbabilityCS.gameObject.SetActive(true);
         gridProbabilityCS.IdentifyNextProcess(nextState);
@@ -274,14 +196,32 @@ public class ProcessManager : MonoBehaviour
     /// </summary>
     void DisplayDiceConstructionWindow(ProcessState nextState)
     {
-        CS_coinsText.gameObject.SetActive(true);
-        UpdateCS_CoinsText();
+        AudioManager.Instance.PlayMusic("construction");
+
+        UIManager.UpdateCS_CoinsText();
         processState = ProcessState.DiceConstruction;
         diceConstructionSystem.IdentifyNextProcess(nextState);
     }
     void GenerateMap(ProcessState nextState)
     {
-        CS_coinsText.gameObject.SetActive(false);
+        //根据关卡数播放不同的音乐
+        if ((currentLevel - 1) % 4 == 0)
+        {
+            AudioManager.Instance.PlayMusic("bgm");
+        }
+        else if ((currentLevel - 1) % 4 == 1)
+        {
+            AudioManager.Instance.PlayMusic("bgm");
+        }
+        else if ((currentLevel - 1) % 4 == 2)
+        {
+            AudioManager.Instance.PlayMusic("smallBoss");
+        }
+        else if ((currentLevel - 1) % 4 == 3)
+        {
+            AudioManager.Instance.PlayMusic("bigBoss");
+        }
+        UIManager.EndConstruction();
         processState = ProcessState.GenerateMap;
         gridMap.StartGenerate(nextState);
     }
@@ -292,7 +232,7 @@ public class ProcessManager : MonoBehaviour
         {
             isNewGame = false;
         }
-        SetUI(true);
+        UIManager.SetUI(true);
         processState = ProcessState.GameStart;
         diceManager.GameStart();
     }
@@ -311,12 +251,12 @@ public class ProcessManager : MonoBehaviour
                 coins += 4;
             else
                 coins += 3;
-            effectCalculation.addScoreOrCoins(coins, false);
+            UIManager.addScoreOrCoins(coins, false);
 
             if (currentLevel == 40)
             {
                 //流程结束，显示胜利结算界面
-                DisplaySettleImage(settleSprites[0]);
+                UIManager.SettleAnim(true);
                 changeState(ProcessState.EndGame, ProcessState.None);
                 return;
             }
@@ -326,24 +266,17 @@ public class ProcessManager : MonoBehaviour
         else
         {
             //失败
-            //DisplaySettleImage(settleSprites[1]);
-            settleImage.gameObject.SetActive(true);
-            settleImage.GetComponent<Animator>().SetTrigger("lose");
+            AudioManager.Instance.PlaySfx("mouse_jizha");
+            UIManager.SettleAnim(false);
             changeState(ProcessState.EndGame, ProcessState.None);
         }
     }
     void EnterNewLevel()
     {
-        //TODO:增加关卡衔接
-        TransitionManager.Instance.LoadScene("Demo", TransitionName, 0f);
+        UIManager.LevelChangeAnim();
+        TransitionManager.Instance.LoadScene("Demo", TransitionName, 1.5f);
     }
-    void DisplaySettleImage(Sprite sprite)
-    {
-        settleImage.sprite = sprite;
-        settleImage.color = new Color(1, 1, 1, 0);
-        settleImage.gameObject.SetActive(true);
-        settleImage.DOFade(1, 1f);
-    }
+
     void GameOver()
     {
         processState = ProcessState.EndGame;
@@ -368,12 +301,7 @@ public class ProcessManager : MonoBehaviour
     public void ChangeCoinsNumber(int amount)
     {
         coins += amount;
-        if (amount > 0)
-            effectCalculation.addScoreOrCoins(amount, false);
-        else
-            coinsText.text = "Coins: " + coins;
-
-        UpdateCS_CoinsText();
+        UIManager.ChangeCoins(amount);
     }
     #endregion
     /// <summary>
@@ -406,6 +334,8 @@ public class ProcessManager : MonoBehaviour
         //gridManager = FindObjectOfType<GridManager>();
         gridMap = FindObjectOfType<GridMap>();
         effectCalculation = FindObjectOfType<EffectCalculation>();
+        UIManager = FindObjectOfType<GameSceneUI>();
+        UIManager.processManager = this;
 
         currentLevel++;
         currentDate = 1;
@@ -414,7 +344,7 @@ public class ProcessManager : MonoBehaviour
         if (!isNewGame)
             levelTargetScore += 300;
         currentScore = 0;
-        SetUI(false);
+        UIManager.SetUI(false);
 
         diceConstructionSystem = FindObjectOfType<DiceConstructionSystem>();
         //diceConstructionSystem.gameObject.SetActive(false);
@@ -431,7 +361,7 @@ public class ProcessManager : MonoBehaviour
         {
             currentDate = 1;
         }
-        dateText.text = dates[currentDate];
+        UIManager.ChangeDate();
     }
     void DisplayConstrutionWindow()
     {
@@ -439,66 +369,45 @@ public class ProcessManager : MonoBehaviour
 
         if ((currentLevel - 1) % 4 == 0)
         {
+            AudioManager.Instance.PlayMusic("bgm");
             changeState(ProcessState.GridEffectConstruction, ProcessState.EnterNewLevel);
         }
         else if ((currentLevel - 1) % 4 == 1)
         {
+            AudioManager.Instance.PlayMusic("bgm");
             changeState(ProcessState.GridEffectConstruction, ProcessState.GridProbabilityConstruction);
         }
         else if ((currentLevel - 1) % 4 == 2)
         {
+            AudioManager.Instance.PlayMusic("smallBoss");
             changeState(ProcessState.GridEffectConstruction, ProcessState.EnterNewLevel);
         }
         else if ((currentLevel - 1) % 4 == 3)
         {
+            AudioManager.Instance.PlayMusic("bigBoss");
             changeState(ProcessState.DiceConstruction, ProcessState.GridProbabilityConstruction);
         }
     }
-    void SetUI(bool isActivate)
-    {
-        levelText = effectCalculation.levelText;
-        dateText = effectCalculation.dateText;
-        scoreText = effectCalculation.scoreText;
-        coinsText = effectCalculation.coinsText;
-        CS_coinsText = effectCalculation.CS_coinsText;
-        settleImage = effectCalculation.settleImage;
 
-        levelText.gameObject.SetActive(isActivate);
-        dateText.gameObject.SetActive(isActivate);
-        scoreText.gameObject.SetActive(isActivate);
-        coinsText.gameObject.SetActive(isActivate);
-        settleImage.gameObject.SetActive(false);
 
-        levelText.text = "Level " + currentLevel;
-        dateText.text = dates[currentDate];
-        scoreText.text = "Score: " + currentScore + "/" + levelTargetScore;
-        coinsText.text = "Coins: " + coins;
-    }
-    public void UpdateCS_CoinsText()
-    {
-        string moneyStr = coins.ToString();
-        string moneytext = "Coins: <sprite=10>";
-        foreach (char c in moneyStr)
-        {
-            moneytext = moneytext + "<sprite=" + c + ">";
-        }
-        CS_coinsText.text = moneytext;
-    }
     //根据关卡数上debuff
     void AddDebuff()
     {
-        //TODO:ui显示debuff
         //第三关小boss加日期debuff
         if (GetCurrentLevelInfo() == levelInfo.Hard)
         {
+            AudioManager.Instance.PlaySfx("date_debuff_appear");
             int ran = Random.Range(0, DateDebuffType.Count);
             currentDateDebuff = DateDebuffType[ran];
         }
         //第四关boss加日期+格子debuff
         else if (GetCurrentLevelInfo() == levelInfo.Boss)
         {
+            AudioManager.Instance.PlaySfx("date_debuff_appear");
             int ran = Random.Range(0, DateDebuffType.Count);
-            currentDateDebuff = GridDiceDebuffType[ran];
+            currentDateDebuff = DateDebuffType[ran];
+
+            AudioManager.Instance.PlaySfx("grid_dice_debuff_appear");
             ran = Random.Range(0, GridDiceDebuffType.Count);
             currentGridDiceDebuff = GridDiceDebuffType[ran];
         }
@@ -507,6 +416,7 @@ public class ProcessManager : MonoBehaviour
             currentDateDebuff = Debuff.None;
             currentGridDiceDebuff = Debuff.None;
         }
+        UIManager.ShowDebuff();
     }
     levelInfo GetCurrentLevelInfo()
     {

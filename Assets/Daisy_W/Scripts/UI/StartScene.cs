@@ -14,6 +14,10 @@ public class StartScene : MonoBehaviour
     public void EnterMainScene()
     {
         //TransitionManager.Instance.LoadScene(changeSceneName, TransitionName, 0f);
+        Sequence seq = DOTween.Sequence();
+        AudioManager.Instance.PlaySfx("title_click");
+        
+
         enterGame.gameObject.SetActive(false);
         var objs = GetComponentsInChildren<Image>();
         var sequence = DOTween.Sequence();
@@ -24,11 +28,13 @@ public class StartScene : MonoBehaviour
         sequence.OnComplete(() =>
         {
             gameObject.SetActive(false);
+            AudioManager.Instance.PlaySfx("mouse_zhi");
         });
         //transform.GetComponent<Image>().DOFade(0, 1f).SetEase(Ease.Linear);
     }
     private void Start()
     {
+        AudioManager.Instance.PlaySfx("title_sing");
         dice.transform.DORotate(new Vector3(0, 0, -360), 30, RotateMode.LocalAxisAdd)
             .SetSpeedBased(true)
             .SetLoops(-1, LoopType.Restart)

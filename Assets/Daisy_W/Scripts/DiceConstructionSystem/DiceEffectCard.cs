@@ -170,12 +170,11 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
     //更新骰子面的效果，播放卡片动效
     private void ApplyEffectAndAnimate(RectTransform targetUIWithMaxOverlap)
     {
-        // Get the target index and add the effect
+        AudioManager.Instance.PlaySfx("add_dice_effect");
         int index = targetUIWithMaxOverlap.GetSiblingIndex();
         diceManager.AddEffect(index, effect);
 
         targetUIWithMaxOverlap.GetComponent<DiceSideInfo>().UpdateSprite();
-        // Animate card movement and scaling
         var sequence = DOTween.Sequence();
         sequence.Append(transform.DOMove(targetUIWithMaxOverlap.position, 0.2f));
         sequence.Append(transform.DOScale(0, 0.5f));

@@ -4,22 +4,17 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-
+enum GridDebuffType
+{
+    None,
+    FuDuJi,
+    YeGongYan
+}
 public class EffectCalculation : MonoBehaviour
 {
     ProcessManager processManager;
     DiceManager diceManager;
-    public TextMeshProUGUI levelText;
-    public TextMeshProUGUI dateText;
-    public TextMeshProUGUI scoreText;
-    public TextMeshProUGUI coinsText;
-    public TextMeshProUGUI CS_coinsText;
-    public Image settleImage;
-    public TextMeshProUGUI addScoreText;
-    public TextMeshProUGUI addCoinsText;
-
-    Color addScoreTextColor;
-    Color addCoinsTextColor;
+    
 
     [Tooltip("是否有下一面得分翻倍加成效果")]
     bool have_NextMultiply_Effect = false;
@@ -48,15 +43,15 @@ public class EffectCalculation : MonoBehaviour
         //gridManager = FindObjectOfType<GridManager>();
         diceManager = FindObjectOfType<DiceManager>();
 
-        addScoreTextColor = addScoreText.color;
     }
     /// <summary>
     /// 计算最终效果
     /// </summary>
     /// <param name="dice">骰子面</param>
     /// <param name="coordinate">坐标</param>
-    public void CalculateFinalEffect(DiceBase dice, Vector2Int coordinate)
+    public Vector3 CalculateFinalEffect(DiceBase dice, Vector2Int coordinate)
     {
+        Vector3 scoreVec = Vector3.zero;//x为点数，y为格子分数，z为总分
         float result = 0;
 
         have_AddGridValue = false;
@@ -65,17 +60,40 @@ public class EffectCalculation : MonoBehaviour
 
         var addMode = dice.AddMode;
         var points = dice.Points;
+        //通过坐标获取格子类型
+        GridType gridType = GridType.XuTai;
+        if (grids.ContainsKey(coordinate))
+        {
+            gridType = grids[coordinate];
+        }
+
+        int realPoint = points[0];
+        Vector3 tempVec = new Vector3();
         switch (addMode)
         {
             //合并点数时需要分开算
             case PointAddMode.Coexist:
                 foreach (var point in points)
                 {
-                    result = Mathf.Max(result, CalculateSingleDicePointEffect(dice, point, coordinate));
+                    tempVec = CalculateSingleDicePointEffect(dice, point, gridType);
+                    float tempScore = tempVec.z;
+                    if (result <= tempScore)
+                    {
+                        realPoint = (int)tempVec.x;
+                        scoreVec.x = tempVec.x;
+                        scoreVec.y = tempVec.y;
+                        result = tempScore;
+                    }
                 }
                 break;
             case PointAddMode.None:
-                result = CalculateSingleDicePointEffect(dice, points[0], coordinate);
+                {
+                    realPoint = points[0];
+                    tempVec = CalculateSingleDicePointEffect(dice, points[0], gridType);
+                    scoreVec.x = tempVec.x;
+                    scoreVec.y = tempVec.y;
+                    result = tempVec.z;
+                }
                 break;
             default:
                 break;
@@ -94,57 +112,21 @@ public class EffectCalculation : MonoBehaviour
             have_Multiply_Effect = false;
         }
         result = CalculateDateDebuff(result);
-        //分数显示
-        processManager.currentScore += result;
-        addScoreOrCoins(result, true);
-    }
-    public void addScoreOrCoins(float num, bool isScore)
-    {
-        TextMeshProUGUI addText;
-        TextMeshProUGUI totalText;
-        Color addColor;
-        if (isScore)
-        {
-            addText = addScoreText;
-            totalText = scoreText;
-            addColor = addScoreTextColor;
-        }
-        else
-        {
-            addText = addCoinsText;
-            totalText = coinsText;
-            addColor = addCoinsTextColor;
-        }
+        //TODO:替换地块debuff变量
+        GridDebuffType gridDebuff = GridDebuffType.None;
+        result = CalculateGridDiceDebuff(realPoint, gridDebuff, result);
+        
 
-        addText.gameObject.SetActive(true);
-        addText.color = addScoreTextColor;
-        addText.text = "+" + num.ToString("f0");
-
-        var sequence = DOTween.Sequence();
-        sequence.Append(addText.transform.DOScale(1.1f, 0.2f));
-        sequence.AppendCallback(() =>
-        {
-            if (isScore)
-                totalText.text = "Score: " + processManager.currentScore.ToString("f0") + "/" + processManager.levelTargetScore;
-            else
-                totalText.text = "Coins: " + processManager.coins.ToString("f0");
-        });
-        Color color = addColor;
-        color.a = 0;
-        sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
-            .Join(addText.transform.DOScale(1f, 0.2f))
-            .Join(addText.DOColor(color, 0.3f));
-        sequence.Append(totalText.transform.DOScale(1f, 0.2f));
-        sequence.OnComplete(() =>
-        {
-            addText.gameObject.SetActive(false);
-        });
+        scoreVec.z = result;
+        return scoreVec;
     }
+    
 
     /// <summary>
     /// 计算单个骰子点数的效果
+    /// 返回值（点数，格子分数，总分）
     /// </summary>
-    float CalculateSingleDicePointEffect(DiceBase dice, int point, Vector2Int coordinate)
+    Vector3 CalculateSingleDicePointEffect(DiceBase dice, int point, GridType gridType)
     {
         float result = 0;
         float diceScore = 0, gridScore = 0;
@@ -152,12 +134,7 @@ public class EffectCalculation : MonoBehaviour
         //先算骰子分数(有的可能对格子分数有影响)
         diceScore = CalculateDiceScore(dice, point);
 
-        //通过坐标获取格子类型
-        GridType gridType = GridType.XuTai;
-        if (grids.ContainsKey(coordinate))
-        {
-            gridType = grids[coordinate];
-        }
+        
         //算格子分数
         gridScore = CalculateGridScore(gridType, point);
 
@@ -165,13 +142,13 @@ public class EffectCalculation : MonoBehaviour
         if (gridType == GridType.TaiQi)
         {
             result = gridScore;
-            return result;
+            return new Vector3(1, gridScore, result);
         }
 
         //最后算得分
         result = diceScore * gridScore;
 
-        return result;
+        return new Vector3(point, gridScore, result);
     }
 
     float CalculateDiceScore(DiceBase dice, int point)
@@ -275,7 +252,7 @@ public class EffectCalculation : MonoBehaviour
     }
     float HolyMother(int level, int point)
     {
-        return (level * 5 + 20) * (1 + point*0.75f) + (have_AddGridValue ? Add_Grid_Value : 0);
+        return (level * 5 + 20) * (1 + point * 0.75f) + (have_AddGridValue ? Add_Grid_Value : 0);
     }
     float QiQi(int level, int point)
     {
@@ -361,6 +338,48 @@ public class EffectCalculation : MonoBehaviour
                     {
                         result *= 0.6f;
                     }
+                    break;
+            }
+        }
+        return result;
+    }
+    float CalculateGridDiceDebuff(int point, GridDebuffType gridDebuff, float result)
+    {
+        if (processManager.currentGridDiceDebuff != Debuff.None)
+        {
+            switch (processManager.currentGridDiceDebuff)
+            {
+                case Debuff.GuShenShiTaiLv:
+                    if (point % 2 == 1)
+                    {
+                        result *= 0.75f;
+                    }
+                    break;
+                case Debuff.ShuangShengKuiNongZhou:
+                    if (point % 2 == 0)
+                    {
+                        result *= 0.75f;
+                    }
+                    break;
+                case Debuff.JinShu:
+                    if (point == 4)
+                    {
+                        result *= 0.5f;
+                    }
+                    break;
+                case Debuff.FuDuJi:
+                    if (gridDebuff == GridDebuffType.FuDuJi)
+                    {
+                        result *= 0.9f;
+                    }
+                    break;
+                case Debuff.YeGongYan:
+                    if (gridDebuff == GridDebuffType.YeGongYan)
+                    {
+                        result *= 0.5f;
+                    }
+                    break;
+                default:
                     break;
             }
         }

@@ -139,12 +139,12 @@ TextureImporter:
       name: 5ecc07c5543d1ac7108dbbabd7a6572_0
       rect:
         serializedVersion: 2
-        x: 966
-        y: 1244
-        width: 1043
-        height: 579
+        x: 1445
+        y: 1399
+        width: 497
+        height: 241
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []

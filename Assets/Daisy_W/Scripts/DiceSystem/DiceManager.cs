@@ -16,7 +16,9 @@ public class DiceSideData
 }
 public enum InputType
 {
-    FrontMove,
+    LeftPrepare,
+    RightPrepare,
+    LeftMove,
     RightMove,
     DisplayDiceBack,//按住S显示后三面
     DontDisplayDiceBack,//松开S
@@ -31,14 +33,13 @@ public enum MoveMode
 public class DiceManager : MonoBehaviour
 {
     #region 变量
-    [Header("进程管理属性")]
     public ProcessManager processManager;
-    [Header("地图类")]
     public GridMapGenerator gridMapGenerator;
-    [Header("效果计算脚本")]
     public EffectCalculation effectCalculation;
+    public GameSceneUI UIManager;
     [Header("剩余可移动步数")]
     public int RemainingMoveSteps = 21;
+    public Vector3 scoreVec = Vector3.zero;
 
     //初始化骰子数据包，索引与子物体排序相同
     public static List<DiceSideData> DiceSideDatas = new List<DiceSideData>() {
@@ -52,8 +53,9 @@ public class DiceManager : MonoBehaviour
 
     [Header("骰子相关属性")]
     public Transform DiceRoot;
+    public Transform RightDiceRoot;
     [Tooltip("反映各个面和物体的映射关系的字典")]
-    [SerializeField] private Dictionary<DiceSide, Transform> diceSides = new();
+    public Dictionary<DiceSide, Transform> diceSides = new();
     [Header("材质底片")]
     public List<Sprite> materialSprites;
     [Header("骰子点数图片")]
@@ -68,10 +70,13 @@ public class DiceManager : MonoBehaviour
     Vector2Int dicePos = new Vector2Int(0, 0);
     public float gridSize = 1.2f;
     [Header("坐标和移动相关属性")]
+    bool isPrepared = false;
+    Vector2 preDir = Vector2.zero;
+    Vector2Int lastPreparedPos = new Vector2Int(0, 0);
     [Tooltip("当前右移步数")]
     public int currentRightMoveSteps = 0;
     [Tooltip("当前前移步数")]
-    public int currentfrontMoveSteps = 0;
+    public int currentLeftMoveSteps = 0;
     [Header("当前总共移动步数")]
     public int currentTotalMoveSteps = 0;
 
@@ -81,11 +86,11 @@ public class DiceManager : MonoBehaviour
     [SerializeField] float yOffset = 0.23f;
     [SerializeField] float moveTime = 0.5f;
     [SerializeField] Ease moveEase = Ease.Linear;
-    bool isMoving = false;
+    public bool isMoving = false;
     Vector3 targetPos;
     Vector3 targetRot;
     //待处理的移动方向(未移动完前按下方向会记录，仅记录最早按下的方向）
-    Vector3 pendingMoveDirection = Vector3.zero;
+    //Vector3 pendingMoveDirection = Vector3.zero;
     //List<Vector3> pendingMoveDirections = new();
 
     bool isRolling = false;
@@ -109,6 +114,7 @@ public class DiceManager : MonoBehaviour
         processManager = ProcessManager.Instance;
         gridMapGenerator = FindObjectOfType<GridMapGenerator>();
         effectCalculation = FindObjectOfType<EffectCalculation>();
+        UIManager = FindObjectOfType<GameSceneUI>();
 
         DiceRoot.gameObject.SetActive(false);
         targetPos = DiceRoot.transform.position;
@@ -124,6 +130,7 @@ public class DiceManager : MonoBehaviour
             //SaveDiceData(child, i);
         }
         ApplyRandomRotation();
+
 
     }
     /// <summary>
@@ -156,7 +163,16 @@ public class DiceManager : MonoBehaviour
                 diceSides[side] = child;
             child.GetComponent<DiceBase>().CurrentSide = side;
         }
-
+        UpdateRightDice();
+    }
+    void UpdateRightDice()
+    {
+        //更新右侧骰子
+        var dices = RightDiceRoot.GetComponentsInChildren<RightDice>();
+        foreach (var dice in dices)
+        {
+            dice.UpdateSprite();
+        }
     }
     DiceSide GetSideType(Transform currentSide)
     {
@@ -262,6 +278,13 @@ public class DiceManager : MonoBehaviour
             isRolling = false;
             currentRandomRotateTimes++;
             UpdateDiceSides();
+            if (isPrepared)
+            {
+                if (preDir == Vector2.left)
+                    calculateScore(Vector3.back);
+                else if (preDir == Vector2.right)
+                    calculateScore(Vector3.right);
+            }
         });
     }
     void CheckInput()
@@ -269,11 +292,37 @@ public class DiceManager : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.A))
         {
-            CurrentInputType = InputType.FrontMove;
+            if (isPrepared && preDir == Vector2.left)
+            {
+                isPrepared = false;
+                preDir = Vector2.zero;
+                CurrentInputType = InputType.LeftMove;
+            }
+            else
+            {
+                if (preDir == Vector2.right)
+                    gridMapGenerator.GridDown(lastPreparedPos);
+                isPrepared = true;
+                preDir = Vector2.left;
+                CurrentInputType = InputType.LeftPrepare;
+            }
         }
         else if (Input.GetKeyDown(KeyCode.D))
         {
-            CurrentInputType = InputType.RightMove;
+            if (isPrepared && preDir == Vector2.right)
+            {
+                isPrepared = false;
+                preDir = Vector2.zero;
+                CurrentInputType = InputType.RightMove;
+            }
+            else
+            {
+                if (preDir == Vector2.left)
+                    gridMapGenerator.GridDown(lastPreparedPos);
+                isPrepared = true;
+                preDir = Vector2.right;
+                CurrentInputType = InputType.RightPrepare;
+            }
         }
         else if (Input.GetKey(KeyCode.S))
         {
@@ -304,10 +353,16 @@ public class DiceManager : MonoBehaviour
         //处理输入
         if (CurrentInputType != InputType.None && !isRolling)
         {
-            DisplayDiceBackOrNot(false);
+            //DisplayDiceBackOrNot(false);
             switch (CurrentInputType)
             {
-                case InputType.FrontMove:
+                case InputType.LeftPrepare:
+                    PrepareMove(Vector3.back);
+                    break;
+                case InputType.RightPrepare:
+                    PrepareMove(Vector3.right);
+                    break;
+                case InputType.LeftMove:
                     Move(Vector3.back);
                     CurrentInputType = InputType.None;
                     break;
@@ -333,8 +388,6 @@ public class DiceManager : MonoBehaviour
             }
 
         }
-
-
     }
     /// <summary>
     /// 构筑添加效果
@@ -410,26 +463,60 @@ public class DiceManager : MonoBehaviour
         DiceSideDatas[index].material = side.Material;
         DiceSideDatas[index].seal = side.Seal;
     }
-    void Move(Vector3 direction)
+    void PrepareMove(Vector3 direction)
     {
         Vector2Int targetPos = new Vector2Int(currentPos.x - (int)direction.z, currentPos.y + (int)direction.x);
-        if (RemainingMoveSteps == 0 || !gridMapGenerator.HasTileAtPosition(targetPos) || pendingMoveDirection != Vector3.zero)
+        if (RemainingMoveSteps == 0 || !gridMapGenerator.HasTileAtPosition(targetPos))
         {
+            isPrepared = false;
+            preDir = Vector2.zero;
             return;
         }
+        gridMapGenerator.GridUp(targetPos);
+        lastPreparedPos = targetPos;
+
+
+        calculateScore(direction);
+    }
+    void calculateScore(Vector3 direction)
+    {
+        //计算预估分数
+
+        Vector2Int targetPos = new Vector2Int(currentPos.x - (int)direction.z, currentPos.y + (int)direction.x);
+
+        DiceBase dice = null;
+        if (direction == Vector3.right)
+            dice = diceSides[DiceSide.Right].GetComponent<DiceBase>();
+        else if (direction == Vector3.back)
+            dice = diceSides[DiceSide.Front].GetComponent<DiceBase>();
+
+        scoreVec = effectCalculation.CalculateFinalEffect(dice, targetPos);
+        UIManager.updatePreScore(scoreVec);
+        if (scoreVec.z > 1000f)
+        {
+            AudioManager.Instance.PlaySfx("score_explode");
+        }
+    }
+    void Move(Vector3 direction)
+    {
+        //Vector2Int targetPos = new Vector2Int(currentPos.x - (int)direction.z, currentPos.y + (int)direction.x);
+        //if (RemainingMoveSteps == 0 || !gridMapGenerator.HasTileAtPosition(targetPos) /*|| pendingMoveDirection != Vector3.zero*/)
+        //{
+        //    return;
+        //}
 
         //动画
-        if (!isMoving)
-        {
-            MoveAnimation(direction);
-        }
-        else
-        {
-            //只记录一步，最早输入的方向
-            pendingMoveDirection = direction;
-            //pendingMoveDirections.Add(direction);
-        }
-
+        MoveAnimation(direction);
+        //if (!isMoving)
+        //{
+        //    MoveAnimation(direction);
+        //}
+        //else
+        //{
+        //    //只记录一步，最早输入的方向
+        //    pendingMoveDirection = direction;
+        //    //pendingMoveDirections.Add(direction);
+        //}
     }
     void MoveAnimation(Vector3 direction)
     {
@@ -444,7 +531,7 @@ public class DiceManager : MonoBehaviour
         }
         else if (direction == Vector3.back)
         {
-            RollFront();
+            RollLeft();
         }
         //计算目标位置和旋转
         targetPos += direction * gridSize;
@@ -473,8 +560,11 @@ public class DiceManager : MonoBehaviour
         //拾取金币
         gridMapGenerator.CheckAndCollectCoin(currentPos);
 
-        var dice = diceSides[DiceSide.Bottom].GetComponent<DiceBase>();
-        effectCalculation.CalculateFinalEffect(dice, currentPos);
+        //分数更新
+        float result = scoreVec.z;
+        processManager.currentScore += result;
+        AudioManager.Instance.PlaySfx("get_score");
+        UIManager.addScoreOrCoins(result, true);
         //关卡结算
         if (RemainingMoveSteps == 0)
         {
@@ -486,12 +576,13 @@ public class DiceManager : MonoBehaviour
         {
             processManager.ChangeDate();
         }
+        UpdateRightDice();
         //处理待处理的移动方向
-        if (pendingMoveDirection != Vector3.zero)
-        {
-            MoveAnimation(pendingMoveDirection);
-            pendingMoveDirection = Vector3.zero;
-        }
+        //if (pendingMoveDirection != Vector3.zero)
+        //{
+        //    MoveAnimation(pendingMoveDirection);
+        //    pendingMoveDirection = Vector3.zero;
+        //}
         //if (pendingMoveDirections.Count > 0)
         //{
         //    MoveAnimation(pendingMoveDirections[0]);
@@ -519,9 +610,9 @@ public class DiceManager : MonoBehaviour
         currentPos.y++;
         SetLayer();
     }
-    void RollFront()
+    void RollLeft()
     {
-        currentfrontMoveSteps++;
+        currentLeftMoveSteps++;
         //先保留原先下面骰子的位置
         var bottomSide = diceSides[DiceSide.Bottom];
         //再更新各个面的位置
@@ -550,23 +641,31 @@ public class DiceManager : MonoBehaviour
     }
     void DisplayDiceBackOrNot(bool isDisplay)
     {
-        List<GameObject> frontSides = new(){
-                diceSides[DiceSide.Front].gameObject,
-                diceSides[DiceSide.Top].gameObject,
-                diceSides[DiceSide.Right].gameObject,
-            };
+        //List<GameObject> frontSides = new(){
+        //        diceSides[DiceSide.Front].gameObject,
+        //        diceSides[DiceSide.Top].gameObject,
+        //        diceSides[DiceSide.Right].gameObject,
+        //    };
         if (isDisplay)
         {
-            foreach (var side in frontSides)
+            //foreach (var side in frontSides)
+            //{
+            //    side.SetActive(false);
+            //}
+            foreach (Transform dice in RightDiceRoot)
             {
-                side.SetActive(false);
+                dice.GetComponent<RightDice>().DisplayBackSides(true);
             }
         }
         else
         {
-            foreach (var side in frontSides)
+            //foreach (var side in frontSides)
+            //{
+            //    side.SetActive(true);
+            //}
+            foreach (Transform dice in RightDiceRoot)
             {
-                side.SetActive(true);
+                dice.GetComponent<RightDice>().DisplayBackSides(false);
             }
         }
     }
