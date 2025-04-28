@@ -45,6 +45,7 @@ public class XinShouGridMap : MonoBehaviour
     }
     public virtual void StartGenerate(ProcessState nextState)
     {
+        AudioManager.Instance.PlaySfx("grid_appear");
         this.nextState = nextState;
         Generator();
         gridMapGenerator.InstantiateGridObjects();

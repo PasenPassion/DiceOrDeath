@@ -10,8 +10,7 @@ public class GridDetail : MonoBehaviour
     GridMapGenerator gridMapGenerator;
     public List<Image> FrameList = new List<Image>();
     List<Image> ActiveList = new List<Image>();
-
-    Dictionary<GridType,int> findIntTypeDic = new Dictionary<GridType, int>();
+    Dictionary<GridType, int> findIntTypeDic = new Dictionary<GridType, int>();
     public Sprite leftFrame;
     public Sprite rightFrame;
     public Sprite OriginalFrame;
@@ -27,26 +26,29 @@ public class GridDetail : MonoBehaviour
     public Vector2Int TestRight;*/
     private void Start()
     {
-            for (int i=0; i<GridEffectCS.AllActiveGrids.Count; i++)
+        gridMapGenerator = FindObjectOfType<GridMapGenerator>();
+        showGridDetailText = Detail.GetComponentInChildren<TextMeshProUGUI>();
+        gridImg = Detail.transform.GetChild(0).GetComponent<Image>();
+    }
+    public void Init()
+    {
+        for (int i = 0; i < GridEffectCS.AllActiveGrids.Count; i++)
         {
-            GridType gridType= GridEffectCS.AllActiveGrids.ElementAt(i).Key;
-            findIntTypeDic.Add(gridType,i);
-            FrameList[i].transform.parent.GetComponent<Image>().sprite= GridEffectCS.AllActiveGrids[gridType].sprite;
+            GridType gridType = GridEffectCS.AllActiveGrids.ElementAt(i).Key;
+            findIntTypeDic.Add(gridType, i);
+            FrameList[i].transform.parent.GetComponent<Image>().sprite = GridEffectCS.AllActiveGrids[gridType].sprite;
             FrameList[i].sprite = OriginalFrame;
             ActiveList.Add(FrameList[i]);
         }
-        for(int i= GridEffectCS.AllActiveGrids.Count;i<FrameList.Count; i++)
+        for (int i = GridEffectCS.AllActiveGrids.Count; i < FrameList.Count; i++)
         {
             FrameList[i].sprite = NotActiveFrame;
         }
-        gridMapGenerator= GameObject.FindObjectOfType<GridMapGenerator>();
-        showGridDetailText=Detail.GetComponentInChildren<TextMeshProUGUI>();
-        gridImg =Detail.transform.GetChild(0).GetComponent<Image>();
     }
     public void ShowDetail(int ButtonID)
     {
-        if (ButtonID > GridEffectCS.AllActiveGrids.Count-1) return;
-        GridType gridType=GridType.XuTai;
+        if (ButtonID > GridEffectCS.AllActiveGrids.Count - 1) return;
+        GridType gridType = GridType.XuTai;
         foreach (var kvp in findIntTypeDic)
         {
             if (kvp.Value.Equals(ButtonID))
@@ -57,30 +59,40 @@ public class GridDetail : MonoBehaviour
         Vector3 pos = TextRightPos.position;
         Detail.transform.position = pos;
         showGridDetailText.text = GridEffectCS.AllActiveGrids[gridType].CurrentEffect;
-        gridImg.sprite= GridEffectCS.AllActiveGrids[gridType].sprite;
+        gridImg.sprite = GridEffectCS.AllActiveGrids[gridType].sprite;
         Anima();
     }
     public void ChangeFrame(Vector2Int leftGrid, Vector2Int rightGrid)  //开始时调用一次，骰子每次移动调用，传过来左右地块的坐标，用来改变红、黄框
     {
+        
         foreach (Image image in ActiveList)
         {
             image.sprite = OriginalFrame;
         }
-        GridType leftgridType = gridMapGenerator.grids[leftGrid];
-        GridType rightgridType = gridMapGenerator.grids[rightGrid];
-        int leftindex = findIntTypeDic[leftgridType];
-        int rightindex = findIntTypeDic[rightgridType];
-        FrameList[leftindex].sprite=leftFrame;
-        FrameList[rightindex].sprite = rightFrame;
+        if (gridMapGenerator.grids.ContainsKey(leftGrid)){ 
+            GridType leftgridType = gridMapGenerator.grids[leftGrid];
+            int leftindex = findIntTypeDic[leftgridType];
+            FrameList[leftindex].sprite = leftFrame;
+        }
+        if (gridMapGenerator.grids.ContainsKey(rightGrid))
+        {
+            GridType rightgridType = gridMapGenerator.grids[rightGrid];
+            int rightindex = findIntTypeDic[rightgridType];
+            FrameList[rightindex].sprite = rightFrame;
+        }
+        
     }
     public void ChangeText(Vector2Int whichGrid)  //预选地块时显示详情，传过来预选地块的坐标
     {
-        GridType gridType = gridMapGenerator.grids[whichGrid];
-        Vector3 pos= TextDownPos.position;
-        Detail.transform.position = pos;
-        showGridDetailText.text = GridEffectCS.AllActiveGrids[gridType].CurrentEffect;
-        gridImg.sprite = GridEffectCS.AllActiveGrids[gridType].sprite;
-        Anima();
+        if (gridMapGenerator.grids.ContainsKey(whichGrid))
+        {
+            GridType gridType = gridMapGenerator.grids[whichGrid];
+            Vector3 pos = TextDownPos.position;
+            Detail.transform.position = pos;
+            showGridDetailText.text = GridEffectCS.AllActiveGrids[gridType].CurrentEffect;
+            gridImg.sprite = GridEffectCS.AllActiveGrids[gridType].sprite;
+            Anima();
+        }
     }
     public void HideDetail()
     {
@@ -172,8 +184,8 @@ public class GridDetail : MonoBehaviour
         }
         Detail.transform.localScale = targetScale;
     }
-   /* public void Test()
-    {
-        ChangeFrame(TestLeft, TestRight);
-    }*/
+    /* public void Test()
+     {
+         ChangeFrame(TestLeft, TestRight);
+     }*/
 }

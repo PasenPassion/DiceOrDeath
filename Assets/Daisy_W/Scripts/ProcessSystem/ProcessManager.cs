@@ -91,7 +91,7 @@ public class ProcessManager : MonoBehaviour
     public DiceConstructionSystem diceConstructionSystem;
     public GridEffectCS gridEffectCS;
     public GridGailvCS gridProbabilityCS;
-    public GridMap gridMap;
+    public XinShouGridMap gridMap;
     public EffectCalculation effectCalculation;
 
     [Tooltip("结算时间")]
@@ -397,18 +397,18 @@ public class ProcessManager : MonoBehaviour
         if (GetCurrentLevelInfo() == levelInfo.Hard)
         {
             AudioManager.Instance.PlaySfx("date_debuff_appear");
-            int ran = Random.Range(0, DateDebuffType.Count);
+            int ran = Random.Range(1, DateDebuffType.Count);
             currentDateDebuff = DateDebuffType[ran];
         }
         //第四关boss加日期+格子debuff
         else if (GetCurrentLevelInfo() == levelInfo.Boss)
         {
             AudioManager.Instance.PlaySfx("date_debuff_appear");
-            int ran = Random.Range(0, DateDebuffType.Count);
+            int ran = Random.Range(1, DateDebuffType.Count);
             currentDateDebuff = DateDebuffType[ran];
 
             AudioManager.Instance.PlaySfx("grid_dice_debuff_appear");
-            ran = Random.Range(0, GridDiceDebuffType.Count);
+            ran = Random.Range(1, GridDiceDebuffType.Count);
             currentGridDiceDebuff = GridDiceDebuffType[ran];
         }
         else

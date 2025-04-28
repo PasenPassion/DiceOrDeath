@@ -6,16 +6,17 @@ using DG.Tweening;
 public class GridMapGenerator : MonoBehaviour
 {
     public XinShouGridMap gridMap;   //TODO:还有想起来procesmanager里用的是GridMap类，应该改成XinShouGridMap，因为XinShouGridMap继承的GridMap（汗。。
-    
+
     ProcessManager processManager;
+    public GridDetail gridDetail;
     public Dictionary<Vector2Int, GridType> grids = new Dictionary<Vector2Int, GridType>();
-    [SerializeField] private float gridSpacing = 1.0f;
+    [SerializeField] private float gridSpacing = 1.2f;
     [SerializeField] private float minScale = 0.2f;         // 起始缩放值
     [SerializeField] private float appearSpeed = 5.0f;      // 缩放速度（越大越快）
     [SerializeField] private float maxScale = 1.1f;
     [SerializeField] private float yHeight = -1.5f;
     [SerializeField] private float upHeight = 0.4f;
-    [SerializeField] private float duration=1;
+    [SerializeField] private float duration = 1;
     public static Dictionary<int, GameObject> IntToObj = new Dictionary<int, GameObject>();
 
     int CoinNumber = 4;
@@ -40,7 +41,7 @@ public class GridMapGenerator : MonoBehaviour
     public void InstantiateGridObjects()
     {
         processManager = ProcessManager.Instance;
-        
+
         if (processManager.isNewGame && IntToObj.Count == 0)
         {
             LoadPrefabs();
@@ -219,12 +220,15 @@ public class GridMapGenerator : MonoBehaviour
     }
     public void GridUp(Vector2Int whichGridPos)
     {
+        Debug.Log("grid up"+whichGridPos);
+        AudioManager.Instance.PlaySfx("grid_up");
         GameObject go = tileInstances[whichGridPos];
         Vector3 targetPosition = new Vector3(go.transform.position.x, go.transform.position.y + upHeight, go.transform.position.z);
         go.transform.DOMove(targetPosition, duration);
     }
     public void GridDown(Vector2Int whichGridPos)
     {
+        AudioManager.Instance.PlaySfx("grid_down");
         GameObject go = tileInstances[whichGridPos];
         Vector3 targetPosition = new Vector3(go.transform.position.x, yHeight, go.transform.position.z);
         go.transform.DOMove(targetPosition, duration);
@@ -233,6 +237,7 @@ public class GridMapGenerator : MonoBehaviour
 
     void OnGenerateComplete()
     {
+        gridDetail.Init();
         processManager.changeState(gridMap.nextState, ProcessState.None);
     }
 }

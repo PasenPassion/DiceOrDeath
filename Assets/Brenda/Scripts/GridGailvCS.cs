@@ -18,7 +18,7 @@ public class GridGailvCS : MonoBehaviour
     Dictionary<GameObject, GridSO> ObjectToGridMap = new Dictionary<GameObject, GridSO>();
     [SerializeField] private float JianGe;
     private float fillAnimationDuration = 1f;
-
+    int spendMoney;
     int clickCount = 1;
     public TextMeshProUGUI IncreaseCostText;
     public TextMeshProUGUI DecreaseCostText;
@@ -40,6 +40,9 @@ public class GridGailvCS : MonoBehaviour
         }
         ImgParent = transform.Find("Imgs");
         Create();
+        int spendMoney = clickCount * 3 + 1;
+        spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
+        spendMoneyAndUpdateText(IncreaseCostText, spendMoney);
         Choose();
     }
     public void IdentifyNextProcess(ProcessState state)
@@ -157,12 +160,12 @@ public class GridGailvCS : MonoBehaviour
     {
         if (ChooseOne != null)
         {
-            int spendMoney = clickCount * 3 + 1;
             if (!processManager.isEnoughCoins(spendMoney))
             {
                 return;
             }
             processManager.ChangeCoinsNumber(-spendMoney);
+            AudioManager.Instance.PlaySfx("minus_gailv");
             clickCount++;
             spendMoney = clickCount * 3 + 1;
             spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
@@ -175,12 +178,12 @@ public class GridGailvCS : MonoBehaviour
     {
         if (ChooseOne != null)
         {
-            int spendMoney = clickCount * 3 + 1;
             if (!processManager.isEnoughCoins(spendMoney))
             {
                 return;
             }
             processManager.ChangeCoinsNumber(-spendMoney);
+            AudioManager.Instance.PlaySfx("add_gailv");
             clickCount++;
             spendMoney = clickCount * 3 + 1;
             spendMoneyAndUpdateText(IncreaseCostText, spendMoney);

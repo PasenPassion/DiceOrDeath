@@ -37,6 +37,7 @@ public class DiceManager : MonoBehaviour
     public GridMapGenerator gridMapGenerator;
     public EffectCalculation effectCalculation;
     public GameSceneUI UIManager;
+    GridDetail gridDetail;
     [Header("剩余可移动步数")]
     public int RemainingMoveSteps = 21;
     public Vector3 scoreVec = Vector3.zero;
@@ -70,8 +71,8 @@ public class DiceManager : MonoBehaviour
     Vector2Int dicePos = new Vector2Int(0, 0);
     public float gridSize = 1.2f;
     [Header("坐标和移动相关属性")]
-    bool isPrepared = false;
-    Vector2 preDir = Vector2.zero;
+    public bool isPrepared = false;
+    public Vector2 preDir = Vector2.zero;
     Vector2Int lastPreparedPos = new Vector2Int(0, 0);
     [Tooltip("当前右移步数")]
     public int currentRightMoveSteps = 0;
@@ -115,6 +116,7 @@ public class DiceManager : MonoBehaviour
         gridMapGenerator = FindObjectOfType<GridMapGenerator>();
         effectCalculation = FindObjectOfType<EffectCalculation>();
         UIManager = FindObjectOfType<GameSceneUI>();
+        gridDetail = FindObjectOfType<GridDetail>();
 
         DiceRoot.gameObject.SetActive(false);
         targetPos = DiceRoot.transform.position;
@@ -130,8 +132,7 @@ public class DiceManager : MonoBehaviour
             //SaveDiceData(child, i);
         }
         ApplyRandomRotation();
-
-
+        gridDetail.ChangeFrame(new Vector2Int(1, 0), new Vector2Int(0, 1));
     }
     /// <summary>
     /// 初始化各个骰子面的脚本数据
@@ -289,8 +290,7 @@ public class DiceManager : MonoBehaviour
     }
     void CheckInput()
     {
-
-        if (Input.GetKeyDown(KeyCode.A))
+        if (Input.GetKeyDown(KeyCode.A) && !isRolling)
         {
             if (isPrepared && preDir == Vector2.left)
             {
@@ -307,7 +307,7 @@ public class DiceManager : MonoBehaviour
                 CurrentInputType = InputType.LeftPrepare;
             }
         }
-        else if (Input.GetKeyDown(KeyCode.D))
+        else if (Input.GetKeyDown(KeyCode.D) && !isRolling)
         {
             if (isPrepared && preDir == Vector2.right)
             {
@@ -340,8 +340,6 @@ public class DiceManager : MonoBehaviour
         {
             CurrentInputType = InputType.None;
         }
-
-
     }
     void Update()
     {
@@ -466,12 +464,20 @@ public class DiceManager : MonoBehaviour
     void PrepareMove(Vector3 direction)
     {
         Vector2Int targetPos = new Vector2Int(currentPos.x - (int)direction.z, currentPos.y + (int)direction.x);
+        Debug.Log($"{targetPos}:{gridMapGenerator.HasTileAtPosition(targetPos)}");
         if (RemainingMoveSteps == 0 || !gridMapGenerator.HasTileAtPosition(targetPos))
         {
             isPrepared = false;
             preDir = Vector2.zero;
             return;
         }
+        if (direction == Vector3.right)
+            gridDetail.UpUIAnima(false);
+        else
+            gridDetail.UpUIAnima(true);
+
+        gridDetail.ChangeText(targetPos);
+        Debug.Log("prepare:" + direction);
         gridMapGenerator.GridUp(targetPos);
         lastPreparedPos = targetPos;
 
@@ -577,6 +583,8 @@ public class DiceManager : MonoBehaviour
             processManager.ChangeDate();
         }
         UpdateRightDice();
+        gridDetail.ChangeFrame(currentPos + new Vector2Int(1, 0), currentPos + new Vector2Int(0, 1));
+        gridDetail.ResetUIBgScale();
         //处理待处理的移动方向
         //if (pendingMoveDirection != Vector3.zero)
         //{
