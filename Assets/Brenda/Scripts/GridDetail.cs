@@ -8,6 +8,7 @@ using UnityEngine.UI;
 public class GridDetail : MonoBehaviour
 {
     GridMapGenerator gridMapGenerator;
+    public GridEffectCS gridEffectCS;
     public List<Image> FrameList = new List<Image>();
     List<Image> ActiveList = new List<Image>();
     Dictionary<GridType, int> findIntTypeDic = new Dictionary<GridType, int>();
@@ -21,6 +22,7 @@ public class GridDetail : MonoBehaviour
     TextMeshProUGUI showGridDetailText;
     Image gridImg;
     public GameObject Detail;
+    public static bool isTutoFirstShowDetail = false;//新手教程第一关第一次显示详情
     private void Start()
     {
         gridMapGenerator = FindObjectOfType<GridMapGenerator>();
@@ -29,6 +31,10 @@ public class GridDetail : MonoBehaviour
     }
     public void Init()
     {
+        if (isTutoFirstShowDetail)
+        {
+            gridEffectCS.StartLoad();
+        }
         for (int i = 0; i < GridEffectCS.AllActiveGrids.Count; i++)
         {
             GridType gridType = GridEffectCS.AllActiveGrids.ElementAt(i).Key;
@@ -44,6 +50,11 @@ public class GridDetail : MonoBehaviour
     }
     public void ShowDetail(int ButtonID)
     {
+        if (isTutoFirstShowDetail)
+        {
+            isTutoFirstShowDetail = false;
+            ProcessManager.Instance.ShowDialog(10, 6);
+        }
         if (ButtonID > GridEffectCS.AllActiveGrids.Count - 1) return;
         GridType gridType = GridType.XuTai;
         foreach (var kvp in findIntTypeDic)
@@ -51,7 +62,7 @@ public class GridDetail : MonoBehaviour
             if (kvp.Value.Equals(ButtonID))
             {
                 gridType = kvp.Key;
-                if(gridType== GridType.XuTai) { return; }
+                if (gridType == GridType.XuTai) { HideDetail(); return; }
             }
         }
         Vector3 pos = TextRightPos.position;
@@ -62,12 +73,13 @@ public class GridDetail : MonoBehaviour
     }
     public void ChangeFrame(Vector2Int leftGrid, Vector2Int rightGrid)  //开始时调用一次，骰子每次移动调用，传过来左右地块的坐标，用来改变红、黄框
     {
-        
+
         foreach (Image image in ActiveList)
         {
             image.sprite = OriginalFrame;
         }
-        if (gridMapGenerator.grids.ContainsKey(leftGrid)){ 
+        if (gridMapGenerator.grids.ContainsKey(leftGrid))
+        {
             GridType leftgridType = gridMapGenerator.grids[leftGrid];
             int leftindex = findIntTypeDic[leftgridType];
             FrameList[leftindex].sprite = leftFrame;
@@ -78,14 +90,14 @@ public class GridDetail : MonoBehaviour
             int rightindex = findIntTypeDic[rightgridType];
             FrameList[rightindex].sprite = rightFrame;
         }
-        
+
     }
     public void ChangeText(Vector2Int whichGrid)  //预选地块时显示详情，传过来预选地块的坐标
     {
         if (gridMapGenerator.grids.ContainsKey(whichGrid))
         {
             GridType gridType = gridMapGenerator.grids[whichGrid];
-            if (gridType == GridType.XuTai) { return; }
+            if (gridType == GridType.XuTai) { HideDetail(); return; }
             Vector3 pos = TextRightPos.position;
             Detail.transform.position = pos;
             showGridDetailText.text = GridEffectCS.AllActiveGrids[gridType].CurrentEffect;

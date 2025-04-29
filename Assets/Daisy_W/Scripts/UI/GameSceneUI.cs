@@ -86,6 +86,7 @@ public class GameSceneUI : MonoBehaviour
         //读取效果描述文本，存入字典
         LoadEffectData();
     }
+   
     void LoadEffectData()
     {
         if (diceEffectDescription.Count == 0)
@@ -172,8 +173,8 @@ public class GameSceneUI : MonoBehaviour
         //Color color = addColor;
         //color.a = 0;
         sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
-            /* .Join(addText.transform.DOScale(1f, 0.2f))
-             .Join(addText.DOColor(color, 0.3f))*/;
+               /* .Join(addText.transform.DOScale(1f, 0.2f))
+                .Join(addText.DOColor(color, 0.3f))*/;
         sequence.Append(totalText.transform.DOScale(1f, 0.2f));
         sequence.OnComplete(() =>
         {
@@ -205,7 +206,7 @@ public class GameSceneUI : MonoBehaviour
         {
             Debuff debuff = processManager.currentDateDebuff;
             dateDebuffIcon.transform.parent.gameObject.SetActive(true);
-            dateDebuffIcon.sprite = debuffIcons[(int)debuff-1];
+            dateDebuffIcon.sprite = debuffIcons[(int)debuff - 1];
             dateDebuffDetailText.transform.parent.gameObject.SetActive(true);
             dateDebuffDetailText.text = DebuffName[debuff] + '\n' + debuffEffectDescription[debuff];
         }
@@ -218,7 +219,7 @@ public class GameSceneUI : MonoBehaviour
         {
             Debuff debuff = processManager.currentGridDiceDebuff;
             gridDiceDebuffIcon.transform.parent.gameObject.SetActive(true);
-            gridDiceDebuffIcon.sprite = debuffIcons[(int)debuff-1];
+            gridDiceDebuffIcon.sprite = debuffIcons[(int)debuff - 1];
             gridDiceDebuffDetailText.transform.parent.gameObject.SetActive(true);
             gridDiceDebuffDetailText.text = DebuffName[debuff] + '\n' + debuffEffectDescription[debuff];
         }
@@ -257,7 +258,7 @@ public class GameSceneUI : MonoBehaviour
         }
         else
         {
-            coinsText.text =processManager.coins.ToString("f0");
+            coinsText.text = processManager.coins.ToString("f0");
             UpdateCS_CoinsText();
         }
     }

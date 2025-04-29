@@ -11,4 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Daisy_W/Scenes/Demo.unity
     guid: 0183f23d443ea8d469f74c3710ace53f
+  - enabled: 1
+    path: Assets/Daisy_W/Scenes/Tutorial.unity
+    guid: 3b53d5f371a3ed040b6a068b33e561de
   m_configObjects: {}

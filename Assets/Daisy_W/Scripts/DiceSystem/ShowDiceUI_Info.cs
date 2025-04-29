@@ -13,7 +13,6 @@ public class ShowDiceUI_Info : MonoBehaviour/*,IPointerEnterHandler*/
 
     public void ShowDetailPanel(int index)
     {
-        Debug.Log("show Detail Panel");
         detailPanel.gameObject.SetActive(true);
         detailPanel.GetComponent<DiceUI_Info>().ShowDetail(index);
         highlightGrid.SetActive(true);

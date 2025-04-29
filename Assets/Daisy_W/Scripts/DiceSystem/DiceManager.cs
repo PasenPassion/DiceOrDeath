@@ -33,10 +33,12 @@ public enum MoveMode
 public class DiceManager : MonoBehaviour
 {
     #region 变量
-    public ProcessManager processManager;
-    public GridMapGenerator gridMapGenerator;
-    public EffectCalculation effectCalculation;
-    public GameSceneUI UIManager;
+    ProcessManager processManager;
+    GridMapGenerator gridMapGenerator;
+    EffectCalculation effectCalculation;
+    GameSceneUI UIManager;
+    [Tooltip("是否是教学模式第一关")]
+    public static bool isTuto = false;
     GridDetail gridDetail;
     [Header("剩余可移动步数")]
     public int RemainingMoveSteps = 21;
@@ -298,6 +300,11 @@ public class DiceManager : MonoBehaviour
                 isPrepared = false;
                 preDir = Vector2.zero;
                 CurrentInputType = InputType.LeftMove;
+
+                if (isTuto && currentPos.x == 0 && currentPos.y == 0)
+                {
+                    processManager.ShowDialog(6, 1);
+                }
             }
             else if (canPrepare)
             {
@@ -309,6 +316,11 @@ public class DiceManager : MonoBehaviour
                 isPrepared = true;
                 preDir = Vector2.left;
                 CurrentInputType = InputType.LeftPrepare;
+
+                if (isTuto && currentPos.x == 0 && currentPos.y == 0)
+                {
+                    processManager.ShowDialog(5, 1);
+                }
             }
         }
         else if (Input.GetKeyDown(KeyCode.D) && !isRolling)
@@ -318,6 +330,11 @@ public class DiceManager : MonoBehaviour
                 isPrepared = false;
                 preDir = Vector2.zero;
                 CurrentInputType = InputType.RightMove;
+
+                if (isTuto && currentPos.x == 1 && currentPos.y == 0)
+                {
+                    processManager.ShowDialog(7, 3);
+                }
             }
             else if (canPrepare)
             {
@@ -570,6 +587,11 @@ public class DiceManager : MonoBehaviour
     }
     void OnMoveComplete(Vector3 direction)
     {
+        if(isTuto&&currentPos.x==8&&currentPos.y==5)
+        {
+            isTuto = false;
+            processManager.ShowDialog(16, 1);
+        }
         isMoving = false;
         RemainingMoveSteps--;
         //拾取金币

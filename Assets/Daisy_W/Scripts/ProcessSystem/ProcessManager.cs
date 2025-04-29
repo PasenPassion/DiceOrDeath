@@ -113,7 +113,7 @@ public class ProcessManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    void Start()
+    protected virtual void Start()
     {
         if (isNewGame)
         {
@@ -171,9 +171,8 @@ public class ProcessManager : MonoBehaviour
     /// <summary>
     /// 显示格子效果构筑窗口
     /// </summary>
-    void DisplayGridEffectConstructionWindow(ProcessState nextState)
+    protected virtual void DisplayGridEffectConstructionWindow(ProcessState nextState)
     {
-        AudioManager.Instance.PlayMusic("construction");
         UIManager.UpdateCS_CoinsText();
         processState = ProcessState.GridEffectConstruction;
         gridEffectCS.gameObject.SetActive(true);
@@ -182,10 +181,8 @@ public class ProcessManager : MonoBehaviour
     /// <summary>
     /// 显示格子概率构筑窗口
     /// </summary>
-    void DisplayGridProbabilityConstructionWindow(ProcessState nextState)
+    protected virtual void DisplayGridProbabilityConstructionWindow(ProcessState nextState)
     {
-        AudioManager.Instance.PlayMusic("construction");
-
         UIManager.UpdateCS_CoinsText();
         processState = ProcessState.GridProbabilityConstruction;
         gridProbabilityCS.gameObject.SetActive(true);
@@ -194,10 +191,8 @@ public class ProcessManager : MonoBehaviour
     /// <summary>
     /// 显示骰子构筑窗口
     /// </summary>
-    void DisplayDiceConstructionWindow(ProcessState nextState)
+    protected virtual void DisplayDiceConstructionWindow(ProcessState nextState)
     {
-        AudioManager.Instance.PlayMusic("construction");
-
         UIManager.UpdateCS_CoinsText();
         processState = ProcessState.DiceConstruction;
         diceConstructionSystem.IdentifyNextProcess(nextState);
@@ -225,7 +220,7 @@ public class ProcessManager : MonoBehaviour
         processState = ProcessState.GenerateMap;
         gridMap.StartGenerate(nextState);
     }
-    void GameStart()
+    protected virtual void GameStart()
     {
         //开始第一次游戏后不视为新流程
         if (isNewGame)
@@ -271,7 +266,7 @@ public class ProcessManager : MonoBehaviour
             changeState(ProcessState.EndGame, ProcessState.None);
         }
     }
-    void EnterNewLevel()
+    protected virtual void EnterNewLevel()
     {
         UIManager.LevelChangeAnim();
         TransitionManager.Instance.LoadScene("Demo", TransitionName, 1.5f);
@@ -327,12 +322,12 @@ public class ProcessManager : MonoBehaviour
             new DiceSideData() { index = 5, points = new List<int>() { 4 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
             };
     }
-    void ChangeLevel(Scene scene, LoadSceneMode mode)
+    protected virtual void ChangeLevel(Scene scene, LoadSceneMode mode)
     {
         //重新赋值管理器
         diceManager = FindObjectOfType<DiceManager>();
         //gridManager = FindObjectOfType<GridManager>();
-        gridMap = FindObjectOfType<GridMap>();
+        gridMap = FindObjectOfType<XinShouGridMap>();
         effectCalculation = FindObjectOfType<EffectCalculation>();
         UIManager = FindObjectOfType<GameSceneUI>();
         UIManager.processManager = this;
@@ -365,26 +360,23 @@ public class ProcessManager : MonoBehaviour
     }
     void DisplayConstrutionWindow()
     {
+        AudioManager.Instance.PlayMusic("construction");
         //根据关卡数显示不同的构筑窗口（每4关一循环）
 
         if ((currentLevel - 1) % 4 == 0)
         {
-            AudioManager.Instance.PlayMusic("bgm");
             changeState(ProcessState.GridEffectConstruction, ProcessState.EnterNewLevel);
         }
         else if ((currentLevel - 1) % 4 == 1)
         {
-            AudioManager.Instance.PlayMusic("bgm");
             changeState(ProcessState.GridEffectConstruction, ProcessState.GridProbabilityConstruction);
         }
         else if ((currentLevel - 1) % 4 == 2)
         {
-            AudioManager.Instance.PlayMusic("smallBoss");
             changeState(ProcessState.GridEffectConstruction, ProcessState.EnterNewLevel);
         }
         else if ((currentLevel - 1) % 4 == 3)
         {
-            AudioManager.Instance.PlayMusic("bigBoss");
             changeState(ProcessState.DiceConstruction, ProcessState.GridProbabilityConstruction);
         }
     }
@@ -435,5 +427,14 @@ public class ProcessManager : MonoBehaviour
     private void OnApplicationQuit()
     {
         gridEffectCS.ResetGridsValue();
+    }
+    /// <summary>
+    /// 显示对话
+    /// </summary>
+    /// <param name="index">从序号几开始</param>
+    /// <param name="dialogCount">需要连续输出几句话</param>
+    public virtual void ShowDialog(int index, int dialogCount)
+    {
+
     }
 }
