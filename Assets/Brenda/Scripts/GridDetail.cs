@@ -85,6 +85,7 @@ public class GridDetail : MonoBehaviour
         if (gridMapGenerator.grids.ContainsKey(whichGrid))
         {
             GridType gridType = gridMapGenerator.grids[whichGrid];
+            if (gridType == GridType.XuTai) { return; }
             Vector3 pos = TextRightPos.position;
             Detail.transform.position = pos;
             showGridDetailText.text = GridEffectCS.AllActiveGrids[gridType].CurrentEffect;

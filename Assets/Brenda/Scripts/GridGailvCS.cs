@@ -10,6 +10,7 @@ public class GridGailvCS : MonoBehaviour
 {
     public ProcessManager processManager;
     ProcessState nextProcessState;
+    GameObject targetToHide;
     GameObject ChooseOne;
     public GameObject Frame;
     Transform ImgParent;
@@ -39,6 +40,7 @@ public class GridGailvCS : MonoBehaviour
             NeedCreateObj.Add(GridType.TaiQi, Resources.Load<GameObject>("Prefabs/UI/TaiQi"));
         }
         ImgParent = transform.Find("Imgs");
+        targetToHide = FindObjectOfType<GridGailvCS>().gameObject;
         Create();
         spendMoney = clickCount * 3 + 1;
         spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
@@ -242,12 +244,38 @@ public class GridGailvCS : MonoBehaviour
             }
         }
     }
-
-    public void Exit()
+    void Update()
     {
-        AudioManager.Instance.PlaySfx("click");
-        gameObject.SetActive(false);
-        processManager.changeState(nextProcessState, ProcessState.None);
+        if (Input.GetMouseButtonDown(0)) // 鼠标左键
+        {
+            if (!IsPointerOverTargetUI())
+            {
+                if (targetToHide != null)
+                {
+                    targetToHide.SetActive(false);
+                    processManager.changeState(nextProcessState, ProcessState.None);
+                }
+            }
+        }
     }
+    bool IsPointerOverTargetUI()
+    {
+        PointerEventData pointerData = new PointerEventData(EventSystem.current)
+        {
+            position = Input.mousePosition
+        };
 
+        var raycastResults = new System.Collections.Generic.List<RaycastResult>();
+        EventSystem.current.RaycastAll(pointerData, raycastResults);
+
+        foreach (var result in raycastResults)
+        {
+            if (result.gameObject.transform.IsChildOf(targetToHide.transform))
+            {
+                return true; // 点击到目标UI本身或其子物体
+            }
+        }
+        return false; // 没点到
+    }
+    
 }
