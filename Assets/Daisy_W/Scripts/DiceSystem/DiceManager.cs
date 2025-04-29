@@ -71,6 +71,7 @@ public class DiceManager : MonoBehaviour
     Vector2Int dicePos = new Vector2Int(0, 0);
     public float gridSize = 1.2f;
     [Header("坐标和移动相关属性")]
+    bool canPrepare = true;
     bool isPrepared = false;
     Vector2 preDir = Vector2.zero;
     Vector2Int lastPreparedPos = new Vector2Int(0, 0);
@@ -290,16 +291,19 @@ public class DiceManager : MonoBehaviour
     }
     void CheckInput()
     {
-        if (Input.GetKeyDown(KeyCode.A) && !isRolling && !isMoving)
+        if (Input.GetKeyDown(KeyCode.A) && !isRolling)
         {
-            if (isPrepared && preDir == Vector2.left)
+            if (isPrepared && preDir == Vector2.left && !isMoving)
             {
                 isPrepared = false;
                 preDir = Vector2.zero;
                 CurrentInputType = InputType.LeftMove;
             }
-            else
+            else if (canPrepare)
             {
+                //同方向不重复执行
+                if (isPrepared && preDir == Vector2.left)
+                    return;
                 if (preDir == Vector2.right)
                     gridMapGenerator.GridDown(lastPreparedPos);
                 isPrepared = true;
@@ -307,16 +311,19 @@ public class DiceManager : MonoBehaviour
                 CurrentInputType = InputType.LeftPrepare;
             }
         }
-        else if (Input.GetKeyDown(KeyCode.D) && !isRolling && !isMoving)
+        else if (Input.GetKeyDown(KeyCode.D) && !isRolling)
         {
-            if (isPrepared && preDir == Vector2.right)
+            if (isPrepared && preDir == Vector2.right && !isMoving)
             {
                 isPrepared = false;
                 preDir = Vector2.zero;
                 CurrentInputType = InputType.RightMove;
             }
-            else
+            else if (canPrepare)
             {
+                //同方向不重复执行
+                if (isPrepared && preDir == Vector2.right)
+                    return;
                 if (preDir == Vector2.left)
                     gridMapGenerator.GridDown(lastPreparedPos);
                 isPrepared = true;
@@ -525,7 +532,7 @@ public class DiceManager : MonoBehaviour
     void MoveAnimation(Vector3 direction)
     {
         isMoving = true;
-
+        canPrepare = false;
         AudioManager.Instance.PlaySfx("move");
 
         //更新数据
@@ -545,9 +552,9 @@ public class DiceManager : MonoBehaviour
 
 
         var sequence = DOTween.Sequence();
-        sequence.Append(DiceRoot.DOPath(new Vector3[] { DiceRoot.position, midPos, targetPos }, moveTime, PathType.CatmullRom)).
-            Join(DiceRoot.DORotate(targetRot, moveTime, RotateMode.WorldAxisAdd)).SetEase(moveEase).
-            OnComplete(() =>
+        sequence.Append(DiceRoot.DOPath(new Vector3[] { DiceRoot.position, midPos, targetPos }, moveTime, PathType.CatmullRom))
+            .Join(DiceRoot.DORotate(targetRot, moveTime, RotateMode.WorldAxisAdd)).SetEase(moveEase)
+            .OnComplete(() =>
             {
                 OnMoveComplete(direction);
             });
@@ -555,6 +562,10 @@ public class DiceManager : MonoBehaviour
         Vector3 camTargetPos = new Vector3(camTransform.position.x + direction.x * xCameraMove,
             camTransform.position.y, camTransform.position.z + direction.z * zCameraMove);
         sequence.Join(camTransform.DOMove(camTargetPos, moveTime)).SetEase(Ease.OutBounce);
+        sequence.InsertCallback(moveTime * 0.95f, () =>
+        {
+            canPrepare = true;
+        });
 
     }
     void OnMoveComplete(Vector3 direction)
@@ -563,7 +574,6 @@ public class DiceManager : MonoBehaviour
         RemainingMoveSteps--;
         //拾取金币
         gridMapGenerator.CheckAndCollectCoin(currentPos);
-        Debug.Log("currentPos:" + currentPos);
         //分数更新
         float result = scoreVec.z;
         processManager.currentScore += result;
