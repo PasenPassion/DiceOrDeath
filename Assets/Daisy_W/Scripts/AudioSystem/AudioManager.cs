@@ -49,16 +49,16 @@ public class AudioManager : MonoBehaviour
 
     private IEnumerator FadeOutAndIn(AudioClip newClip)
     {
-        // Fade out
-        float fadeDuration = 1f;
-        float startVolume = musicSource.volume;
+        //// Fade out
+        //float fadeDuration = 1f;
+        //float startVolume = musicSource.volume;
 
-        for (float t = 0; t < fadeDuration; t += Time.deltaTime)
-        {
-            musicSource.volume = Mathf.Lerp(startVolume, 0, t / fadeDuration);
-            yield return null;
-        }
-
+        //for (float t = 0; t < fadeDuration; t += Time.deltaTime)
+        //{
+        //    musicSource.volume = Mathf.Lerp(startVolume, 0, t / fadeDuration);
+        //    yield return null;
+        //}
+        yield return null;
         musicSource.Stop();
         musicSource.clip = newClip;
 
@@ -70,11 +70,11 @@ public class AudioManager : MonoBehaviour
         musicSource.Play();
 
         // Fade in
-        for (float t = 0; t < fadeDuration; t += Time.deltaTime)
-        {
-            musicSource.volume = Mathf.Lerp(0, startVolume, t / fadeDuration);
-            yield return null;
-        }
+        //for (float t = 0; t < fadeDuration; t += Time.deltaTime)
+        //{
+        //    musicSource.volume = Mathf.Lerp(0, startVolume, t / fadeDuration);
+        //    yield return null;
+        //}
     }
 
     public void PlaySfx(string name)

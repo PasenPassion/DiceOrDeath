@@ -26,6 +26,10 @@ public class TutorialProcessManager : ProcessManager
     {
         tutorialPanel = FindObjectOfType<TutorialPanel>();
         tutorialPanel.gameObject.SetActive(false);
+        if (dialogIndex == 24)
+        {
+            Destroy(tutorialPanel.gameObject);
+        }
 
         base.ChangeLevel(scene, mode);
 
@@ -74,6 +78,7 @@ public class TutorialProcessManager : ProcessManager
     {
         if (isFirstDiceEffect)
         {
+            Debug.Log("显示骰子效果窗口");
             ShowDialog(23, 2);
             isFirstDiceEffect = false;
         }

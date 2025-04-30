@@ -68,5 +68,6 @@ public class GridManager : MonoBehaviour
         AllGrids[9].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 100, Debuff.None);
 
         AllActiveGrids.Clear();
+        NeedCreateObj.Clear();
     }
 }

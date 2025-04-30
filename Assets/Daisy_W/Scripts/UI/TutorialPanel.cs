@@ -27,10 +27,7 @@ public class TutorialPanel : MonoBehaviour
     {
         diceManager = FindObjectOfType<DiceManager>();
         tutorialProcessManager = FindObjectOfType<TutorialProcessManager>();
-        if (tutorialProcessManager.dialogIndex == 24)
-        {
-            Destroy(gameObject);
-        }
+        
         LoadTutorialData();
 
     }
