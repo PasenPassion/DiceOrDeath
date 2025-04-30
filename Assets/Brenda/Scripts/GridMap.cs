@@ -3,9 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class GridMap : XinShouGridMap
+public class GridMap : MonoBehaviour
 {
-
+    public ProcessManager processManager;
+    public ProcessState nextState;
+    public GridMapGenerator gridMapGenerator;
+    public int[,] grid; // 地图网格，先行再列
+    public List<Vector2Int> occupiedPositions = new List<Vector2Int>();
     private int xSteps, ySteps;
     int targetSteps = 21; // 总步数
     private bool isFirstTime = true;
@@ -13,7 +17,8 @@ public class GridMap : XinShouGridMap
     private List<Vector2Int> rectSizes = new List<Vector2Int> {
         new Vector2Int(3,3), new Vector2Int(3,4),new Vector2Int(2,4),new Vector2Int(2,3)
     };
-    public override void Start()
+    bool isFirst=true;
+    public void Start()
     {
         processManager = ProcessManager.Instance;
         NeedCreate.Clear();
@@ -22,17 +27,47 @@ public class GridMap : XinShouGridMap
             processManager.changeState(ProcessState.GenerateMap, ProcessState.GameStart);
         }
     }
-    public override void StartGenerate(ProcessState nextState)
+    public void StartGenerate(ProcessState nextState)  //在需要生成地图时调用这个函数，执行生成地图的逻辑
     {
         this.nextState = nextState;
-        GenerateMap();
-        InitializeMapData();
-        ReplaceOnesWithGridTypes();
-        ShuffleGridTypes();
+        if (GridManager.isXinShou&&isFirst) { XinShouGenerator();isFirst = false; }
+        else
+        {
+            GenerateMap();
+            InitializeMapData();
+            ReplaceOnesWithGridTypes();
+            ShuffleGridTypes();
+        }
         PrintGrid();
         gridMapGenerator.InstantiateGridObjects();
     }
-
+    public void XinShouGenerator()
+    {
+        grid = new int[13, 10]
+        {
+            { 1,1,0,0,0,0,0,0,0,0},
+            { 1,1,4,0,0,0,0,0,0,0},
+            { 0,4,4,1,0,0,0,0,0,0},
+            { 0,0,1,1,1,0,0,0,0,0},
+            { 0,0,1,4,4,0,0,0,0,0},
+            { 0,0,4,1,1,1,0,0,0,0},
+            { 0,0,0,1,1,4,0,0,0,0},
+            { 0,0,0,0,4,1,0,0,0,0},
+            { 0,0,0,0,0,1,4,0,0,0},
+            { 0,0,0,0,0,1,1,4,0,0},
+            { 0,0,0,0,0,0,1,1,1,0},
+            { 0,0,0,0,0,0,0,1,4,0},
+            { 0,0,0,0,0,0,0,0,4,1},
+        };
+        for (int i = 0; i < grid.GetLength(0); i++)
+        {
+            for (int j = 0; j < grid.GetLength(1); j++)
+            {
+                if (grid[i, j] != 0)
+                    occupiedPositions.Add(new Vector2Int(i, j));
+            }
+        }
+    }
     void GenerateMap()
     {
         ySteps = UnityEngine.Random.Range(11, 14);
@@ -109,7 +144,7 @@ public class GridMap : XinShouGridMap
             }
         }
         int Total = 0;
-        foreach (var kvp in GridEffectCS.AllActiveGrids)
+        foreach (var kvp in GridManager.AllActiveGrids)
         {
             int GridCount = (int)(kvp.Value.probability * occupiedPositions.Count);
             if (NeedCreate.ContainsKey(kvp.Value.IntType))

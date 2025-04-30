@@ -8,7 +8,7 @@ using UnityEngine.UI;
 public class GridDetail : MonoBehaviour
 {
     GridMapGenerator gridMapGenerator;
-    public GridEffectCS gridEffectCS;
+    public GridManager GridManager;
     public List<Image> FrameList = new List<Image>();
     List<Image> ActiveList = new List<Image>();
     Dictionary<GridType, int> findIntTypeDic = new Dictionary<GridType, int>();
@@ -22,40 +22,36 @@ public class GridDetail : MonoBehaviour
     TextMeshProUGUI showGridDetailText;
     Image gridImg;
     public GameObject Detail;
-    public static bool isTutoFirstShowDetail = false;//ĞÂÊÖ½Ì³ÌµÚÒ»¹ØµÚÒ»´ÎÏÔÊ¾ÏêÇé
+    bool isFirst=true;
     private void Start()
     {
         gridMapGenerator = FindObjectOfType<GridMapGenerator>();
         showGridDetailText = Detail.GetComponentInChildren<TextMeshProUGUI>();
         gridImg = Detail.transform.GetChild(0).GetComponent<Image>();
     }
-    public void Init()
+    public void Init()  //è¿™ä¸ªå·²ç»åœ¨gridmapgeneratorè°ƒç”¨äº†
     {
-        if (isTutoFirstShowDetail)
+        for (int i = 0; i < GridManager.AllActiveGrids.Count; i++)
         {
-            gridEffectCS.StartLoad();
-        }
-        for (int i = 0; i < GridEffectCS.AllActiveGrids.Count; i++)
-        {
-            GridType gridType = GridEffectCS.AllActiveGrids.ElementAt(i).Key;
+            GridType gridType = GridManager.AllActiveGrids.ElementAt(i).Key;
             findIntTypeDic.Add(gridType, i);
-            FrameList[i].transform.parent.GetComponent<Image>().sprite = GridEffectCS.AllActiveGrids[gridType].sprite;
+            FrameList[i].transform.parent.GetComponent<Image>().sprite = GridManager.AllActiveGrids[gridType].sprite;
             FrameList[i].sprite = OriginalFrame;
             ActiveList.Add(FrameList[i]);
         }
-        for (int i = GridEffectCS.AllActiveGrids.Count; i < FrameList.Count; i++)
+        for (int i = GridManager.AllActiveGrids.Count; i < FrameList.Count; i++)
         {
             FrameList[i].sprite = NotActiveFrame;
         }
     }
     public void ShowDetail(int ButtonID)
     {
-        if (isTutoFirstShowDetail)
+        if (GridManager.isXinShou&&isFirst)
         {
-            isTutoFirstShowDetail = false;
             ProcessManager.Instance.ShowDialog(10, 6);
+            isFirst = false;
         }
-        if (ButtonID > GridEffectCS.AllActiveGrids.Count - 1) return;
+        if (ButtonID > GridManager.AllActiveGrids.Count - 1) return;
         GridType gridType = GridType.XuTai;
         foreach (var kvp in findIntTypeDic)
         {
@@ -67,11 +63,11 @@ public class GridDetail : MonoBehaviour
         }
         Vector3 pos = TextRightPos.position;
         Detail.transform.position = pos;
-        showGridDetailText.text = GridEffectCS.AllActiveGrids[gridType].CurrentEffect;
-        gridImg.sprite = GridEffectCS.AllActiveGrids[gridType].sprite;
+        showGridDetailText.text = GridManager.AllActiveGrids[gridType].CurrentEffect;
+        gridImg.sprite = GridManager.AllActiveGrids[gridType].sprite;
         Anima();
     }
-    public void ChangeFrame(Vector2Int leftGrid, Vector2Int rightGrid)  //¿ªÊ¼Ê±µ÷ÓÃÒ»´Î£¬÷»×ÓÃ¿´ÎÒÆ¶¯µ÷ÓÃ£¬´«¹ıÀ´×óÓÒµØ¿éµÄ×ø±ê£¬ÓÃÀ´¸Ä±äºì¡¢»Æ¿ò
+    public void ChangeFrame(Vector2Int leftGrid, Vector2Int rightGrid)  //ï¿½ï¿½Ê¼Ê±ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Î£ï¿½ï¿½ï¿½ï¿½ï¿½Ã¿ï¿½ï¿½ï¿½Æ¶ï¿½ï¿½ï¿½ï¿½Ã£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÒµØ¿ï¿½ï¿½ï¿½ï¿½ï¿½ê£¬ï¿½ï¿½ï¿½ï¿½ï¿½Ä±ï¿½ì¡¢ï¿½Æ¿ï¿½
     {
 
         foreach (Image image in ActiveList)
@@ -92,7 +88,7 @@ public class GridDetail : MonoBehaviour
         }
 
     }
-    public void ChangeText(Vector2Int whichGrid)  //Ô¤Ñ¡µØ¿éÊ±ÏÔÊ¾ÏêÇé£¬´«¹ıÀ´Ô¤Ñ¡µØ¿éµÄ×ø±ê
+    public void ChangeText(Vector2Int whichGrid)  //Ô¤Ñ¡ï¿½Ø¿ï¿½Ê±ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½é£¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô¤Ñ¡ï¿½Ø¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     {
         if (gridMapGenerator.grids.ContainsKey(whichGrid))
         {
@@ -100,8 +96,8 @@ public class GridDetail : MonoBehaviour
             if (gridType == GridType.XuTai) { HideDetail(); return; }
             Vector3 pos = TextRightPos.position;
             Detail.transform.position = pos;
-            showGridDetailText.text = GridEffectCS.AllActiveGrids[gridType].CurrentEffect;
-            gridImg.sprite = GridEffectCS.AllActiveGrids[gridType].sprite;
+            showGridDetailText.text = GridManager.AllActiveGrids[gridType].CurrentEffect;
+            gridImg.sprite = GridManager.AllActiveGrids[gridType].sprite;
             Anima();
         }
     }
@@ -109,9 +105,9 @@ public class GridDetail : MonoBehaviour
     {
         Detail.SetActive(false);
     }
-    public void UpUIAnima(bool isLeft)   //ÉÏÃæUIµÄ¶¯»­£¬Ô¤Ñ¡µØ¿é·Å´ó
+    public void UpUIAnima(bool isLeft)   //ï¿½ï¿½ï¿½ï¿½UIï¿½Ä¶ï¿½ï¿½ï¿½ï¿½ï¿½Ô¤Ñ¡ï¿½Ø¿ï¿½Å´ï¿½
     {
-        StopAllCoroutines(); // Í£Ö¹Ö®Ç°µÄ¶¯»­£¬·ÀÖ¹µş¼Ó
+        StopAllCoroutines(); // Í£Ö¹Ö®Ç°ï¿½Ä¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¹ï¿½ï¿½ï¿½ï¿½
 
         StartCoroutine(PlayUIAnimation(isLeft));
     }
@@ -120,13 +116,13 @@ public class GridDetail : MonoBehaviour
     {
         float enlargeTime = 0.15f;
         float shrinkTime = 0.2f;
-        float maxScale = 1.2f;  // ·Å´óµ½1.2±¶
+        float maxScale = 1.2f;  // ï¿½Å´ï¿½1.2ï¿½ï¿½
         Vector3 originalScale = Vector3.one;
 
         Transform enlargeTarget = isLeft ? UpLeftbg.transform : UpRightbg.transform;
         Transform shrinkTarget = isLeft ? UpRightbg.transform : UpLeftbg.transform;
 
-        // ÏÈ°ÑÒªËõ»ØµÄ¶ÔÏó»Ö¸´
+        // ï¿½È°ï¿½Òªï¿½ï¿½ï¿½ØµÄ¶ï¿½ï¿½ï¿½Ö¸ï¿½
         float timer = 0f;
         Vector3 startScale = shrinkTarget.localScale;
         while (timer < shrinkTime)
@@ -138,7 +134,7 @@ public class GridDetail : MonoBehaviour
         }
         shrinkTarget.localScale = originalScale;
 
-        // ÔÙÈÃÄ¿±ê¶ÔÏó·Å´ó
+        // ï¿½ï¿½ï¿½ï¿½Ä¿ï¿½ï¿½ï¿½ï¿½ï¿½Å´ï¿½
         timer = 0f;
         Vector3 enlargedScale = originalScale * maxScale;
         while (timer < enlargeTime)
@@ -150,7 +146,7 @@ public class GridDetail : MonoBehaviour
         }
         enlargeTarget.localScale = enlargedScale;
     }
-    public void ResetUIBgScale()  //·ÇÔ¤Ñ¡½×¶Îµ÷ÓÃ£¬ÖØÖÃÏÂÉÏÃæUIµÄ´óĞ¡
+    public void ResetUIBgScale()  //ï¿½ï¿½Ô¤Ñ¡ï¿½×¶Îµï¿½ï¿½Ã£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½UIï¿½Ä´ï¿½Ğ¡
     {
         UpLeftbg.transform.localScale = Vector3.one;
         UpRightbg.transform.localScale = Vector3.one;
@@ -159,22 +155,22 @@ public class GridDetail : MonoBehaviour
     void Anima()
     {
         Detail.SetActive(true);
-        Detail.transform.localScale = Vector3.zero; // ÏÈÉèÎª0
+        Detail.transform.localScale = Vector3.zero; // ï¿½ï¿½ï¿½ï¿½Îª0
         StartCoroutine(PlayScaleAnimation());
     }
 
     IEnumerator PlayScaleAnimation()
     {
-        float enlargeTime = 0.15f; // ·Å´óÊ±¼ä
-        float shrinkTime = 0.2f;   // Ëõ»ØÊ±¼ä
-        float maxScale = 1.2f;     // ×î´ó·Å´óµ½1.2±¶
+        float enlargeTime = 0.15f; // ï¿½Å´ï¿½Ê±ï¿½ï¿½
+        float shrinkTime = 0.2f;   // ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½
+        float maxScale = 1.2f;     // ï¿½ï¿½ï¿½Å´ï¿½1.2ï¿½ï¿½
 
         Vector3 targetScale = Vector3.one;
         Vector3 enlargedScale = Vector3.one * maxScale;
 
         float timer = 0f;
 
-        // µÚÒ»²½£º·Å´ó
+        // ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½Å´ï¿½
         while (timer < enlargeTime)
         {
             timer += Time.deltaTime;
@@ -184,7 +180,7 @@ public class GridDetail : MonoBehaviour
         }
         Detail.transform.localScale = enlargedScale;
 
-        // µÚ¶ş²½£ºËõ»Ø
+        // ï¿½Ú¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         timer = 0f;
         while (timer < shrinkTime)
         {
@@ -195,8 +191,4 @@ public class GridDetail : MonoBehaviour
         }
         Detail.transform.localScale = targetScale;
     }
-    /* public void Test()
-     {
-         ChangeFrame(TestLeft, TestRight);
-     }*/
 }
