@@ -5,15 +5,13 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class GridEffectCS : MonoBehaviour
+public class GridEffectCS : MonoBehaviour  //应该没有什么需要调用的，setaactive为true后不用管这个脚本
 {
     public ProcessManager processManager;
     ProcessState nextProcessState;
-    public static Dictionary<GridType, GridSO> AllActiveGrids = new();
     public List<TextMeshProUGUI> CurrentScoreText;
     public List<TextMeshProUGUI> AfterScoreText;
     List<GridSO> TempGrids = new List<GridSO>();
-    public static List<GridSO> AllGrids = new List<GridSO>();
     [Header("地块图片")]
     public List<Image> GridImageList = new List<Image>();
     [Header("按钮的切换图片（初始为购买")]
@@ -37,52 +35,12 @@ public class GridEffectCS : MonoBehaviour
     bool isFirst = true;
     int ShuaXinCount = 0;
     float OtherTotal = 0;
-    [SerializeField] bool isXinShou = true;   //是否是新手流程管理器
-
-    public static bool isXinShouFirstTime = false;   //新手流程管理器中是否是第一次，类似于isNewGame
-
+    
     void Start()
     {
-        if (!isXinShouFirstTime)//除新手教程第一关以外，其余情况都在start里加载
-            StartLoad();
-    }
-    public void StartLoad()
-    {
         processManager = ProcessManager.Instance;
-        if (processManager.isNewGame)
-        {
-            AllGrids.Add(Resources.Load("GridSO/XuTai") as GridSO);
-            AllGrids.Add(Resources.Load("GridSO/HolyMother") as GridSO);
-            AllGrids.Add(Resources.Load("GridSO/QiQi") as GridSO);
-            AllGrids.Add(Resources.Load("GridSO/XueMeng") as GridSO);
-            AllGrids.Add(Resources.Load("GridSO/TaiYi") as GridSO);
-            AllGrids.Add(Resources.Load("GridSO/LingShu") as GridSO);
-            AllGrids.Add(Resources.Load("GridSO/YiShu") as GridSO);
-            AllGrids.Add(Resources.Load("GridSO/YongDao") as GridSO);
-            AllGrids.Add(Resources.Load("GridSO/ChuJia") as GridSO);
-            AllGrids.Add(Resources.Load("GridSO/TaiQi") as GridSO);
-            if (isXinShou)
-            {
-                AllGrids[0].ResetValue(true, 1, 0.7f, 0, 2, "无", 8, 10, Debuff.None);
-                AllGrids[3].ResetValue(true, 1, 0.3f, 0, 2, "与偶数胎素嵌合时 畸变指数*1.75【1.5+0.25*等级】", 10, 25, Debuff.None);
-                AllActiveGrids.Add(GridType.XuTai, AllGrids[0]);
-                AllActiveGrids.Add(GridType.XueMeng, AllGrids[3]);
-            }
-            else
-            {
-                AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "无", 8, 10, Debuff.None);
-                AllGrids[3].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
-                AllActiveGrids.Add(GridType.XuTai, AllGrids[0]);
-            }
-        }
-        foreach (GridSO gridso in AllGrids) { gridso.N = 2; }
-        foreach (var so in AllActiveGrids)
-        {
-            so.Value.touchCount = 0;
-        }
-        Display();
-        isFirst = false;
     }
+
     public void IdentifyNextProcess(ProcessState state)
     {
         nextProcessState = state;
@@ -91,12 +49,12 @@ public class GridEffectCS : MonoBehaviour
     {
         AudioManager.Instance.PlaySfx("update");
         // 第一步：构造一个候选列表
-        List<GridSO> candidates = new List<GridSO>(AllGrids);
+        List<GridSO> candidates = new List<GridSO>(GridManager.AllGrids);
 
-        GridSO qiqi = AllGrids.FirstOrDefault(g => g.gridType.ToString() == "QiQi");
-        GridSO xueMeng = AllGrids.FirstOrDefault(g => g.gridType.ToString() == "XueMeng");
-        GridSO taiYi = AllGrids.FirstOrDefault(g => g.gridType.ToString() == "TaiYi");
-        GridSO lingShu = AllGrids.FirstOrDefault(g => g.gridType.ToString() == "LingShu");
+        GridSO qiqi = GridManager.AllGrids.FirstOrDefault(g => g.gridType.ToString() == "QiQi");
+        GridSO xueMeng = GridManager.AllGrids.FirstOrDefault(g => g.gridType.ToString() == "XueMeng");
+        GridSO taiYi = GridManager.AllGrids.FirstOrDefault(g => g.gridType.ToString() == "TaiYi");
+        GridSO lingShu = GridManager.AllGrids.FirstOrDefault(g => g.gridType.ToString() == "LingShu");
 
         // 第二步：根据规则排除不合法项
         if (!qiqi.isActivated && !xueMeng.isActivated)
@@ -140,20 +98,20 @@ public class GridEffectCS : MonoBehaviour
     }
     public void Display()
     {
-        if (isXinShouFirstTime)
+        if (GridManager.isXinShou&&isFirst)
         {
 
-            TempGrids.Add(AllGrids[0]);
-            TempGrids.Add(AllGrids[3]);
+            TempGrids.Add(GridManager.AllGrids[0]);
+            TempGrids.Add(GridManager.AllGrids[3]);
             while (TempGrids.Count < 3)
             {
-                int a = Random.Range(0, AllGrids.Count);
-                if (!TempGrids.Contains(AllGrids[a]) && !TempGrids.Contains(AllGrids[2]))
+                int a = Random.Range(0, GridManager.AllGrids.Count);
+                if (!TempGrids.Contains(GridManager.AllGrids[a]) && !TempGrids.Contains(GridManager.AllGrids[2]))
                 {
-                    TempGrids.Add(AllGrids[a]);
+                    TempGrids.Add(GridManager.AllGrids[a]);
                 }
             }
-            isXinShouFirstTime = false;
+            isFirst = false;
         }
         else
         {
@@ -164,6 +122,7 @@ public class GridEffectCS : MonoBehaviour
             }
             TempGrids.Clear();
             Create();
+            isFirst = false;
         }
         // 第四步：UI 更新等逻辑保持不变
         for (int i = 0; i < GridImageList.Count; i++)
@@ -205,7 +164,7 @@ public class GridEffectCS : MonoBehaviour
 
     public void Buy(int ButtonID)
     {
-        if (AllActiveGrids.Count >= 5)
+        if (GridManager.AllActiveGrids.Count >= 5)
         {
             return;
         }
@@ -220,7 +179,7 @@ public class GridEffectCS : MonoBehaviour
             OtherTotal += 0.15f;
 
             BuyGridList.Add(TempGrids[ButtonID]);
-            AllActiveGrids.Add(TempGrids[ButtonID].gridType, TempGrids[ButtonID]);
+            GridManager.AllActiveGrids.Add(TempGrids[ButtonID].gridType, TempGrids[ButtonID]);
             if (TempGrids[ButtonID].name == "TaiQi")
             {
                 TempGrids[ButtonID].Cost = 5 * TempGrids[ButtonID].N + 5;
@@ -295,9 +254,9 @@ public class GridEffectCS : MonoBehaviour
     {
         OtherTotal = 0f;
 
-        if (isXinShou)
+        if (GridManager.isXinShou)
         {
-            foreach (var grids in AllActiveGrids)
+            foreach (var grids in GridManager.AllActiveGrids)
             {
                 if (grids.Key != GridType.XuTai && grids.Key != GridType.XueMeng)
                 {
@@ -308,15 +267,15 @@ public class GridEffectCS : MonoBehaviour
             {
                 // 总概率没超限，对虚台和血盟概率压缩
                 List<GridSO> prevTotalProb = new List<GridSO>() {
-            AllActiveGrids[GridType.XuTai],
-            AllActiveGrids[GridType.XueMeng]
+            GridManager.AllActiveGrids[GridType.XuTai],
+            GridManager.AllActiveGrids[GridType.XueMeng]
         };
                 ComputeGaiLv(OtherTotal, prevTotalProb);
             }
             else
             {
                 float exceed = OtherTotal - 1f;
-                var previousGrids = AllActiveGrids
+                var previousGrids = GridManager.AllActiveGrids
                     .Where(pair => !BuyGridList.Contains(pair.Value))
                     .Select(pair => pair.Value)
                     .ToList();
@@ -327,7 +286,7 @@ public class GridEffectCS : MonoBehaviour
 
         else
         {
-            foreach (var grids in AllActiveGrids)
+            foreach (var grids in GridManager.AllActiveGrids)
             {
                 if (grids.Key != GridType.XuTai)
                 {
@@ -335,12 +294,12 @@ public class GridEffectCS : MonoBehaviour
                 }
             }
             if (OtherTotal <= 1f)
-            { AllActiveGrids[GridType.XuTai].probability = 1 - OtherTotal; }
+            { GridManager.AllActiveGrids[GridType.XuTai].probability = 1 - OtherTotal; }
             else
             {
                 float exceed = OtherTotal - 1f;
 
-                var previousGrids = AllActiveGrids
+                var previousGrids = GridManager.AllActiveGrids
                     .Where(pair => !BuyGridList.Contains(pair.Value))
                     .Select(pair => pair.Value)
                     .ToList();
@@ -356,27 +315,5 @@ public class GridEffectCS : MonoBehaviour
         AudioManager.Instance.PlaySfx("click");
         gameObject.SetActive(false);
         processManager.changeState(nextProcessState, ProcessState.None);
-    }
-
-    public void ResetGridsValue()
-    {
-        if (isXinShou)
-        {
-            AllGrids[0].ResetValue(true, 1, 0.7f, 0, 2, "", 8, 10, Debuff.None);
-            AllGrids[3].ResetValue(true, 1, 0.3f, 0, 2, "", 10, 25, Debuff.None);
-        }
-        else
-        {
-            AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "", 8, 10, Debuff.None);
-            AllGrids[3].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
-        }
-        AllGrids[1].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
-        AllGrids[2].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
-        AllGrids[4].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
-        AllGrids[5].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
-        AllGrids[6].ResetValue(false, 1, 0.15f, 0, 2, "", 15, 15, Debuff.None);
-        AllGrids[7].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 7.5f, Debuff.None);
-        AllGrids[8].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 7.5f, Debuff.None);
-        AllGrids[9].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 100, Debuff.None);
     }
 }

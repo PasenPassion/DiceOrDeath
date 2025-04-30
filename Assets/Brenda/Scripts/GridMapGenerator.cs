@@ -5,7 +5,7 @@ using DG.Tweening;
 
 public class GridMapGenerator : MonoBehaviour
 {
-    public XinShouGridMap gridMap;   //TODO:还有想起来procesmanager里用的是GridMap类，应该改成XinShouGridMap，因为XinShouGridMap继承的GridMap（汗。。
+    public GridMap gridMap;   //TODO:XinShouGridMap改成了GridMap，process manager里应该也要改
 
     ProcessManager processManager;
     public GridDetail gridDetail;
@@ -138,7 +138,7 @@ public class GridMapGenerator : MonoBehaviour
                 // 更新GridSO的Debuff
                 if (grids.TryGetValue(pos, out GridType gridType))
                 {
-                    if (GridEffectCS.AllActiveGrids.TryGetValue(gridType, out GridSO gridSO))
+                    if (GridManager.AllActiveGrids.TryGetValue(gridType, out GridSO gridSO))
                     {
                         if (processManager.currentGridDiceDebuff == Debuff.FuDuJi)
                             gridSO.gridDebuffType = Debuff.FuDuJi;
@@ -205,7 +205,7 @@ public class GridMapGenerator : MonoBehaviour
     {
         if (grids.TryGetValue(pos, out GridType gridType))
         {
-            if (GridEffectCS.AllActiveGrids.TryGetValue(gridType, out GridSO gridSO))
+            if (GridManager.AllActiveGrids.TryGetValue(gridType, out GridSO gridSO))
             {
                 return gridSO.gridDebuffType;
             }

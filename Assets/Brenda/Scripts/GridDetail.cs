@@ -8,7 +8,7 @@ using UnityEngine.UI;
 public class GridDetail : MonoBehaviour
 {
     GridMapGenerator gridMapGenerator;
-    public GridEffectCS gridEffectCS;
+    public GridManager GridManager;
     public List<Image> FrameList = new List<Image>();
     List<Image> ActiveList = new List<Image>();
     Dictionary<GridType, int> findIntTypeDic = new Dictionary<GridType, int>();
@@ -22,40 +22,36 @@ public class GridDetail : MonoBehaviour
     TextMeshProUGUI showGridDetailText;
     Image gridImg;
     public GameObject Detail;
-    public static bool isTutoFirstShowDetail = false;//���̵ֽ̳�һ�ص�һ����ʾ����
+    bool isFirst=true;
     private void Start()
     {
         gridMapGenerator = FindObjectOfType<GridMapGenerator>();
         showGridDetailText = Detail.GetComponentInChildren<TextMeshProUGUI>();
         gridImg = Detail.transform.GetChild(0).GetComponent<Image>();
     }
-    public void Init()
+    public void Init()  //这个已经在gridmapgenerator调用了
     {
-        if (isTutoFirstShowDetail)
+        for (int i = 0; i < GridManager.AllActiveGrids.Count; i++)
         {
-            gridEffectCS.StartLoad();
-        }
-        for (int i = 0; i < GridEffectCS.AllActiveGrids.Count; i++)
-        {
-            GridType gridType = GridEffectCS.AllActiveGrids.ElementAt(i).Key;
+            GridType gridType = GridManager.AllActiveGrids.ElementAt(i).Key;
             findIntTypeDic.Add(gridType, i);
-            FrameList[i].transform.parent.GetComponent<Image>().sprite = GridEffectCS.AllActiveGrids[gridType].sprite;
+            FrameList[i].transform.parent.GetComponent<Image>().sprite = GridManager.AllActiveGrids[gridType].sprite;
             FrameList[i].sprite = OriginalFrame;
             ActiveList.Add(FrameList[i]);
         }
-        for (int i = GridEffectCS.AllActiveGrids.Count; i < FrameList.Count; i++)
+        for (int i = GridManager.AllActiveGrids.Count; i < FrameList.Count; i++)
         {
             FrameList[i].sprite = NotActiveFrame;
         }
     }
     public void ShowDetail(int ButtonID)
     {
-        if (isTutoFirstShowDetail)
+        if (GridManager.isXinShou&&isFirst)
         {
-            isTutoFirstShowDetail = false;
             ProcessManager.Instance.ShowDialog(10, 6);
+            isFirst = false;
         }
-        if (ButtonID > GridEffectCS.AllActiveGrids.Count - 1) return;
+        if (ButtonID > GridManager.AllActiveGrids.Count - 1) return;
         GridType gridType = GridType.XuTai;
         foreach (var kvp in findIntTypeDic)
         {
@@ -67,8 +63,8 @@ public class GridDetail : MonoBehaviour
         }
         Vector3 pos = TextRightPos.position;
         Detail.transform.position = pos;
-        showGridDetailText.text = GridEffectCS.AllActiveGrids[gridType].CurrentEffect;
-        gridImg.sprite = GridEffectCS.AllActiveGrids[gridType].sprite;
+        showGridDetailText.text = GridManager.AllActiveGrids[gridType].CurrentEffect;
+        gridImg.sprite = GridManager.AllActiveGrids[gridType].sprite;
         Anima();
     }
     public void ChangeFrame(Vector2Int leftGrid, Vector2Int rightGrid)  //��ʼʱ����һ�Σ�����ÿ���ƶ����ã����������ҵؿ�����꣬�����ı�졢�ƿ�
@@ -100,8 +96,8 @@ public class GridDetail : MonoBehaviour
             if (gridType == GridType.XuTai) { HideDetail(); return; }
             Vector3 pos = TextRightPos.position;
             Detail.transform.position = pos;
-            showGridDetailText.text = GridEffectCS.AllActiveGrids[gridType].CurrentEffect;
-            gridImg.sprite = GridEffectCS.AllActiveGrids[gridType].sprite;
+            showGridDetailText.text = GridManager.AllActiveGrids[gridType].CurrentEffect;
+            gridImg.sprite = GridManager.AllActiveGrids[gridType].sprite;
             Anima();
         }
     }

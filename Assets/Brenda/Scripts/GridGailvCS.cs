@@ -14,7 +14,6 @@ public class GridGailvCS : MonoBehaviour
     GameObject ChooseOne;
     public GameObject Frame;
     Transform ImgParent;
-    public static Dictionary<GridType, GameObject> NeedCreateObj = new Dictionary<GridType, GameObject>();
     List<GameObject> CreateObj = new List<GameObject>();
     Dictionary<GameObject, GridSO> ObjectToGridMap = new Dictionary<GameObject, GridSO>();
     [SerializeField] private float JianGe;
@@ -25,44 +24,30 @@ public class GridGailvCS : MonoBehaviour
     public TextMeshProUGUI DecreaseCostText;
     void Start()
     {
-        processManager = ProcessManager.Instance;
-        if (processManager.isNewGame)
-        {
-            NeedCreateObj.Add(GridType.XuTai, Resources.Load<GameObject>("Prefabs/UI/XuTai"));
-            NeedCreateObj.Add(GridType.HolyMother, Resources.Load<GameObject>("Prefabs/UI/HolyMother"));
-            NeedCreateObj.Add(GridType.QiQi, Resources.Load<GameObject>("Prefabs/UI/QiQi"));
-            NeedCreateObj.Add(GridType.XueMeng, Resources.Load<GameObject>("Prefabs/UI/XueMeng"));
-            NeedCreateObj.Add(GridType.TaiYi, Resources.Load<GameObject>("Prefabs/UI/TaiYi"));
-            NeedCreateObj.Add(GridType.LingShu, Resources.Load<GameObject>("Prefabs/UI/LingShu"));
-            NeedCreateObj.Add(GridType.YiShu, Resources.Load<GameObject>("Prefabs/UI/YiShu"));
-            NeedCreateObj.Add(GridType.YongDao, Resources.Load<GameObject>("Prefabs/UI/YongDao"));
-            NeedCreateObj.Add(GridType.ChuJia, Resources.Load<GameObject>("Prefabs/UI/ChuJia"));
-            NeedCreateObj.Add(GridType.TaiQi, Resources.Load<GameObject>("Prefabs/UI/TaiQi"));
-        }
         ImgParent = transform.Find("Imgs");
         targetToHide = FindObjectOfType<GridGailvCS>().gameObject;
-        Create();
         spendMoney = clickCount * 3 + 1;
         spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
         spendMoneyAndUpdateText(IncreaseCostText, spendMoney);
-        Choose();
     }
-    public void IdentifyNextProcess(ProcessState state)
+    public void IdentifyNextProcess(ProcessState state)  //在需要概率构筑时调用这个函数
     {
         nextProcessState = state;
+        Create();
+        Choose();
     }
     void Create()
     {
-        int count = GridEffectCS.AllActiveGrids.Count;
+        int count = GridManager.AllActiveGrids.Count;
         if (count == 0) return;
 
         int i = 0;
-        foreach (var kvp in GridEffectCS.AllActiveGrids)
+        foreach (var kvp in GridManager.AllActiveGrids)
         {
             GridType gridType = kvp.Key;
             GridSO GridSO = kvp.Value;
 
-            if (NeedCreateObj.TryGetValue(gridType, out GameObject prefab))
+            if (GridManager.NeedCreateObj.TryGetValue(gridType, out GameObject prefab))
             {
                 Vector3 spawnPosition = ImgParent.position - new Vector3(0f, i * JianGe, 0f);
                 GameObject instance = Instantiate(prefab, spawnPosition, Quaternion.identity, ImgParent);
