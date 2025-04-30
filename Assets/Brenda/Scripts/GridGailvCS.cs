@@ -229,7 +229,11 @@ public class GridGailvCS : MonoBehaviour
             }
         }
     }
-    void Update()
+    public void NextState()
+    {
+        processManager.changeState(nextProcessState, ProcessState.None);
+    }
+    /*void Update()
     {
         if (Input.GetMouseButtonDown(0)) // 鼠标左键
         {
@@ -261,6 +265,6 @@ public class GridGailvCS : MonoBehaviour
             }
         }
         return false; // 没点到
-    }
+    }*/
 
 }

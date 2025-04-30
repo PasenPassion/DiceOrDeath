@@ -99,7 +99,7 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
     }
     public void Display()
     {
-        if (GridManager.isXinShou && isFirst)
+        if (GridManager.isXinShou && GridManager.isXinShouFirstTime)
         {
 
             TempGrids.Add(GridManager.AllGrids[0]);

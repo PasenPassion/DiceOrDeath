@@ -38,13 +38,13 @@ public class GridManager : MonoBehaviour
             if (!isXinShou)
             {
                 AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "无", 8, 10, Debuff.None);
-                AllGrids[3].ResetValue(false, 1, 0.15f, 0, 2, "", 8, 25, Debuff.None);
+                AllGrids[3].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
                 AllActiveGrids.Add(GridType.XuTai, AllGrids[0]);
             }
             else
             {
                 AllGrids[0].ResetValue(true, 1, 0.7f, 0, 2, "无", 8, 10, Debuff.None);
-                AllGrids[3].ResetValue(true, 1, 0.3f, 0, 2, "与偶数胎素嵌合时 畸变指数*1.75【1.5+0.25*等级】", 10, 25, Debuff.None);
+                AllGrids[3].ResetValue(true, 1, 0.3f, 0, 2, "与偶数胎素嵌合时 畸变指数*1.75【1.5+0.25*等级】", 8, 25, Debuff.None);
                 AllActiveGrids.Add(GridType.XuTai, AllGrids[0]);
                 AllActiveGrids.Add(GridType.XueMeng, AllGrids[3]);
             }

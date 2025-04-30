@@ -29,7 +29,7 @@ public class GridMap : MonoBehaviour
     public void StartGenerate(ProcessState nextState)  //在需要生成地图时调用这个函数，执行生成地图的逻辑
     {
         this.nextState = nextState;
-        if (GridManager.isXinShou) { XinShouGenerator();}
+        if (GridManager.isXinShou&& GridManager.isXinShouFirstTime) { XinShouGenerator();}
         else
         {
             GenerateMap();
