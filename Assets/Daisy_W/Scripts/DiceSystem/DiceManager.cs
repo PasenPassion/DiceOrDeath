@@ -544,7 +544,7 @@ public class DiceManager : MonoBehaviour
             RollLeft();
         }
         //显示教程中的终点信息
-        if (isTuto && currentPos.x == 10 && currentPos.y == 7)
+        if (isTuto && currentPos.x == 11 && currentPos.y == 8)
         {
             isTuto = false;
             processManager.ShowDialog(16, 1);

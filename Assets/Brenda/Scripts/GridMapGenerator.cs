@@ -111,7 +111,7 @@ public class GridMapGenerator : MonoBehaviour
         Vector2Int finalPos = gridMap.occupiedPositions[gridMap.occupiedPositions.Count - 1];
         if (tileInstances.TryGetValue(finalPos, out GameObject parentTile))
         {
-            Vector3 spawnPosition = parentTile.transform.position + Vector3.up * 0.8f;
+            Vector3 spawnPosition = parentTile.transform.position - Vector3.up * 0.95f;
             Instantiate(FinalPrefab, spawnPosition, FinalPrefab.transform.rotation, parentTile.transform);
         }
     }

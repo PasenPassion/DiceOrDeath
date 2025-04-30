@@ -142,10 +142,10 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
             }
             GridEffectTextList[i].text = TempGrids[i].CurrentEffect;
             GridNameTextList[i].text = TempGrids[i].Name;
-            spendMoneyAndUpdateText(GridLevelTextList[i], TempGrids[i].level, false);
-            spendMoneyAndUpdateText(CurrentScoreText[i], TempGrids[i].GridScore, false);
+            GridLevelTextList[i].text=TempGrids[i].level.ToString();
+            CurrentScoreText[i].text=TempGrids[i].GridScore.ToString();
             float nextScore = TempGrids[i].ComputeGridScore(TempGrids[i].level + 1);
-            spendMoneyAndUpdateText(AfterScoreText[i], nextScore, false);
+            AfterScoreText[i].text=nextScore.ToString();
         }
         ShuaXinCount++;
         spendMoneyAndUpdateText(ShuaXinMoneyCostText, 2 * ShuaXinCount + 4, true);
@@ -222,8 +222,8 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
             TempGrids[ButtonID].GridScore = TempGrids[ButtonID].ComputeGridScore(TempGrids[ButtonID].level);
             float nextScore = TempGrids[ButtonID].ComputeGridScore(TempGrids[ButtonID].level + 1);
             spendMoneyAndUpdateText(GridLevelTextList[ButtonID], TempGrids[ButtonID].level, false);
-            spendMoneyAndUpdateText(CurrentScoreText[ButtonID], TempGrids[ButtonID].GridScore, false);
-            spendMoneyAndUpdateText(AfterScoreText[ButtonID], nextScore, false);
+            CurrentScoreText[ButtonID].text=TempGrids[ButtonID].GridScore.ToString();
+            AfterScoreText[ButtonID].text=nextScore.ToString();
             spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost, true);
         }
     }

@@ -2027,7 +2027,7 @@ Camera:
   far clip plane: 1000
   field of view: 45
   orthographic: 0
-  orthographic size: 1
+  orthographic size: 0.9
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -3119,7 +3119,7 @@ MonoBehaviour:
   appearSpeed: 5
   maxScale: 1.1
   yHeight: -1.5
-  upHeight: 0.5
+  upHeight: 0.4
   duration: 0.5
   CoinPrefab: {fileID: 3751406225670305728, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
   FuDuJiPrefab: {fileID: 2645750948149765706, guid: 536a5c11c0e5d1044a63f9d81b00aff7, type: 3}

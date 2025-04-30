@@ -3119,7 +3119,7 @@ MonoBehaviour:
   appearSpeed: 5
   maxScale: 1.1
   yHeight: -1.5
-  upHeight: 0.5
+  upHeight: 0.4
   duration: 0.5
   CoinPrefab: {fileID: 3751406225670305728, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
   FuDuJiPrefab: {fileID: 2645750948149765706, guid: 536a5c11c0e5d1044a63f9d81b00aff7, type: 3}
@@ -3892,6 +3892,7 @@ MonoBehaviour:
   diceConstructionSystem: {fileID: 0}
   gridEffectCS: {fileID: 0}
   gridProbabilityCS: {fileID: 0}
+  gridManager: {fileID: 0}
   gridMap: {fileID: 0}
   effectCalculation: {fileID: 0}
   settleTime: 3
@@ -4972,6 +4973,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!224 &1398048110 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6340855244953168388, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
+  m_PrefabInstance: {fileID: 4398675999873235138}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1422639080
 GameObject:
   m_ObjectHideFlags: 0
@@ -6577,6 +6583,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1910913255}
   m_CullTransparentMesh: 1
+--- !u!1001 &1918895655
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7553895213595306938, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_Name
+      value: GridManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
 --- !u!1 &1950190809
 GameObject:
   m_ObjectHideFlags: 0
@@ -7594,6 +7657,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2007143432}
     m_Modifications:
+    - target: {fileID: 1256754513513832982, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
+      propertyPath: ImgParent
+      value: 
+      objectReference: {fileID: 1398048110}
+    - target: {fileID: 1256754513513832982, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
+      propertyPath: processManager
+      value: 
+      objectReference: {fileID: 957549290}
     - target: {fileID: 1875440068933116602, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
       propertyPath: m_Name
       value: GridGaiLvConstructionPanel
@@ -7710,27 +7781,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3584007016747459173, guid: 8ae5f5fa5f1927745b096f0d4702e43a, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3584007016747459173, guid: 8ae5f5fa5f1927745b096f0d4702e43a, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3584007016747459173, guid: 8ae5f5fa5f1927745b096f0d4702e43a, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3584007016747459173, guid: 8ae5f5fa5f1927745b096f0d4702e43a, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3584007016747459173, guid: 8ae5f5fa5f1927745b096f0d4702e43a, type: 3}
       propertyPath: m_SizeDelta.x
-      value: -63.1812
+      value: 347.7947
       objectReference: {fileID: 0}
     - target: {fileID: 3584007016747459173, guid: 8ae5f5fa5f1927745b096f0d4702e43a, type: 3}
       propertyPath: m_SizeDelta.y
-      value: -101.5655
+      value: 342.6039
       objectReference: {fileID: 0}
     - target: {fileID: 3584007016747459173, guid: 8ae5f5fa5f1927745b096f0d4702e43a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7762,11 +7833,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3584007016747459173, guid: 8ae5f5fa5f1927745b096f0d4702e43a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 16.439453
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3584007016747459173, guid: 8ae5f5fa5f1927745b096f0d4702e43a, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -11
+      value: -7.094
       objectReference: {fileID: 0}
     - target: {fileID: 3584007016747459173, guid: 8ae5f5fa5f1927745b096f0d4702e43a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -7783,10 +7854,6 @@ PrefabInstance:
     - target: {fileID: 4837960294061062708, guid: 8ae5f5fa5f1927745b096f0d4702e43a, type: 3}
       propertyPath: m_Name
       value: GridEffectConstructionPanel
-      objectReference: {fileID: 0}
-    - target: {fileID: 4837960294061062708, guid: 8ae5f5fa5f1927745b096f0d4702e43a, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8359451361713428920, guid: 8ae5f5fa5f1927745b096f0d4702e43a, type: 3}
       propertyPath: processManager
@@ -7816,3 +7883,4 @@ SceneRoots:
   - {fileID: 4179425088804502205}
   - {fileID: 2007143432}
   - {fileID: 293196746}
+  - {fileID: 1918895655}

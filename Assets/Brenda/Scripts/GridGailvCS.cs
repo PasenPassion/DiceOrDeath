@@ -13,7 +13,7 @@ public class GridGailvCS : MonoBehaviour
     GameObject targetToHide;
     GameObject ChooseOne;
     public GameObject Frame;
-    Transform ImgParent;
+    public Transform ImgParent;
     List<GameObject> CreateObj = new List<GameObject>();
     Dictionary<GameObject, GridSO> ObjectToGridMap = new Dictionary<GameObject, GridSO>();
     [SerializeField] private float JianGe;
@@ -24,7 +24,7 @@ public class GridGailvCS : MonoBehaviour
     public TextMeshProUGUI DecreaseCostText;
     void Start()
     {
-        ImgParent = transform.Find("Imgs");
+        processManager = ProcessManager.Instance;
         targetToHide = FindObjectOfType<GridGailvCS>().gameObject;
         spendMoney = clickCount * 3 + 1;
         spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
@@ -32,6 +32,7 @@ public class GridGailvCS : MonoBehaviour
     }
     public void IdentifyNextProcess(ProcessState state)  //在需要概率构筑时调用这个函数
     {
+        Debug.Log(ImgParent.name);
         nextProcessState = state;
         Create();
         Choose();

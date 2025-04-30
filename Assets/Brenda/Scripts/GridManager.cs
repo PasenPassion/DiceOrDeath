@@ -56,6 +56,7 @@ public class GridManager : MonoBehaviour
     }
     public void ResetGridsValue()
     {
+        AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
         AllGrids[1].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
         AllGrids[2].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
         AllGrids[4].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
@@ -66,6 +67,5 @@ public class GridManager : MonoBehaviour
         AllGrids[9].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 100, Debuff.None);
 
         AllActiveGrids.Clear();
-        NeedCreateObj.Clear();
     }
 }
