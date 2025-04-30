@@ -353,7 +353,6 @@ public class DiceManager : MonoBehaviour
 
                 if (isTuto && currentPos.x == 0 && currentPos.y == 0)
                 {
-                    Debug.Log("教学模式第一关61");
                     processManager.ShowDialog(6, 1);
                 }
             }
@@ -370,7 +369,6 @@ public class DiceManager : MonoBehaviour
 
                 if (isTuto && currentPos.x == 0 && currentPos.y == 0)
                 {
-                    Debug.Log("教学模式第一关51");
                     processManager.ShowDialog(5, 1);
                 }
             }
@@ -390,6 +388,9 @@ public class DiceManager : MonoBehaviour
             }
             else if (canPrepare)
             {
+                //新手教程第一步不能往右
+                if (isTuto && currentPos.x == 0 && currentPos.y == 0)
+                    return;
                 //同方向不重复执行
                 if (isPrepared && preDir == Vector2.right)
                     return;
@@ -528,6 +529,7 @@ public class DiceManager : MonoBehaviour
     }
     void MoveAnimation(Vector3 direction)
     {
+        Debug.Log("anim");
         isMoving = true;
         canPrepare = false;
         AudioManager.Instance.PlaySfx("move");
@@ -542,7 +544,7 @@ public class DiceManager : MonoBehaviour
             RollLeft();
         }
         //显示教程中的终点信息
-        if (isTuto && currentPos.x == 9 && currentPos.y == 6)
+        if (isTuto && currentPos.x == 10 && currentPos.y == 7)
         {
             isTuto = false;
             processManager.ShowDialog(16, 1);
@@ -553,12 +555,14 @@ public class DiceManager : MonoBehaviour
             targetPos.y + yOffset, targetPos.z - direction.z * gridSize / 2);
         targetRot = direction == Vector3.right ? new Vector3(0, 0, -90) : direction == Vector3.back ? new Vector3(-90, 0, 0) : Vector3.zero;
 
-
+        DOTween.Kill(DiceRoot);
+        DOTween.Kill(Camera.main.transform);
         var sequence = DOTween.Sequence();
         sequence.Append(DiceRoot.DOPath(new Vector3[] { DiceRoot.position, midPos, targetPos }, moveTime, PathType.CatmullRom))
             .Join(DiceRoot.DORotate(targetRot, moveTime, RotateMode.WorldAxisAdd)).SetEase(moveEase)
             .OnComplete(() =>
             {
+                Debug.Log(11);
                 OnMoveComplete(direction);
             });
         var camTransform = Camera.main.transform;
@@ -569,7 +573,6 @@ public class DiceManager : MonoBehaviour
         {
             canPrepare = true;
         });
-
     }
     void OnMoveComplete(Vector3 direction)
     {

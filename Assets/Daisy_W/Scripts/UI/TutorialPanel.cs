@@ -22,7 +22,7 @@ public class TutorialPanel : MonoBehaviour
 
     Coroutine showTextCoroutine;
     //某些对话需要限制骰子移动
-    public static bool limitDiceMove = true;
+    public static bool limitDiceMove = false;
     private void Start()
     {
         diceManager = FindObjectOfType<DiceManager>();
@@ -63,6 +63,7 @@ public class TutorialPanel : MonoBehaviour
 
     IEnumerator ShowTutorialText(int textIndex)
     {
+        isTextFull = false;
         remainDialogCount--;
         ShowShowHightlightGrid();
         int randomIndex = Random.Range(0, mouseSpriteList.Count);
@@ -93,15 +94,13 @@ public class TutorialPanel : MonoBehaviour
         {
             ClickTuto();
         }
-        if (textIndex < 4 || (textIndex >= 7 && textIndex < 15) && limitDiceMove)
+        if ((textIndex == 0 || textIndex == 7 || textIndex == 16) && limitDiceMove)
         {
             diceManager.canPrepare = false;
         }
         else if ((textIndex == 4 || textIndex == 15) && limitDiceMove)
         {
             diceManager.canPrepare = true;
-            if (textIndex == 15)
-                limitDiceMove = false;
         }
     }
     public void ClickTuto()
@@ -109,6 +108,7 @@ public class TutorialPanel : MonoBehaviour
         if (isTextFull && remainDialogCount == 0)
         {
             ExitTutorialText();
+
         }
         else if (!isTextFull)
         {
@@ -126,7 +126,12 @@ public class TutorialPanel : MonoBehaviour
     void ExitTutorialText()
     {
         gameObject.SetActive(false);
-        isTextFull = false;
+        if (textIndex == 16 && limitDiceMove)
+        {
+            diceManager.canPrepare = true;
+            limitDiceMove = false;
+            Debug.Log("终点移动");
+        }
     }
     void ShowHightlightGrid(string stateName)
     {

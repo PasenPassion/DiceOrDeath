@@ -3149,7 +3149,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 826958082}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15a03637385b1b94bbbba09dc032b302, type: 3}
+  m_Script: {fileID: 11500000, guid: dc24ca86307fb91469d66e886a57c14c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   processManager: {fileID: 0}
@@ -3892,6 +3892,7 @@ MonoBehaviour:
   diceConstructionSystem: {fileID: 0}
   gridEffectCS: {fileID: 0}
   gridProbabilityCS: {fileID: 0}
+  gridManager: {fileID: 0}
   gridMap: {fileID: 0}
   effectCalculation: {fileID: 0}
   settleTime: 3
@@ -7512,6 +7513,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
+--- !u!1001 &5095782088061972682
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7553895213595306938, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_Name
+      value: GridManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
 --- !u!224 &5222059812645350398 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8463186461320762172, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
@@ -7737,6 +7795,7 @@ SceneRoots:
   - {fileID: 830794005}
   - {fileID: 957549289}
   - {fileID: 826958084}
+  - {fileID: 5095782088061972682}
   - {fileID: 679144418}
   - {fileID: 1903762516}
   - {fileID: 312828044}

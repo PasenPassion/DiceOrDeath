@@ -14,7 +14,7 @@ public class EffectCalculation : MonoBehaviour
 {
     ProcessManager processManager;
     DiceManager diceManager;
-    
+
 
     [Tooltip("是否有下一面得分翻倍加成效果")]
     bool have_NextMultiply_Effect = false;
@@ -111,16 +111,18 @@ public class EffectCalculation : MonoBehaviour
             result *= Multiply_Value;
             have_Multiply_Effect = false;
         }
+        //计算日期debuff效果
         result = CalculateDateDebuff(result);
-        //TODO:替换地块debuff变量
-        GridDebuffType gridDebuff = GridDebuffType.None;
+        //计算地块骰子debuff效果
+        var grid = GridManager.AllActiveGrids[gridType];
+        Debuff gridDebuff = grid.gridDebuffType;
         result = CalculateGridDiceDebuff(realPoint, gridDebuff, result);
-        
+
 
         scoreVec.z = result;
         return scoreVec;
     }
-    
+
 
     /// <summary>
     /// 计算单个骰子点数的效果
@@ -134,7 +136,7 @@ public class EffectCalculation : MonoBehaviour
         //先算骰子分数(有的可能对格子分数有影响)
         diceScore = CalculateDiceScore(dice, point);
 
-        
+
         //算格子分数
         gridScore = CalculateGridScore(gridType, point);
 
@@ -201,7 +203,7 @@ public class EffectCalculation : MonoBehaviour
     float CalculateGridScore(GridType gridType, int point)
     {
         float result = 0;
-        var grid = GridEffectCS.AllActiveGrids[gridType];
+        var grid = GridManager.AllActiveGrids[gridType];
 
         int level = grid.level;
         //var effect = grid.effectType;
@@ -343,7 +345,7 @@ public class EffectCalculation : MonoBehaviour
         }
         return result;
     }
-    float CalculateGridDiceDebuff(int point, GridDebuffType gridDebuff, float result)
+    float CalculateGridDiceDebuff(int point, Debuff gridDebuff, float result)
     {
         if (processManager.currentGridDiceDebuff != Debuff.None)
         {
@@ -368,13 +370,13 @@ public class EffectCalculation : MonoBehaviour
                     }
                     break;
                 case Debuff.FuDuJi:
-                    if (gridDebuff == GridDebuffType.FuDuJi)
+                    if (gridDebuff == Debuff.FuDuJi)
                     {
                         result *= 0.9f;
                     }
                     break;
                 case Debuff.YeGongYan:
-                    if (gridDebuff == GridDebuffType.YeGongYan)
+                    if (gridDebuff == Debuff.YeGongYan)
                     {
                         result *= 0.5f;
                     }

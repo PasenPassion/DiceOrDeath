@@ -19,7 +19,6 @@ public class TutorialProcessManager : ProcessManager
         {
             changeState(ProcessState.GenerateMap, ProcessState.GameStart);
         }
-        GridDetail.isTutoFirstShowDetail = true;
         DiceManager.isTuto = true;
         TutorialPanel.limitDiceMove = true;
     }
@@ -30,9 +29,8 @@ public class TutorialProcessManager : ProcessManager
 
         base.ChangeLevel(scene, mode);
 
-        //在start函数前初始化
-        if (isNewGame)
-            GridEffectCS.isXinShouFirstTime = true;
+        if(isNewGame)
+            GridManager.isXinShou = true;
 
         if (isFirstDebuffAppear && currentDateDebuff != Debuff.None)
         {

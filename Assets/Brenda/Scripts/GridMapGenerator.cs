@@ -5,7 +5,7 @@ using DG.Tweening;
 
 public class GridMapGenerator : MonoBehaviour
 {
-    public GridMap gridMap;   //TODO:XinShouGridMap改成了GridMap，process manager里应该也要改
+    public GridMap gridMap;
 
     ProcessManager processManager;
     public GridDetail gridDetail;

@@ -44,6 +44,7 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
     public void IdentifyNextProcess(ProcessState state)
     {
         nextProcessState = state;
+        Display();
     }
     void Create()
     {

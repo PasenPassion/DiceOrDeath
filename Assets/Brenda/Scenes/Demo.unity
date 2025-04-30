@@ -289,8 +289,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  detailPanel: {fileID: 0}
-  detailImage: {fileID: 0}
   parent: {fileID: 0}
   isEnter: 0
 --- !u!1 &78957997
@@ -2336,10 +2334,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29106f877922c8545be4f161d695397e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  processManager: {fileID: 0}
-  gridMapGenerator: {fileID: 0}
-  effectCalculation: {fileID: 0}
-  UIManager: {fileID: 0}
   RemainingMoveSteps: 21
   scoreVec: {x: 0, y: 0, z: 0}
   DiceRoot: {fileID: 2067287251}
@@ -2368,8 +2362,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 19567a2d5281c8e48a9387048cba844b, type: 3}
   - {fileID: 21300000, guid: d94098efa1d78a546bd03109086212e3, type: 3}
   gridSize: 1.2
-  isPrepared: 0
-  preDir: {x: 0, y: 0}
+  canPrepare: 1
   currentRightMoveSteps: 0
   currentLeftMoveSteps: 0
   currentTotalMoveSteps: 0
@@ -3195,7 +3188,7 @@ Camera:
   far clip plane: 1000
   field of view: 45
   orthographic: 0
-  orthographic size: 0.9
+  orthographic size: 1
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -3492,8 +3485,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  detailPanel: {fileID: 0}
-  detailImage: {fileID: 0}
   parent: {fileID: 0}
   isEnter: 0
 --- !u!1 &549598288
@@ -3665,8 +3656,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  detailPanel: {fileID: 0}
-  detailImage: {fileID: 0}
   parent: {fileID: 0}
   isEnter: 0
 --- !u!1 &610468227
@@ -4366,6 +4355,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 10b1c6e28614c9549a019dbda19a3795, type: 3}
   - {fileID: 21300000, guid: c52490fca6ae7eb4089398672bb07515, type: 3}
   diceDescriptionData: {fileID: 4900000, guid: f10a0501660a8b74687515b9560a8c78, type: 3}
+  backgroundImage: {fileID: 242055668}
+  backgroundSprites:
+  - {fileID: 21300000, guid: 4ac4936c546f3d84ba89dc4c07444de7, type: 3}
+  - {fileID: 21300000, guid: 1b52c0e1ca0bd75458a5f859b89542a6, type: 3}
+  - {fileID: 21300000, guid: 1b52c0e1ca0bd75458a5f859b89542a6, type: 3}
 --- !u!4 &679144418
 Transform:
   m_ObjectHideFlags: 0
@@ -4870,8 +4864,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  detailPanel: {fileID: 0}
-  detailImage: {fileID: 0}
   parent: {fileID: 0}
   isEnter: 0
 --- !u!1 &711584348
@@ -5100,6 +5092,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 772779247}
   m_CullTransparentMesh: 1
+--- !u!1001 &780428211
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6072819654523087406, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7553895213595306938, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
+      propertyPath: m_Name
+      value: GridManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ce9cae71d788b8444af0c18884c831ea, type: 3}
 --- !u!1 &782730223
 GameObject:
   m_ObjectHideFlags: 0
@@ -6294,6 +6343,7 @@ MonoBehaviour:
   processState: 1
   TransitionName: PaintSplash
   currentLevel: 0
+  currentLevelInfo: 0
   currentDate: 1
   currentScore: 0
   levelTargetScore: 500
@@ -6304,6 +6354,7 @@ MonoBehaviour:
   diceConstructionSystem: {fileID: 0}
   gridEffectCS: {fileID: 0}
   gridProbabilityCS: {fileID: 0}
+  gridManager: {fileID: 0}
   gridMap: {fileID: 0}
   effectCalculation: {fileID: 0}
   settleTime: 3
@@ -10633,8 +10684,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  detailPanel: {fileID: 0}
-  detailImage: {fileID: 0}
   parent: {fileID: 0}
   isEnter: 0
 --- !u!1 &1866426720
@@ -12028,8 +12077,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94a3d1d4111de1e4297c8c5c76067c90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  detailPanel: {fileID: 0}
-  detailImage: {fileID: 0}
   parent: {fileID: 0}
   isEnter: 0
 --- !u!1 &2029102737
@@ -13516,6 +13563,7 @@ SceneRoots:
   - {fileID: 830794005}
   - {fileID: 957549289}
   - {fileID: 826958084}
+  - {fileID: 780428211}
   - {fileID: 679144418}
   - {fileID: 1903762516}
   - {fileID: 312828044}

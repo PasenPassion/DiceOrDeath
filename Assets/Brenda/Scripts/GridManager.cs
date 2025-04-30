@@ -12,7 +12,7 @@ public class GridManager : MonoBehaviour
     void Start()
     {
         processManager = ProcessManager.Instance;
-        if (processManager.isNewGame)   
+        if (processManager.isNewGame)
         {
             AllGrids.Add(Resources.Load("GridSO/XuTai") as GridSO);
             AllGrids.Add(Resources.Load("GridSO/HolyMother") as GridSO);
@@ -47,7 +47,7 @@ public class GridManager : MonoBehaviour
                 AllActiveGrids.Add(GridType.XuTai, AllGrids[0]);
                 AllActiveGrids.Add(GridType.XueMeng, AllGrids[3]);
             }
-        }   
+        }
         foreach (GridSO gridso in AllGrids) { gridso.N = 2; }
         foreach (var so in AllActiveGrids)
         {
@@ -56,16 +56,6 @@ public class GridManager : MonoBehaviour
     }
     public void ResetGridsValue()
     {
-        if (isXinShou)
-        {
-            AllGrids[0].ResetValue(true, 1, 0.7f, 0, 2, "", 8, 10, Debuff.None);
-            AllGrids[3].ResetValue(true, 1, 0.3f, 0, 2, "", 10, 25, Debuff.None);
-        }
-        else
-        {
-            AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "", 8, 10, Debuff.None);
-            AllGrids[3].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
-        }
         AllGrids[1].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
         AllGrids[2].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
         AllGrids[4].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
@@ -74,5 +64,8 @@ public class GridManager : MonoBehaviour
         AllGrids[7].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 7.5f, Debuff.None);
         AllGrids[8].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 7.5f, Debuff.None);
         AllGrids[9].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 100, Debuff.None);
+
+        AllActiveGrids.Clear();
+        NeedCreateObj.Clear();
     }
 }

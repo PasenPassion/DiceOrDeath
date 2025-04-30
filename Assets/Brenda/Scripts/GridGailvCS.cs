@@ -262,5 +262,5 @@ public class GridGailvCS : MonoBehaviour
         }
         return false; // û�㵽
     }
-    
+
 }

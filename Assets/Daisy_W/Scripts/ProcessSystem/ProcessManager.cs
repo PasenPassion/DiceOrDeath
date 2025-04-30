@@ -92,7 +92,8 @@ public class ProcessManager : MonoBehaviour
     public DiceConstructionSystem diceConstructionSystem;
     public GridEffectCS gridEffectCS;
     public GridGailvCS gridProbabilityCS;
-    public XinShouGridMap gridMap;
+    public GridManager gridManager;
+    public GridMap gridMap;
     public EffectCalculation effectCalculation;
 
     [Tooltip("结算时间")]
@@ -121,7 +122,6 @@ public class ProcessManager : MonoBehaviour
             changeState(ProcessState.GridEffectConstruction, ProcessState.GridProbabilityConstruction);
             //changeState(ProcessState.DiceConstruction, ProcessState.GridEffectConstruction);
         }
-
     }
 
     public void changeState(ProcessState state, ProcessState nextState)
@@ -295,9 +295,7 @@ public class ProcessManager : MonoBehaviour
     //重置静态数据
     void ResetData()
     {
-        GridEffectCS.AllActiveGrids.Clear();
-        GridGailvCS.NeedCreateObj.Clear();
-        gridEffectCS.ResetGridsValue();
+        gridManager.ResetGridsValue();
         DiceManager.DiceSideDatas = new List<DiceSideData>() {
             new DiceSideData() { index = 0, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
             new DiceSideData() { index = 1, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
@@ -309,10 +307,14 @@ public class ProcessManager : MonoBehaviour
     }
     protected virtual void ChangeLevel(Scene scene, LoadSceneMode mode)
     {
+        if (isNewGame)
+            GridManager.isXinShou = false;
+
         //重新赋值管理器
         diceManager = FindObjectOfType<DiceManager>();
         //gridManager = FindObjectOfType<GridManager>();
-        gridMap = FindObjectOfType<XinShouGridMap>();
+        gridManager = FindObjectOfType<GridManager>();
+        gridMap = FindObjectOfType<GridMap>();
         effectCalculation = FindObjectOfType<EffectCalculation>();
         UIManager = FindObjectOfType<GameSceneUI>();
         UIManager.processManager = this;
@@ -342,11 +344,11 @@ public class ProcessManager : MonoBehaviour
         {
             UIManager.ChangeBG(0);
         }
-        else if(currentLevelInfo==levelInfo.Hard)
+        else if (currentLevelInfo == levelInfo.Hard)
         {
             UIManager.ChangeBG(1);
         }
-        else if(currentLevelInfo==levelInfo.Boss)
+        else if (currentLevelInfo == levelInfo.Boss)
         {
             UIManager.ChangeBG(2);
         }
@@ -444,7 +446,7 @@ public class ProcessManager : MonoBehaviour
     }
     private void OnApplicationQuit()
     {
-        gridEffectCS.ResetGridsValue();
+        gridManager.ResetGridsValue();
     }
     /// <summary>
     /// 显示对话
