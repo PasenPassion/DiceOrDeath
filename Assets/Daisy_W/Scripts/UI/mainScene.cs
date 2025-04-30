@@ -7,8 +7,10 @@ using UnityEngine.UI;
 
 public class mainScene : MonoBehaviour
 {
+    public GameObject TutoWindow;
     public string TransitionName;
-    public string changeSceneName;
+    public string gameSceneName;
+    public string TutoSceneName;
     Button[] buttons;
     Vector3 originalScale;
     public float bigMultiple;
@@ -21,7 +23,15 @@ public class mainScene : MonoBehaviour
     public void StartGame()
     {
         AudioManager.Instance.PlaySfx("click");
-        TransitionManager.Instance.LoadScene(changeSceneName, TransitionName, 0f);
+        TutoWindow.SetActive(true);
+    }
+    public void EnterGame(bool isTuto)
+    {
+        AudioManager.Instance.PlaySfx("click");
+        if (isTuto)
+            TransitionManager.Instance.LoadScene(TutoSceneName, TransitionName, 0f);
+        else
+            TransitionManager.Instance.LoadScene(gameSceneName, TransitionName, 0f);
     }
     public void EnterNewButton(int index)
     {
@@ -41,5 +51,9 @@ public class mainScene : MonoBehaviour
         {
             button.transform.DOScale(originalScale, 0.5f);
         }
+    }
+    public void ExitGame()
+    {
+        Application.Quit();
     }
 }

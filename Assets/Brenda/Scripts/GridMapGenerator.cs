@@ -171,7 +171,6 @@ public class GridMapGenerator : MonoBehaviour
             GameObject coin = Instantiate(CoinPrefab, coinPosition, coinRotation, parentTile.transform);
             //coin.GetComponent<SpriteRenderer>().sortingOrder = 10 * pos.x + pos.y + 100;
             coin.name = "YiShu";
-            Debug.Log("selectedPositions"+pos);
         }
     }
 
@@ -187,17 +186,14 @@ public class GridMapGenerator : MonoBehaviour
 
     public void CheckAndCollectCoin(Vector2Int pos)
     {
-        Debug.Log("jinru" + pos);
         if (selectedPositions.Contains(pos))
         {
-            Debug.Log("baohan");
             GameObject tile;
             if (tileInstances.TryGetValue(pos, out tile))
             {
                 Transform coin = tile.transform.Find("YiShu");
                 if (coin != null)
                 {
-                    Debug.Log("find");
                     processManager.ChangeCoinsNumber(1);
                     selectedPositions.Remove(pos);
                     Destroy(coin.gameObject);

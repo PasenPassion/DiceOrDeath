@@ -10,9 +10,9 @@ public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 {
     DiceManager diceManager;
     DiceConstructionSystem diceConstructionSystem;
-    public GameObject detailPanel;
-    public Image detailImage;
-    TextMeshProUGUI detailText;
+    //public GameObject detailPanel;
+    //public Image detailImage;
+    //TextMeshProUGUI detailText;
     
 
     //UI与非UI物体的区分
@@ -30,7 +30,7 @@ public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         diceConstructionSystem = FindObjectOfType<DiceConstructionSystem>();
         if (rectTransform == null)
         {
-            detailText = detailImage.GetComponentInChildren<TextMeshProUGUI>();
+            //detailText = detailImage.GetComponentInChildren<TextMeshProUGUI>();
         }
         else
         {
@@ -38,47 +38,47 @@ public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
             parent = transform.parent.GetComponent<ShowDiceUI_Info>();
         }
     }
-    void UpdateText()
-    {
-        //获取该骰子面的信息
-        var dice = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>();
-        var points = dice.Points;
-        DiceMaterial material = dice.Material;
-        Seal seal = dice.Seal;
-        DiceEffect effect;
+    //void UpdateText()
+    //{
+    //    //获取该骰子面的信息
+    //    var dice = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>();
+    //    var points = dice.Points;
+    //    DiceMaterial material = dice.Material;
+    //    Seal seal = dice.Seal;
+    //    DiceEffect effect;
 
-        string str = "点数:";
-        for (int i = 0; i < points.Count; i++)
-        {
-            if (i == 0)
-                str += points[i].ToString();
-            else
-                str += "." + points[i].ToString();
-        }
-        str += '\n';
+    //    string str = "点数:";
+    //    for (int i = 0; i < points.Count; i++)
+    //    {
+    //        if (i == 0)
+    //            str += points[i].ToString();
+    //        else
+    //            str += "." + points[i].ToString();
+    //    }
+    //    str += '\n';
 
-        if (material != DiceMaterial.None)
-        {
-            effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), material.ToString());
-            str += GameSceneUI.diceEffectDescription[effect];
-        }
-        else
-        {
-            str += "无材质";
-        }
-        str += '\n';
+    //    if (material != DiceMaterial.None)
+    //    {
+    //        effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), material.ToString());
+    //        str += GameSceneUI.diceEffectDescription[effect];
+    //    }
+    //    else
+    //    {
+    //        str += "无材质";
+    //    }
+    //    str += '\n';
 
-        if (seal != Seal.None)
-        {
-            effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), seal.ToString());
-            str += GameSceneUI.diceEffectDescription[effect];
-        }
-        else
-        {
-            str += "无印章";
-        }
-        detailText.text = str;
-    }
+    //    if (seal != Seal.None)
+    //    {
+    //        effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), seal.ToString());
+    //        str += GameSceneUI.diceEffectDescription[effect];
+    //    }
+    //    else
+    //    {
+    //        str += "无印章";
+    //    }
+    //    detailText.text = str;
+    //}
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (rectTransform == null)
@@ -97,7 +97,9 @@ public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     public void OnPointerExit(PointerEventData eventData)
     {
         if (rectTransform == null)
-            detailImage.gameObject.SetActive(false);
+        {
+            //detailImage.gameObject.SetActive(false);
+        }
         else
         {
             isEnter = false;

@@ -33,10 +33,12 @@ public enum MoveMode
 public class DiceManager : MonoBehaviour
 {
     #region 变量
-    public ProcessManager processManager;
-    public GridMapGenerator gridMapGenerator;
-    public EffectCalculation effectCalculation;
-    public GameSceneUI UIManager;
+    ProcessManager processManager;
+    GridMapGenerator gridMapGenerator;
+    EffectCalculation effectCalculation;
+    GameSceneUI UIManager;
+    [Tooltip("是否是教学模式第一关")]
+    public static bool isTuto = false;
     GridDetail gridDetail;
     [Header("剩余可移动步数")]
     public int RemainingMoveSteps = 21;
@@ -71,8 +73,9 @@ public class DiceManager : MonoBehaviour
     Vector2Int dicePos = new Vector2Int(0, 0);
     public float gridSize = 1.2f;
     [Header("坐标和移动相关属性")]
-    public bool isPrepared = false;
-    public Vector2 preDir = Vector2.zero;
+    bool canPrepare = true;
+    bool isPrepared = false;
+    Vector2 preDir = Vector2.zero;
     Vector2Int lastPreparedPos = new Vector2Int(0, 0);
     [Tooltip("当前右移步数")]
     public int currentRightMoveSteps = 0;
@@ -292,31 +295,52 @@ public class DiceManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.A) && !isRolling)
         {
-            if (isPrepared && preDir == Vector2.left)
+            if (isPrepared && preDir == Vector2.left && !isMoving)
             {
                 isPrepared = false;
                 preDir = Vector2.zero;
                 CurrentInputType = InputType.LeftMove;
+
+                if (isTuto && currentPos.x == 0 && currentPos.y == 0)
+                {
+                    processManager.ShowDialog(6, 1);
+                }
             }
-            else
+            else if (canPrepare)
             {
+                //同方向不重复执行
+                if (isPrepared && preDir == Vector2.left)
+                    return;
                 if (preDir == Vector2.right)
                     gridMapGenerator.GridDown(lastPreparedPos);
                 isPrepared = true;
                 preDir = Vector2.left;
                 CurrentInputType = InputType.LeftPrepare;
+
+                if (isTuto && currentPos.x == 0 && currentPos.y == 0)
+                {
+                    processManager.ShowDialog(5, 1);
+                }
             }
         }
         else if (Input.GetKeyDown(KeyCode.D) && !isRolling)
         {
-            if (isPrepared && preDir == Vector2.right)
+            if (isPrepared && preDir == Vector2.right && !isMoving)
             {
                 isPrepared = false;
                 preDir = Vector2.zero;
                 CurrentInputType = InputType.RightMove;
+
+                if (isTuto && currentPos.x == 1 && currentPos.y == 0)
+                {
+                    processManager.ShowDialog(7, 3);
+                }
             }
-            else
+            else if (canPrepare)
             {
+                //同方向不重复执行
+                if (isPrepared && preDir == Vector2.right)
+                    return;
                 if (preDir == Vector2.left)
                     gridMapGenerator.GridDown(lastPreparedPos);
                 isPrepared = true;
@@ -332,7 +356,7 @@ public class DiceManager : MonoBehaviour
         {
             CurrentInputType = InputType.DontDisplayDiceBack;
         }
-        else if (Input.GetKeyDown(KeyCode.W))
+        else if (Input.GetKeyDown(KeyCode.W) && !isMoving)
         {
             CurrentInputType = InputType.RollDice;
         }
@@ -525,7 +549,7 @@ public class DiceManager : MonoBehaviour
     void MoveAnimation(Vector3 direction)
     {
         isMoving = true;
-
+        canPrepare = false;
         AudioManager.Instance.PlaySfx("move");
 
         //更新数据
@@ -545,9 +569,9 @@ public class DiceManager : MonoBehaviour
 
 
         var sequence = DOTween.Sequence();
-        sequence.Append(DiceRoot.DOPath(new Vector3[] { DiceRoot.position, midPos, targetPos }, moveTime, PathType.CatmullRom)).
-            Join(DiceRoot.DORotate(targetRot, moveTime, RotateMode.WorldAxisAdd)).SetEase(moveEase).
-            OnComplete(() =>
+        sequence.Append(DiceRoot.DOPath(new Vector3[] { DiceRoot.position, midPos, targetPos }, moveTime, PathType.CatmullRom))
+            .Join(DiceRoot.DORotate(targetRot, moveTime, RotateMode.WorldAxisAdd)).SetEase(moveEase)
+            .OnComplete(() =>
             {
                 OnMoveComplete(direction);
             });
@@ -555,15 +579,23 @@ public class DiceManager : MonoBehaviour
         Vector3 camTargetPos = new Vector3(camTransform.position.x + direction.x * xCameraMove,
             camTransform.position.y, camTransform.position.z + direction.z * zCameraMove);
         sequence.Join(camTransform.DOMove(camTargetPos, moveTime)).SetEase(Ease.OutBounce);
+        sequence.InsertCallback(moveTime * 0.95f, () =>
+        {
+            canPrepare = true;
+        });
 
     }
     void OnMoveComplete(Vector3 direction)
     {
+        if(isTuto&&currentPos.x==8&&currentPos.y==5)
+        {
+            isTuto = false;
+            processManager.ShowDialog(16, 1);
+        }
         isMoving = false;
         RemainingMoveSteps--;
         //拾取金币
         gridMapGenerator.CheckAndCollectCoin(currentPos);
-
         //分数更新
         float result = scoreVec.z;
         processManager.currentScore += result;
