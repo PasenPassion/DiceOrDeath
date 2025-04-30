@@ -73,7 +73,7 @@ public class DiceManager : MonoBehaviour
     Vector2Int dicePos = new Vector2Int(0, 0);
     public float gridSize = 1.2f;
     [Header("坐标和移动相关属性")]
-    bool canPrepare = true;
+    public bool canPrepare = true;
     bool isPrepared = false;
     Vector2 preDir = Vector2.zero;
     Vector2Int lastPreparedPos = new Vector2Int(0, 0);
@@ -113,30 +113,6 @@ public class DiceManager : MonoBehaviour
         CurrentInputType = InputType.None;
         InitDiceSides();
     }
-    void Start()
-    {
-        processManager = ProcessManager.Instance;
-        gridMapGenerator = FindObjectOfType<GridMapGenerator>();
-        effectCalculation = FindObjectOfType<EffectCalculation>();
-        UIManager = FindObjectOfType<GameSceneUI>();
-        gridDetail = FindObjectOfType<GridDetail>();
-
-        DiceRoot.gameObject.SetActive(false);
-        targetPos = DiceRoot.transform.position;
-    }
-    public void GameStart()
-    {
-        DiceRoot.gameObject.SetActive(true);
-        //更换骰子面显示和数据
-        for (int i = 0; i < DiceRoot.childCount; i++)
-        {
-            var child = DiceRoot.GetChild(i);
-            UpdateDiceSideSprites(child);
-            //SaveDiceData(child, i);
-        }
-        ApplyRandomRotation();
-        gridDetail.ChangeFrame(new Vector2Int(1, 0), new Vector2Int(0, 1));
-    }
     /// <summary>
     /// 初始化各个骰子面的脚本数据
     /// </summary>
@@ -149,33 +125,6 @@ public class DiceManager : MonoBehaviour
             var sideData = DiceSideDatas[i];
             var side = GetSideType(child);
             child.GetComponent<DiceBase>().Initialize(this, side, sideData.index, sideData.points, sideData.addMode, sideData.material, sideData.seal);
-        }
-    }
-    void UpdateDiceSides()
-    {
-        //更新字典和各面脚本信息
-        for (int i = 0; i < DiceRoot.childCount; i++)
-        {
-            //该面的游戏物体
-            var child = DiceRoot.GetChild(i);
-            //该面是哪个面
-            var side = GetSideType(child);
-            //更新字典
-            if (!diceSides.ContainsKey(side))
-                diceSides.Add(side, child);
-            else
-                diceSides[side] = child;
-            child.GetComponent<DiceBase>().CurrentSide = side;
-        }
-        UpdateRightDice();
-    }
-    void UpdateRightDice()
-    {
-        //更新右侧骰子
-        var dices = RightDiceRoot.GetComponentsInChildren<RightDice>();
-        foreach (var dice in dices)
-        {
-            dice.UpdateSprite();
         }
     }
     DiceSide GetSideType(Transform currentSide)
@@ -205,6 +154,62 @@ public class DiceManager : MonoBehaviour
         else
         {
             return DiceSide.Bottom;
+        }
+    }
+    void Start()
+    {
+        processManager = ProcessManager.Instance;
+        gridMapGenerator = FindObjectOfType<GridMapGenerator>();
+        effectCalculation = FindObjectOfType<EffectCalculation>();
+        UIManager = FindObjectOfType<GameSceneUI>();
+        gridDetail = FindObjectOfType<GridDetail>();
+
+        DiceRoot.gameObject.SetActive(false);
+        targetPos = DiceRoot.transform.position;
+    }
+    public void GameStart()
+    {
+        DiceRoot.gameObject.SetActive(true);
+        //更换骰子面显示和数据
+        for (int i = 0; i < DiceRoot.childCount; i++)
+        {
+            var child = DiceRoot.GetChild(i);
+            UpdateDiceSideSprites(child);
+            //SaveDiceData(child, i);
+        }
+        ApplyRandomRotation();
+        gridDetail.ChangeFrame(new Vector2Int(1, 0), new Vector2Int(0, 1));
+    }
+
+    #region 更新图片和数据
+    /// <summary>
+    /// 游戏开始后，首次旋转结束更新骰子信息
+    /// </summary>
+    void UpdateDiceSidesData()
+    {
+        //更新字典和各面脚本信息
+        for (int i = 0; i < DiceRoot.childCount; i++)
+        {
+            //该面的游戏物体
+            var child = DiceRoot.GetChild(i);
+            //该面是哪个面
+            var side = GetSideType(child);
+            //更新字典
+            if (!diceSides.ContainsKey(side))
+                diceSides.Add(side, child);
+            else
+                diceSides[side] = child;
+            child.GetComponent<DiceBase>().CurrentSide = side;
+        }
+        UpdateRightDice();
+    }
+    void UpdateRightDice()
+    {
+        //更新右侧骰子
+        var dices = RightDiceRoot.GetComponentsInChildren<RightDice>();
+        foreach (var dice in dices)
+        {
+            dice.UpdateSprite();
         }
     }
     void UpdateDiceSideSprites(Transform side)
@@ -250,47 +255,92 @@ public class DiceManager : MonoBehaviour
             side.GetChild(3).gameObject.SetActive(false);
         }
     }
-    void ApplyRandomRotation()
+    /// <summary>
+    /// 构筑添加效果
+    /// </summary>
+    /// <param name="diceSideIndex"></param>
+    /// <param name="effect"></param>
+    public void AddEffect(int diceSideIndex, DiceEffect effect)
     {
-        isRolling = true;
-        //旋转次数
-        int rollCount = Random.Range(minRolls, maxRolls + 1);
-        int fastRollCount = rollCount - 3;
-        Sequence sequence = DOTween.Sequence();
-        Vector3 accumulateRot = Vector3.zero;
-        for (int i = 0; i < fastRollCount; i++)
+        //读取该索引（子物体序号）对应的骰子面
+        var diceSide = DiceRoot.GetChild(diceSideIndex);
+        var diceSideScript = diceSide.GetComponent<DiceBase>();
+        //添加效果
+        switch (effect)
         {
-            //随机旋转角度
-            float rotateParam = Random.value;
-            Vector3 rot = rotateParam < 0.3f ? new Vector3(90, 0, 0) : rotateParam < 0.6f ? new Vector3(0, 90, 0) : new Vector3(0, 0, 90);
-            accumulateRot += rot;
-            sequence.Append(DiceRoot.DORotate(rot, initialRollTime, RotateMode.LocalAxisAdd)).SetEase(Ease.Linear).SetRelative();
+            case DiceEffect.ChangePoint1:
+                diceSideScript.Points[0] = 1;
+                break;
+            case DiceEffect.ChangePoint2:
+                diceSideScript.Points[0] = 2;
+                break;
+            case DiceEffect.ChangePoint3:
+                diceSideScript.Points[0] = 3;
+                break;
+            case DiceEffect.ChangePoint4:
+                diceSideScript.Points[0] = 4;
+                break;
+            case DiceEffect.Coexist1:
+                diceSideScript.AddMode = PointAddMode.Coexist;
+                diceSideScript.AddPoint(1);
+                break;
+            case DiceEffect.Coexist2:
+                diceSideScript.AddMode = PointAddMode.Coexist;
+                diceSideScript.AddPoint(2);
+                break;
+            case DiceEffect.Coexist3:
+                diceSideScript.AddMode = PointAddMode.Coexist;
+                diceSideScript.AddPoint(3);
+                break;
+            case DiceEffect.Coexist4:
+                diceSideScript.AddMode = PointAddMode.Coexist;
+                diceSideScript.AddPoint(4);
+                break;
+            case DiceEffect.ScoreMultiply2:
+                diceSideScript.Material = DiceMaterial.ScoreMultiply2;
+                break;
+            case DiceEffect.PointAdd2:
+                diceSideScript.Material = DiceMaterial.PointAdd2;
+                break;
+            case DiceEffect.GridAdd40:
+                diceSideScript.Material = DiceMaterial.GridAdd40;
+                break;
+            case DiceEffect.CoinAdd2:
+                diceSideScript.Seal = Seal.CoinAdd2;
+                break;
+            case DiceEffect.NextMultiply3:
+                diceSideScript.Seal = Seal.NextMultiply3;
+                break;
+            default:
+                break;
         }
-
-        float slowDownTime = initialRollTime;
-        for (int i = 0; i < 5; i++)
-        {
-            //计算当前旋转时间
-            slowDownTime *= 2f;
-            //随机旋转角度
-            float rotateParam = Random.value;
-            Vector3 rot = rotateParam < 0.3f ? new Vector3(90, 0, 0) : rotateParam < 0.6f ? new Vector3(0, 90, 0) : new Vector3(0, 0, 90);
-            sequence.Append(DiceRoot.DORotate(rot, slowDownTime, RotateMode.LocalAxisAdd)).SetEase(rollEase).SetRelative();
-        }
-        sequence.OnComplete(() =>
-        {
-            isRolling = false;
-            currentRandomRotateTimes++;
-            UpdateDiceSides();
-            if (isPrepared)
-            {
-                if (preDir == Vector2.left)
-                    calculateScore(Vector3.back);
-                else if (preDir == Vector2.right)
-                    calculateScore(Vector3.right);
-            }
-        });
+        SaveDiceData(diceSide, diceSideIndex);
     }
+    /// <summary>
+    /// 保存骰子数据
+    /// </summary>
+    /// <param name="child">物体Transform</param>
+    /// <param name="index">子物体序号</param>
+    void SaveDiceData(Transform child, int index)
+    {
+        var side = child.GetComponent<DiceBase>();
+        DiceSideDatas[index].points = side.Points;
+        DiceSideDatas[index].addMode = side.AddMode;
+        DiceSideDatas[index].material = side.Material;
+        DiceSideDatas[index].seal = side.Seal;
+    }
+    /// <summary>
+    /// 每次移动结束调用该函数更新骰子面图层顺序
+    /// </summary>
+    void SetLayer()
+    {
+        foreach (Transform side in DiceRoot)
+        {
+            side.GetComponent<SortingGroup>().sortingOrder = currentPos.x * 10 + currentPos.y + 100;
+        }
+    }
+    #endregion
+
     void CheckInput()
     {
         if (Input.GetKeyDown(KeyCode.A) && !isRolling)
@@ -303,6 +353,7 @@ public class DiceManager : MonoBehaviour
 
                 if (isTuto && currentPos.x == 0 && currentPos.y == 0)
                 {
+                    Debug.Log("教学模式第一关61");
                     processManager.ShowDialog(6, 1);
                 }
             }
@@ -319,6 +370,7 @@ public class DiceManager : MonoBehaviour
 
                 if (isTuto && currentPos.x == 0 && currentPos.y == 0)
                 {
+                    Debug.Log("教学模式第一关51");
                     processManager.ShowDialog(5, 1);
                 }
             }
@@ -411,80 +463,8 @@ public class DiceManager : MonoBehaviour
 
         }
     }
-    /// <summary>
-    /// 构筑添加效果
-    /// </summary>
-    /// <param name="diceSideIndex"></param>
-    /// <param name="effect"></param>
-    public void AddEffect(int diceSideIndex, DiceEffect effect)
-    {
-        //读取该索引（子物体序号）对应的骰子面
-        var diceSide = DiceRoot.GetChild(diceSideIndex);
-        var diceSideScript = diceSide.GetComponent<DiceBase>();
-        //添加效果
-        switch (effect)
-        {
-            case DiceEffect.ChangePoint1:
-                diceSideScript.Points[0] = 1;
-                break;
-            case DiceEffect.ChangePoint2:
-                diceSideScript.Points[0] = 2;
-                break;
-            case DiceEffect.ChangePoint3:
-                diceSideScript.Points[0] = 3;
-                break;
-            case DiceEffect.ChangePoint4:
-                diceSideScript.Points[0] = 4;
-                break;
-            case DiceEffect.Coexist1:
-                diceSideScript.AddMode = PointAddMode.Coexist;
-                diceSideScript.AddPoint(1);
-                break;
-            case DiceEffect.Coexist2:
-                diceSideScript.AddMode = PointAddMode.Coexist;
-                diceSideScript.AddPoint(2);
-                break;
-            case DiceEffect.Coexist3:
-                diceSideScript.AddMode = PointAddMode.Coexist;
-                diceSideScript.AddPoint(3);
-                break;
-            case DiceEffect.Coexist4:
-                diceSideScript.AddMode = PointAddMode.Coexist;
-                diceSideScript.AddPoint(4);
-                break;
-            case DiceEffect.ScoreMultiply2:
-                diceSideScript.Material = DiceMaterial.ScoreMultiply2;
-                break;
-            case DiceEffect.PointAdd2:
-                diceSideScript.Material = DiceMaterial.PointAdd2;
-                break;
-            case DiceEffect.GridAdd40:
-                diceSideScript.Material = DiceMaterial.GridAdd40;
-                break;
-            case DiceEffect.CoinAdd2:
-                diceSideScript.Seal = Seal.CoinAdd2;
-                break;
-            case DiceEffect.NextMultiply3:
-                diceSideScript.Seal = Seal.NextMultiply3;
-                break;
-            default:
-                break;
-        }
-        SaveDiceData(diceSide, diceSideIndex);
-    }
-    /// <summary>
-    /// 保存骰子数据
-    /// </summary>
-    /// <param name="child">物体Transform</param>
-    /// <param name="index">子物体序号</param>
-    void SaveDiceData(Transform child, int index)
-    {
-        var side = child.GetComponent<DiceBase>();
-        DiceSideDatas[index].points = side.Points;
-        DiceSideDatas[index].addMode = side.AddMode;
-        DiceSideDatas[index].material = side.Material;
-        DiceSideDatas[index].seal = side.Seal;
-    }
+
+    #region 移动相关函数
     void PrepareMove(Vector3 direction)
     {
         Vector2Int targetPos = new Vector2Int(currentPos.x - (int)direction.z, currentPos.y + (int)direction.x);
@@ -561,6 +541,12 @@ public class DiceManager : MonoBehaviour
         {
             RollLeft();
         }
+        //显示教程中的终点信息
+        if (isTuto && currentPos.x == 9 && currentPos.y == 6)
+        {
+            isTuto = false;
+            processManager.ShowDialog(16, 1);
+        }
         //计算目标位置和旋转
         targetPos += direction * gridSize;
         Vector3 midPos = new Vector3(targetPos.x - direction.x * gridSize / 2,
@@ -587,11 +573,6 @@ public class DiceManager : MonoBehaviour
     }
     void OnMoveComplete(Vector3 direction)
     {
-        if(isTuto&&currentPos.x==8&&currentPos.y==5)
-        {
-            isTuto = false;
-            processManager.ShowDialog(16, 1);
-        }
         isMoving = false;
         RemainingMoveSteps--;
         //拾取金币
@@ -669,13 +650,48 @@ public class DiceManager : MonoBehaviour
         currentPos.x++;
         SetLayer();
     }
+    #endregion
 
-    void SetLayer()
+    void ApplyRandomRotation()
     {
-        foreach (Transform side in DiceRoot)
+        isRolling = true;
+        //旋转次数
+        int rollCount = Random.Range(minRolls, maxRolls + 1);
+        int fastRollCount = rollCount - 3;
+        Sequence sequence = DOTween.Sequence();
+        Vector3 accumulateRot = Vector3.zero;
+        for (int i = 0; i < fastRollCount; i++)
         {
-            side.GetComponent<SortingGroup>().sortingOrder = currentPos.x * 10 + currentPos.y + 100;
+            //随机旋转角度
+            float rotateParam = Random.value;
+            Vector3 rot = rotateParam < 0.3f ? new Vector3(90, 0, 0) : rotateParam < 0.6f ? new Vector3(0, 90, 0) : new Vector3(0, 0, 90);
+            accumulateRot += rot;
+            sequence.Append(DiceRoot.DORotate(rot, initialRollTime, RotateMode.LocalAxisAdd)).SetEase(Ease.Linear).SetRelative();
         }
+
+        float slowDownTime = initialRollTime;
+        for (int i = 0; i < 5; i++)
+        {
+            //计算当前旋转时间
+            slowDownTime *= 2f;
+            //随机旋转角度
+            float rotateParam = Random.value;
+            Vector3 rot = rotateParam < 0.3f ? new Vector3(90, 0, 0) : rotateParam < 0.6f ? new Vector3(0, 90, 0) : new Vector3(0, 0, 90);
+            sequence.Append(DiceRoot.DORotate(rot, slowDownTime, RotateMode.LocalAxisAdd)).SetEase(rollEase).SetRelative();
+        }
+        sequence.OnComplete(() =>
+        {
+            isRolling = false;
+            currentRandomRotateTimes++;
+            UpdateDiceSidesData();
+            if (isPrepared)
+            {
+                if (preDir == Vector2.left)
+                    calculateScore(Vector3.back);
+                else if (preDir == Vector2.right)
+                    calculateScore(Vector3.right);
+            }
+        });
     }
     void DisplayDiceBackOrNot(bool isDisplay)
     {
@@ -708,4 +724,3 @@ public class DiceManager : MonoBehaviour
         }
     }
 }
-

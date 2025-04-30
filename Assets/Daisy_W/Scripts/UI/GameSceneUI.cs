@@ -77,6 +77,9 @@ public class GameSceneUI : MonoBehaviour
     public TextAsset diceDescriptionData;
     public static Dictionary<DiceEffect, string> diceEffectDescription = new();
 
+    [Header("±³¾°Í¼Æ¬")]
+    public Image backgroundImage;
+    public Sprite[] backgroundSprites;
 
     void Start()
     {
@@ -86,7 +89,7 @@ public class GameSceneUI : MonoBehaviour
         //¶ÁÈ¡Ð§¹ûÃèÊöÎÄ±¾£¬´æÈë×Öµä
         LoadEffectData();
     }
-   
+
     void LoadEffectData()
     {
         if (diceEffectDescription.Count == 0)
@@ -173,8 +176,8 @@ public class GameSceneUI : MonoBehaviour
         //Color color = addColor;
         //color.a = 0;
         sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
-               /* .Join(addText.transform.DOScale(1f, 0.2f))
-                .Join(addText.DOColor(color, 0.3f))*/;
+                 /* .Join(addText.transform.DOScale(1f, 0.2f))
+                  .Join(addText.DOColor(color, 0.3f))*/;
         sequence.Append(totalText.transform.DOScale(1f, 0.2f));
         sequence.OnComplete(() =>
         {
@@ -265,5 +268,9 @@ public class GameSceneUI : MonoBehaviour
     public void ChangeDate()
     {
         dateText.text = "<sprite=" + (processManager.currentDate - 1) + ">";
+    }
+    public void ChangeBG(int index)
+    {
+        backgroundImage.sprite = backgroundSprites[index];
     }
 }

@@ -1351,6 +1351,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 19567a2d5281c8e48a9387048cba844b, type: 3}
   - {fileID: 21300000, guid: d94098efa1d78a546bd03109086212e3, type: 3}
   gridSize: 1.2
+  canPrepare: 1
   currentRightMoveSteps: 0
   currentLeftMoveSteps: 0
   currentTotalMoveSteps: 0
@@ -2644,6 +2645,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 10b1c6e28614c9549a019dbda19a3795, type: 3}
   - {fileID: 21300000, guid: c52490fca6ae7eb4089398672bb07515, type: 3}
   diceDescriptionData: {fileID: 4900000, guid: f10a0501660a8b74687515b9560a8c78, type: 3}
+  backgroundImage: {fileID: 242055668}
+  backgroundSprites:
+  - {fileID: 21300000, guid: 4ac4936c546f3d84ba89dc4c07444de7, type: 3}
+  - {fileID: 21300000, guid: 1b52c0e1ca0bd75458a5f859b89542a6, type: 3}
+  - {fileID: 21300000, guid: 1b52c0e1ca0bd75458a5f859b89542a6, type: 3}
 --- !u!4 &679144418
 Transform:
   m_ObjectHideFlags: 0
@@ -3875,6 +3881,7 @@ MonoBehaviour:
   processState: 1
   TransitionName: PaintSplash
   currentLevel: 0
+  currentLevelInfo: 0
   currentDate: 1
   currentScore: 0
   levelTargetScore: 500
@@ -7630,6 +7637,10 @@ PrefabInstance:
     - target: {fileID: 2396999610866463160, guid: e6d5f1ba0e1402344ac4392bf17ea1f6, type: 3}
       propertyPath: m_Name
       value: Tutorial
+      objectReference: {fileID: 0}
+    - target: {fileID: 3806903260880404418, guid: e6d5f1ba0e1402344ac4392bf17ea1f6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5935177569118618902, guid: e6d5f1ba0e1402344ac4392bf17ea1f6, type: 3}
       propertyPath: m_Pivot.x

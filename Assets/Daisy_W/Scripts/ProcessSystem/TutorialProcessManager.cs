@@ -21,6 +21,7 @@ public class TutorialProcessManager : ProcessManager
         }
         GridDetail.isTutoFirstShowDetail = true;
         DiceManager.isTuto = true;
+        TutorialPanel.limitDiceMove = true;
     }
     protected override void ChangeLevel(Scene scene, LoadSceneMode mode)
     {
@@ -71,7 +72,7 @@ public class TutorialProcessManager : ProcessManager
     {
         if (isFirstDiceEffect)
         {
-            ShowDialog(24, 2);
+            ShowDialog(23, 2);
             isFirstDiceEffect = false;
         }
         base.DisplayDiceConstructionWindow(nextState);
@@ -86,6 +87,6 @@ public class TutorialProcessManager : ProcessManager
     {
         //if (index >= dialogIndex)
         tutorialPanel.DisplayTutorialText(index, dialogCount);
-        dialogIndex = index + dialogCount;
+        dialogIndex = index + dialogCount - 1;
     }
 }

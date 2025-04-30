@@ -6,6 +6,8 @@ using UnityEngine.UI;
 
 public class TutorialPanel : MonoBehaviour
 {
+    DiceManager diceManager;
+    TutorialProcessManager tutorialProcessManager;
     [Header("教程")]
     public Animator hightlightGridAnim;
     public TextAsset TutoTextData;
@@ -19,8 +21,16 @@ public class TutorialPanel : MonoBehaviour
     public List<Sprite> mouseSpriteList;
 
     Coroutine showTextCoroutine;
+    //某些对话需要限制骰子移动
+    public static bool limitDiceMove = true;
     private void Start()
     {
+        diceManager = FindObjectOfType<DiceManager>();
+        tutorialProcessManager = FindObjectOfType<TutorialProcessManager>();
+        if (tutorialProcessManager.dialogIndex == 24)
+        {
+            Destroy(gameObject);
+        }
         LoadTutorialData();
 
     }
@@ -45,12 +55,15 @@ public class TutorialPanel : MonoBehaviour
         this.remainDialogCount = remainDialogCount;
 
         if (showTextCoroutine != null)
+        {
             StopCoroutine(showTextCoroutine);
-        StartCoroutine(ShowTutorialText(textIndex));
+        }
+        showTextCoroutine = StartCoroutine(ShowTutorialText(textIndex));
     }
 
     IEnumerator ShowTutorialText(int textIndex)
     {
+        remainDialogCount--;
         ShowShowHightlightGrid();
         int randomIndex = Random.Range(0, mouseSpriteList.Count);
         mouse.sprite = mouseSpriteList[randomIndex];
@@ -73,7 +86,23 @@ public class TutorialPanel : MonoBehaviour
             }
         }
         isTextFull = true;
-        remainDialogCount--;
+    }
+    private void Update()
+    {
+        if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space))
+        {
+            ClickTuto();
+        }
+        if (textIndex < 4 || (textIndex >= 7 && textIndex < 15) && limitDiceMove)
+        {
+            diceManager.canPrepare = false;
+        }
+        else if ((textIndex == 4 || textIndex == 15) && limitDiceMove)
+        {
+            diceManager.canPrepare = true;
+            if (textIndex == 15)
+                limitDiceMove = false;
+        }
     }
     public void ClickTuto()
     {
@@ -88,8 +117,10 @@ public class TutorialPanel : MonoBehaviour
         else if (isTextFull && remainDialogCount > 0)
         {
             if (showTextCoroutine != null)
+            {
                 StopCoroutine(showTextCoroutine);
-            StartCoroutine(ShowTutorialText(++textIndex));
+            }
+            showTextCoroutine = StartCoroutine(ShowTutorialText(++textIndex));
         }
     }
     void ExitTutorialText()
@@ -103,13 +134,13 @@ public class TutorialPanel : MonoBehaviour
     }
     void ShowShowHightlightGrid()
     {
-        //todo:终点的动画还没做
+        //todo:终点的动画需要改,gridDetail需要在特定序号下才显示教程
         switch (textIndex)
         {
             case 2:
                 ShowHightlightGrid("scaleTargetScore");
                 break;
-            case 8:
+            case 9:
                 ShowHightlightGrid("scaleGridIcon");
                 break;
             case 10:
@@ -118,7 +149,7 @@ public class TutorialPanel : MonoBehaviour
             case 11:
                 ShowHightlightGrid("scaleDice");
                 break;
-            case 15:
+            case 14:
                 ShowHightlightGrid("scaleRightDice");
                 break;
             case 16:
@@ -133,10 +164,10 @@ public class TutorialPanel : MonoBehaviour
             case 21:
                 ShowHightlightGrid("scaleDebuff");
                 break;
-            case 24:
+            case 23:
                 ShowHightlightGrid("scaleEffectCard");
                 break;
-            case 25:
+            case 24:
                 ShowHightlightGrid("scaleDiceDetail");
                 break;
             default:

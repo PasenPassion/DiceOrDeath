@@ -72,6 +72,7 @@ public class ProcessManager : MonoBehaviour
     public string TransitionName;
     [Header("关卡信息")]
     public int currentLevel = 0;
+    public levelInfo currentLevelInfo = levelInfo.Normal;
     public int currentDate = 1;
     public float currentScore = 0;
     public int levelTargetScore;
@@ -199,23 +200,7 @@ public class ProcessManager : MonoBehaviour
     }
     void GenerateMap(ProcessState nextState)
     {
-        //根据关卡数播放不同的音乐
-        if ((currentLevel - 1) % 4 == 0)
-        {
-            AudioManager.Instance.PlayMusic("bgm");
-        }
-        else if ((currentLevel - 1) % 4 == 1)
-        {
-            AudioManager.Instance.PlayMusic("bgm");
-        }
-        else if ((currentLevel - 1) % 4 == 2)
-        {
-            AudioManager.Instance.PlayMusic("smallBoss");
-        }
-        else if ((currentLevel - 1) % 4 == 3)
-        {
-            AudioManager.Instance.PlayMusic("bigBoss");
-        }
+        PlayGameSceneMusic();
         UIManager.EndConstruction();
         processState = ProcessState.GenerateMap;
         gridMap.StartGenerate(nextState);
@@ -240,9 +225,9 @@ public class ProcessManager : MonoBehaviour
         if (currentScore >= levelTargetScore)
         {
             //成功，获得金币
-            if (GetCurrentLevelInfo() == levelInfo.Boss)
+            if (currentLevelInfo == levelInfo.Boss)
                 coins += 5;
-            else if (GetCurrentLevelInfo() == levelInfo.Hard)
+            else if (currentLevelInfo == levelInfo.Hard)
                 coins += 4;
             else
                 coins += 3;
@@ -333,6 +318,8 @@ public class ProcessManager : MonoBehaviour
         UIManager.processManager = this;
 
         currentLevel++;
+        GetCurrentLevelInfo();
+        ChangeGameSceneBG();
         currentDate = 1;
         AddDebuff();
 
@@ -348,6 +335,37 @@ public class ProcessManager : MonoBehaviour
         gridProbabilityCS = FindObjectOfType<GridGailvCS>();
         gridProbabilityCS.gameObject.SetActive(false);
 
+    }
+    void ChangeGameSceneBG()
+    {
+        if (currentLevelInfo == levelInfo.Normal)
+        {
+            UIManager.ChangeBG(0);
+        }
+        else if(currentLevelInfo==levelInfo.Hard)
+        {
+            UIManager.ChangeBG(1);
+        }
+        else if(currentLevelInfo==levelInfo.Boss)
+        {
+            UIManager.ChangeBG(2);
+        }
+    }
+    void PlayGameSceneMusic()
+    {
+        //根据关卡数播放不同的音乐
+        if (currentLevelInfo == levelInfo.Normal)
+        {
+            AudioManager.Instance.PlayMusic("bgm");
+        }
+        else if (currentLevelInfo == levelInfo.Hard)
+        {
+            AudioManager.Instance.PlayMusic("smallBoss");
+        }
+        else if (currentLevelInfo == levelInfo.Boss)
+        {
+            AudioManager.Instance.PlayMusic("bigBoss");
+        }
     }
     public void ChangeDate()
     {
@@ -386,14 +404,14 @@ public class ProcessManager : MonoBehaviour
     void AddDebuff()
     {
         //第三关小boss加日期debuff
-        if (GetCurrentLevelInfo() == levelInfo.Hard)
+        if (currentLevelInfo == levelInfo.Hard)
         {
             AudioManager.Instance.PlaySfx("date_debuff_appear");
             int ran = Random.Range(1, DateDebuffType.Count);
             currentDateDebuff = DateDebuffType[ran];
         }
         //第四关boss加日期+格子debuff
-        else if (GetCurrentLevelInfo() == levelInfo.Boss)
+        else if (currentLevelInfo == levelInfo.Boss)
         {
             AudioManager.Instance.PlaySfx("date_debuff_appear");
             int ran = Random.Range(1, DateDebuffType.Count);
@@ -410,7 +428,7 @@ public class ProcessManager : MonoBehaviour
         }
         UIManager.ShowDebuff();
     }
-    levelInfo GetCurrentLevelInfo()
+    void GetCurrentLevelInfo()
     {
         levelInfo info = levelInfo.Normal;
         if ((currentLevel - 1) % 4 == 2)
@@ -421,7 +439,7 @@ public class ProcessManager : MonoBehaviour
         {
             info = levelInfo.Boss;
         }
-        return info;
+        currentLevelInfo = info;
 
     }
     private void OnApplicationQuit()
