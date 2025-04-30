@@ -32,7 +32,6 @@ public class GridGailvCS : MonoBehaviour
     }
     public void IdentifyNextProcess(ProcessState state)  //在需要概率构筑时调用这个函数
     {
-        Debug.Log(ImgParent.name);
         nextProcessState = state;
         Create();
         Choose();

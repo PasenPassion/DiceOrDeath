@@ -17,7 +17,6 @@ public class GridMap : MonoBehaviour
     private List<Vector2Int> rectSizes = new List<Vector2Int> {
         new Vector2Int(3,3), new Vector2Int(3,4),new Vector2Int(2,4),new Vector2Int(2,3)
     };
-    bool isFirst=true;
     public void Start()
     {
         processManager = ProcessManager.Instance;
@@ -30,7 +29,7 @@ public class GridMap : MonoBehaviour
     public void StartGenerate(ProcessState nextState)  //在需要生成地图时调用这个函数，执行生成地图的逻辑
     {
         this.nextState = nextState;
-        if (GridManager.isXinShou&&isFirst) { XinShouGenerator();isFirst = false; }
+        if (GridManager.isXinShou) { XinShouGenerator();}
         else
         {
             GenerateMap();
@@ -56,8 +55,8 @@ public class GridMap : MonoBehaviour
             { 0,0,0,0,0,1,4,0,0,0},
             { 0,0,0,0,0,1,1,4,0,0},
             { 0,0,0,0,0,0,1,1,1,0},
-            { 0,0,0,0,0,0,0,1,4,0},
-            { 0,0,0,0,0,0,0,0,4,1},
+            { 0,0,0,0,0,0,0,4,1,0},
+            { 0,0,0,0,0,0,0,0,1,1},
         };
         for (int i = 0; i < grid.GetLength(0); i++)
         {

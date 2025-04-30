@@ -98,7 +98,7 @@ public class ProcessManager : MonoBehaviour
 
     [Tooltip("结算时间")]
     public float settleTime = 3f;
-
+    bool isWin = false;
     public bool isNewGame = true;//是否是新流程
     #endregion
     private void Awake()
@@ -237,6 +237,7 @@ public class ProcessManager : MonoBehaviour
             {
                 //流程结束，显示胜利结算界面
                 UIManager.SettleAnim(true);
+                isWin = true;
                 changeState(ProcessState.EndGame, ProcessState.None);
                 return;
             }
@@ -261,6 +262,8 @@ public class ProcessManager : MonoBehaviour
     {
         processState = ProcessState.EndGame;
         SceneManager.sceneLoaded -= ChangeLevel;
+        if (isWin)
+            settleTime *= 2f;//胜利动画是失败动画的两倍时间
         TransitionManager.Instance.LoadScene("main", TransitionName, settleTime);//返回主界面
         Destroy(gameObject);
         ResetData();
@@ -308,7 +311,10 @@ public class ProcessManager : MonoBehaviour
     protected virtual void ChangeLevel(Scene scene, LoadSceneMode mode)
     {
         if (isNewGame)
+        {
             GridManager.isXinShou = false;
+            GridManager.isXinShouFirstTime = false;
+        }
 
         //重新赋值管理器
         diceManager = FindObjectOfType<DiceManager>();

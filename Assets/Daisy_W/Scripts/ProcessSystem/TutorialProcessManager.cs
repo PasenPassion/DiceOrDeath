@@ -29,9 +29,13 @@ public class TutorialProcessManager : ProcessManager
 
         base.ChangeLevel(scene, mode);
 
-        if(isNewGame)
+        if (isNewGame)
+        {
             GridManager.isXinShou = true;
-
+            GridManager.isXinShouFirstTime = true;
+        }
+        else
+            GridManager.isXinShouFirstTime = false;
         if (isFirstDebuffAppear && currentDateDebuff != Debuff.None)
         {
             ShowDialog(21, 2);

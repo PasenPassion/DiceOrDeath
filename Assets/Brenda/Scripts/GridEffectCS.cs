@@ -35,7 +35,7 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
     bool isFirst = true;
     int ShuaXinCount = 0;
     float OtherTotal = 0;
-    
+
     void Start()
     {
         processManager = ProcessManager.Instance;
@@ -99,7 +99,7 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
     }
     public void Display()
     {
-        if (GridManager.isXinShou&&isFirst)
+        if (GridManager.isXinShou && isFirst)
         {
 
             TempGrids.Add(GridManager.AllGrids[0]);
@@ -107,7 +107,7 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
             while (TempGrids.Count < 3)
             {
                 int a = Random.Range(0, GridManager.AllGrids.Count);
-                if (!TempGrids.Contains(GridManager.AllGrids[a]) && !TempGrids.Contains(GridManager.AllGrids[2]))
+                if (!TempGrids.Contains(GridManager.AllGrids[a]) && a != 2)
                 {
                     TempGrids.Add(GridManager.AllGrids[a]);
                 }
@@ -142,10 +142,10 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
             }
             GridEffectTextList[i].text = TempGrids[i].CurrentEffect;
             GridNameTextList[i].text = TempGrids[i].Name;
-            GridLevelTextList[i].text=TempGrids[i].level.ToString();
-            CurrentScoreText[i].text=TempGrids[i].GridScore.ToString();
+            GridLevelTextList[i].text = TempGrids[i].level.ToString();
+            CurrentScoreText[i].text = TempGrids[i].GridScore.ToString();
             float nextScore = TempGrids[i].ComputeGridScore(TempGrids[i].level + 1);
-            AfterScoreText[i].text=nextScore.ToString();
+            AfterScoreText[i].text = nextScore.ToString();
         }
         ShuaXinCount++;
         spendMoneyAndUpdateText(ShuaXinMoneyCostText, 2 * ShuaXinCount + 4, true);
@@ -222,8 +222,8 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
             TempGrids[ButtonID].GridScore = TempGrids[ButtonID].ComputeGridScore(TempGrids[ButtonID].level);
             float nextScore = TempGrids[ButtonID].ComputeGridScore(TempGrids[ButtonID].level + 1);
             spendMoneyAndUpdateText(GridLevelTextList[ButtonID], TempGrids[ButtonID].level, false);
-            CurrentScoreText[ButtonID].text=TempGrids[ButtonID].GridScore.ToString();
-            AfterScoreText[ButtonID].text=nextScore.ToString();
+            CurrentScoreText[ButtonID].text = TempGrids[ButtonID].GridScore.ToString();
+            AfterScoreText[ButtonID].text = nextScore.ToString();
             spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost, true);
         }
     }
@@ -270,7 +270,7 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
                 List<GridSO> prevTotalProb = new List<GridSO>() {
             GridManager.AllActiveGrids[GridType.XuTai],
             GridManager.AllActiveGrids[GridType.XueMeng]
-        };
+            };
                 ComputeGaiLv(OtherTotal, prevTotalProb);
             }
             else

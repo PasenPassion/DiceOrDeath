@@ -176,8 +176,8 @@ public class GameSceneUI : MonoBehaviour
         //Color color = addColor;
         //color.a = 0;
         sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
-                 /* .Join(addText.transform.DOScale(1f, 0.2f))
-                  .Join(addText.DOColor(color, 0.3f))*/;
+                  /* .Join(addText.transform.DOScale(1f, 0.2f))
+                   .Join(addText.DOColor(color, 0.3f))*/;
         sequence.Append(totalText.transform.DOScale(1f, 0.2f));
         sequence.OnComplete(() =>
         {
@@ -241,10 +241,7 @@ public class GameSceneUI : MonoBehaviour
         }
         else
         {
-            settleImage.sprite = settleSprites[0];
-
-            settleImage.color = new Color(1, 1, 1, 0);
-            settleImage.DOFade(1, 1f);
+            settleImage.GetComponent<Animator>().SetTrigger("win");
         }
     }
     public void LevelChangeAnim()

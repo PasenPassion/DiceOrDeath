@@ -50,6 +50,14 @@ public class TutorialPanel : MonoBehaviour
     public void DisplayTutorialText(int textIndex, int remainDialogCount)
     {
         gameObject.SetActive(true);
+        if (textIndex == 20)
+        {
+            transform.GetChild(0).gameObject.SetActive(true);
+        }
+        else
+        {
+            transform.GetChild(0).gameObject.SetActive(false);
+        }
         ShowHightlightGrid("None");
         this.textIndex = textIndex;
         this.remainDialogCount = remainDialogCount;
@@ -90,7 +98,7 @@ public class TutorialPanel : MonoBehaviour
     }
     private void Update()
     {
-        if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space))
+        if ((Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space)) && textIndex != 20)
         {
             ClickTuto();
         }

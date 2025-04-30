@@ -2027,7 +2027,7 @@ Camera:
   far clip plane: 1000
   field of view: 45
   orthographic: 0
-  orthographic size: 1
+  orthographic size: 0.96
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -2648,7 +2648,7 @@ MonoBehaviour:
   backgroundImage: {fileID: 242055668}
   backgroundSprites:
   - {fileID: 21300000, guid: 4ac4936c546f3d84ba89dc4c07444de7, type: 3}
-  - {fileID: 21300000, guid: 1b52c0e1ca0bd75458a5f859b89542a6, type: 3}
+  - {fileID: 21300000, guid: dab9f4f9b04147740bfaeff5b7144fbe, type: 3}
   - {fileID: 21300000, guid: 1b52c0e1ca0bd75458a5f859b89542a6, type: 3}
 --- !u!4 &679144418
 Transform:
@@ -7874,6 +7874,7 @@ SceneRoots:
   - {fileID: 830794005}
   - {fileID: 957549289}
   - {fileID: 826958084}
+  - {fileID: 1918895655}
   - {fileID: 679144418}
   - {fileID: 1903762516}
   - {fileID: 312828044}
@@ -7883,4 +7884,3 @@ SceneRoots:
   - {fileID: 4179425088804502205}
   - {fileID: 2007143432}
   - {fileID: 293196746}
-  - {fileID: 1918895655}

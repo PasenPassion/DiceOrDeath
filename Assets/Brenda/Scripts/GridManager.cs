@@ -9,6 +9,7 @@ public class GridManager : MonoBehaviour
     public static Dictionary<GridType, GridSO> AllActiveGrids = new();
     public static Dictionary<GridType, GameObject> NeedCreateObj = new Dictionary<GridType, GameObject>();
     public static bool isXinShou = true;   //是否是新手流程管理器
+    public static bool isXinShouFirstTime = true;   //是否是新手流程第一关
     void Start()
     {
         processManager = ProcessManager.Instance;
@@ -37,7 +38,7 @@ public class GridManager : MonoBehaviour
             if (!isXinShou)
             {
                 AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "无", 8, 10, Debuff.None);
-                AllGrids[3].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
+                AllGrids[3].ResetValue(false, 1, 0.15f, 0, 2, "", 8, 25, Debuff.None);
                 AllActiveGrids.Add(GridType.XuTai, AllGrids[0]);
             }
             else
