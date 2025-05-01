@@ -12,7 +12,7 @@ public class GridManager : MonoBehaviour
     public static bool isXinShouFirstTime = true;   //是否是新手流程第一关
     void Start()
     {
-        processManager = ProcessManager.Instance;
+       processManager = ProcessManager.Instance;
         if (processManager.isNewGame)
         {
             AllGrids.Add(Resources.Load("GridSO/XuTai") as GridSO);
@@ -49,15 +49,25 @@ public class GridManager : MonoBehaviour
                 AllActiveGrids.Add(GridType.XueMeng, AllGrids[3]);
             }
         }
-        foreach (GridSO gridso in AllGrids) { gridso.N = 2; }
+        /*foreach (GridSO gridso in AllGrids) { gridso.N = 2;
+            if (gridso.name == "TaiQi")
+            {
+                gridso.Cost = 5 * gridso.N + 5;
+            }
+            else
+            {
+                gridso.Cost = 2 * gridso.N + 4;
+            }
+        }*/
         foreach (var so in AllActiveGrids)
         {
             so.Value.touchCount = 0;
         }
     }
+    
     public void ResetGridsValue()
     {
-        AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
+        AllGrids[0].ResetValue(true, 1, 0.15f, 0, 2, "", 10, 10, Debuff.None);
         AllGrids[1].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
         AllGrids[2].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);
         AllGrids[4].ResetValue(false, 1, 0.15f, 0, 2, "", 10, 25, Debuff.None);

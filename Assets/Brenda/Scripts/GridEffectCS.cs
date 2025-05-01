@@ -24,7 +24,6 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
     public List<TextMeshProUGUI> GridLevelTextList = new List<TextMeshProUGUI>();
     [Header("µØ¿é¼¤»îÇ¿»¯½ð±ÒText")]
     public List<TextMeshProUGUI> GridMoneyCostTextList = new List<TextMeshProUGUI>();
-
     List<GridSO> BuyGridList = new List<GridSO>();
     [Header("¹ºÂòÍ¼Æ¬")]
     public Sprite BuyImg;
@@ -44,6 +43,7 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
     public void IdentifyNextProcess(ProcessState state)
     {
         nextProcessState = state;
+        init();
         Display();
     }
     void Create()
@@ -94,6 +94,24 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
             {
                 TempGrids = TempGrids.Concat(pick).ToList<GridSO>();
                 break;
+            }
+        }
+    }
+    public void init()
+    {
+        foreach (GridSO gridso in GridManager.AllGrids)
+        {
+            gridso.N = 2;
+            if (gridso.isActivated)
+            {
+                if (gridso.name == "TaiQi")
+                {
+                    gridso.Cost = 5 * gridso.N + 5;
+                }
+                else
+                {
+                    gridso.Cost = 2 * gridso.N + 4;
+                }
             }
         }
     }
@@ -203,7 +221,7 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
                 }
                 processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
                 AudioManager.Instance.PlaySfx("upgrade");
-                TempGrids[ButtonID].N++;
+                ++TempGrids[ButtonID].N;
                 TempGrids[ButtonID].Cost = 5 * TempGrids[ButtonID].N + 5;
             }
             else
@@ -214,7 +232,7 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
                 }
                 processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
                 AudioManager.Instance.PlaySfx("upgrade");
-                TempGrids[ButtonID].N++;
+                ++TempGrids[ButtonID].N;
                 TempGrids[ButtonID].Cost = 2 * TempGrids[ButtonID].N + 4;
 
             }
