@@ -386,7 +386,8 @@ public class ProcessManager : MonoBehaviour
     }
     void DisplayConstrutionWindow()
     {
-        AudioManager.Instance.PlayMusic("construction");
+        //TODO:构筑音乐
+        //AudioManager.Instance.PlayMusic("construction");
         //根据关卡数显示不同的构筑窗口（每4关一循环）
 
         if ((currentLevel - 1) % 4 == 0)

@@ -529,7 +529,6 @@ public class DiceManager : MonoBehaviour
     }
     void MoveAnimation(Vector3 direction)
     {
-        Debug.Log("anim");
         isMoving = true;
         canPrepare = false;
         AudioManager.Instance.PlaySfx("move");
@@ -562,7 +561,6 @@ public class DiceManager : MonoBehaviour
             .Join(DiceRoot.DORotate(targetRot, moveTime, RotateMode.WorldAxisAdd)).SetEase(moveEase)
             .OnComplete(() =>
             {
-                Debug.Log(11);
                 OnMoveComplete(direction);
             });
         var camTransform = Camera.main.transform;
