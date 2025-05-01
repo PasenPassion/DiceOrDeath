@@ -86,6 +86,7 @@ public class DiceConstructionSystem : MonoBehaviour
             if (effectCard != null)
             {
                 randomEffectTypeList.Add(effectCard);
+                effectCard.SetOriginalData();
             }
         }
 
@@ -107,6 +108,7 @@ public class DiceConstructionSystem : MonoBehaviour
         SetUpdateButtonActive();
 
         diceDetailPanel.SetActive(false);
+
         effectPanel.SetActive(false);
     }
     public void IdentifyNextProcess(ProcessState state)
@@ -169,7 +171,6 @@ public class DiceConstructionSystem : MonoBehaviour
             moneytext = moneytext + "<sprite=" + c + ">";
         }
         updateMoneyText.text = moneytext;
-
         //设置刷新按钮可交互性
         if (!processManager.isEnoughCoins(spendMoney))
         {

@@ -124,6 +124,7 @@ public class ProcessManager : MonoBehaviour
         }
     }
 
+
     public void changeState(ProcessState state, ProcessState nextState)
     {
         Debug.Log($"change {state}");
@@ -174,6 +175,7 @@ public class ProcessManager : MonoBehaviour
     /// </summary>
     protected virtual void DisplayGridEffectConstructionWindow(ProcessState nextState)
     {
+        AudioManager.Instance.PlayMusic("construction");
         UIManager.UpdateCS_CoinsText();
         processState = ProcessState.GridEffectConstruction;
         gridEffectCS.gameObject.SetActive(true);
@@ -184,6 +186,7 @@ public class ProcessManager : MonoBehaviour
     /// </summary>
     protected virtual void DisplayGridProbabilityConstructionWindow(ProcessState nextState)
     {
+        AudioManager.Instance.PlayMusic("construction");
         UIManager.UpdateCS_CoinsText();
         processState = ProcessState.GridProbabilityConstruction;
         gridProbabilityCS.gameObject.SetActive(true);
@@ -194,6 +197,7 @@ public class ProcessManager : MonoBehaviour
     /// </summary>
     protected virtual void DisplayDiceConstructionWindow(ProcessState nextState)
     {
+        AudioManager.Instance.PlayMusic("construction");
         UIManager.UpdateCS_CoinsText();
         processState = ProcessState.DiceConstruction;
         diceConstructionSystem.IdentifyNextProcess(nextState);
@@ -261,12 +265,9 @@ public class ProcessManager : MonoBehaviour
     void GameOver()
     {
         processState = ProcessState.EndGame;
-        SceneManager.sceneLoaded -= ChangeLevel;
         if (isWin)
             settleTime *= 2f;//胜利动画是失败动画的两倍时间
-        TransitionManager.Instance.LoadScene("main", TransitionName, settleTime);//返回主界面
-        Destroy(gameObject);
-        ResetData();
+        EndProcess(settleTime);
     }
     #endregion
     #region 金币相关函数
@@ -294,6 +295,14 @@ public class ProcessManager : MonoBehaviour
     public void SetGrids(Dictionary<Vector2Int, GridType> grids)
     {
         effectCalculation.SetGrids(grids);
+    }
+    public void EndProcess(float time)
+    {
+        SceneManager.sceneLoaded -= ChangeLevel;
+
+        TransitionManager.Instance.LoadScene("main", TransitionName, time);//返回主界面
+        Destroy(gameObject);
+        ResetData();
     }
     //重置静态数据
     void ResetData()
@@ -386,8 +395,6 @@ public class ProcessManager : MonoBehaviour
     }
     void DisplayConstrutionWindow()
     {
-        //TODO:构筑音乐
-        //AudioManager.Instance.PlayMusic("construction");
         //根据关卡数显示不同的构筑窗口（每4关一循环）
 
         if ((currentLevel - 1) % 4 == 0)

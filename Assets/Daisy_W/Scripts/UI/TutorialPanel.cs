@@ -144,7 +144,6 @@ public class TutorialPanel : MonoBehaviour
     }
     void ShowShowHightlightGrid()
     {
-        //todo:终点的动画需要改,gridDetail需要在特定序号下才显示教程
         switch (textIndex)
         {
             case 2:

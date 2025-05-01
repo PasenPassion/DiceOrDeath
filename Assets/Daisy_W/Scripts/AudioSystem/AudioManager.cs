@@ -30,51 +30,61 @@ public class AudioManager : MonoBehaviour
     {
         sound s = Array.Find(musicSounds, x => x.name == name);
 
-        if (s != null && (musicSource.clip != s.clip))
+        if (s != null)
         {
-            // 保存当前播放进度（如果是切换音乐而不是首次播放）
-            if (musicSource.isPlaying && musicSource.clip != null)
+            if (musicSource.clip == s.clip)
             {
-                currentPlaybackTime = musicSource.time;
+                //musicSource.Play();
+                //Debug.Log("Playing same music: " + s.name);
+            }
+            else
+            {
+                //Debug.Log("Playing music: " + s.name);
+                if (fadeCoroutine != null)
+                {
+                    StopCoroutine(fadeCoroutine);
+                }
+                fadeCoroutine = StartCoroutine(FadeOutAndIn(s.clip));
             }
 
-
-            if (fadeCoroutine != null)
-            {
-                StopCoroutine(fadeCoroutine);
-            }
-            fadeCoroutine = StartCoroutine(FadeOutAndIn(s.clip));
         }
     }
 
     private IEnumerator FadeOutAndIn(AudioClip newClip)
     {
-        //// Fade out
-        //float fadeDuration = 1f;
-        //float startVolume = musicSource.volume;
+        // 确保音频已加载
+        newClip.LoadAudioData();
+        while (newClip.loadState != AudioDataLoadState.Loaded)
+            yield return null;
 
-        //for (float t = 0; t < fadeDuration; t += Time.deltaTime)
-        //{
-        //    musicSource.volume = Mathf.Lerp(startVolume, 0, t / fadeDuration);
-        //    yield return null;
-        //}
-        yield return null;
-        musicSource.Stop();
+        // Fade out
+        float midVolume = 0.1f;
+        float fadeDuration = 1f;
+        float startVolume = musicSource.volume;
+        for (float t = 0; t < fadeDuration; t += Time.deltaTime)
+        {
+            musicSource.volume = Mathf.Lerp(startVolume, midVolume, t / fadeDuration);
+            yield return null;
+        }
+
+        // 保存当前播放进度（如果是切换音乐而不是首次播放）
+        if (musicSource.isPlaying && musicSource.clip != null)
+        {
+            currentPlaybackTime = musicSource.time;
+        }
         musicSource.clip = newClip;
-
         // 设置新音乐的播放位置（不超过音乐长度）
         float startTime = Mathf.Min(currentPlaybackTime, newClip.length - 0.1f);
+        Debug.Log("Start time: " + startTime);
         musicSource.time = startTime;
-
-
         musicSource.Play();
 
         // Fade in
-        //for (float t = 0; t < fadeDuration; t += Time.deltaTime)
-        //{
-        //    musicSource.volume = Mathf.Lerp(0, startVolume, t / fadeDuration);
-        //    yield return null;
-        //}
+        for (float t = 0; t < fadeDuration; t += Time.deltaTime)
+        {
+            musicSource.volume = Mathf.Lerp(midVolume, startVolume, t / fadeDuration);
+            yield return null;
+        }
     }
 
     public void PlaySfx(string name)

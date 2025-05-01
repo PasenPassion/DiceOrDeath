@@ -32,12 +32,13 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         diceParent = constructionSystem.diceParent;
 
         detailText = detailImage.GetComponentInChildren<TextMeshProUGUI>();
-
-        originalPosition = transform.position;
-        originalScale = transform.localScale;
         rectTransform = GetComponent<RectTransform>();
     }
-
+    public void SetOriginalData()
+    {
+        originalPosition = transform.position;
+        originalScale = transform.localScale;
+    }
     public void OnDrag(PointerEventData eventData)
     {
         UpdateCardPosition(eventData);

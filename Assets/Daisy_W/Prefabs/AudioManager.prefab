@@ -48,13 +48,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   musicSounds:
   - name: bgm
-    clip: {fileID: 8300000, guid: c52ad6010501fff4eb6767e05a8c7e3a, type: 3}
+    clip: {fileID: 8300000, guid: 2fceb8fae02d8764d814c7a32f2639c4, type: 3}
   - name: construction
-    clip: {fileID: 8300000, guid: 1b2c2580a63dd37448113cb593514792, type: 3}
+    clip: {fileID: 8300000, guid: 1a115c14aea8f524d8f3a70620d499a5, type: 3}
   - name: smallBoss
-    clip: {fileID: 8300000, guid: 835a75fcbc91e1c4ab26ee3c859813c7, type: 3}
+    clip: {fileID: 8300000, guid: 87b86984a6366f04689e0eed34d7f5df, type: 3}
   - name: bigBoss
-    clip: {fileID: 8300000, guid: 1c25bb587adf36a4d90efb74c8408823, type: 3}
+    clip: {fileID: 8300000, guid: 75deb5da89e7c2a428629b9eb6bfafb4, type: 3}
   sfxSounds:
   - name: title_sing
     clip: {fileID: 8300000, guid: 3897f5f34158c6742bbde12e54bde038, type: 3}

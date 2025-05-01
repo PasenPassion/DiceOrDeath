@@ -583,6 +583,10 @@ public class DiceManager : MonoBehaviour
         processManager.currentScore += result;
         AudioManager.Instance.PlaySfx("get_score");
         UIManager.addScoreOrCoins(result, true);
+        //更新地块接触次数
+        GridType gridType = gridMapGenerator.grids[currentPos];
+        var grid = GridManager.AllActiveGrids[gridType];
+        grid.touchCount++;
         //关卡结算
         if (RemainingMoveSteps == 0)
         {

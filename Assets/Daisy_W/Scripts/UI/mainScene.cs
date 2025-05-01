@@ -17,6 +17,7 @@ public class mainScene : MonoBehaviour
     public float smallMultiple;
     private void Start()
     {
+        AudioManager.Instance.PlayMusic("bgm");
         buttons = GetComponentsInChildren<Button>();
         originalScale = buttons[0].transform.localScale;
     }

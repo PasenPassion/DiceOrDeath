@@ -207,7 +207,6 @@ public class EffectCalculation : MonoBehaviour
 
         int level = grid.level;
         //var effect = grid.effectType;
-        grid.touchCount++;
         int touchCount = grid.touchCount;
 
         switch (gridType)
@@ -237,7 +236,7 @@ public class EffectCalculation : MonoBehaviour
                 result = YongDao(level);
                 break;
             case GridType.ChuJia:
-                result = ChuJia(level, touchCount);
+                result = ChuJia(level, touchCount + 1);
                 break;
             case GridType.TaiQi:
                 result = TaiQi(level);
@@ -296,15 +295,15 @@ public class EffectCalculation : MonoBehaviour
     float YongDao(int level)
     {
         int steps = diceManager.currentRightMoveSteps;
-        return ((level * 0.5f + 5) * steps + (have_AddGridValue ? Add_Grid_Value : 0)) + (level * 0.5f + 5) * steps;
+        return ((level * 2.5f + 5) * steps + (have_AddGridValue ? Add_Grid_Value : 0)) + (level * 0.5f + 5) * steps;
     }
     float ChuJia(int level, int touchCount)
     {
-        return (5 * level + (have_AddGridValue ? Add_Grid_Value : 0)) * touchCount * 2;
+        return (level * 2.5f + 5 + (have_AddGridValue ? Add_Grid_Value : 0)) * Mathf.Pow(2, touchCount);
     }
     float TaiQi(int level)
     {
-        return 100 * level + (have_AddGridValue ? Add_Grid_Value : 0);
+        return level * 100 + (have_AddGridValue ? Add_Grid_Value : 0);
     }
     #endregion
     float CalculateDateDebuff(float result)

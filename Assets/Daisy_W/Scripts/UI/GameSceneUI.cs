@@ -1,10 +1,12 @@
 using DG.Tweening;
+using EasyTransition;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.U2D;
 using UnityEngine.UI;
+using static System.TimeZoneInfo;
 
 public class GameSceneUI : MonoBehaviour
 {
@@ -81,15 +83,40 @@ public class GameSceneUI : MonoBehaviour
     public Image backgroundImage;
     public Sprite[] backgroundSprites;
 
+    [Header("返回界面")]
+    public GameObject returnPanel;
+    public GameObject diceDetailPanel;
+
     void Start()
     {
         processManager = ProcessManager.Instance;
+        diceDetailPanel = FindObjectOfType<DiceConstructionSystem>().diceDetailPanel;
+        returnPanel.SetActive(false);
         //addScoreTextColor = addScoreText.color;
         //addCoinsTextColor = addCoinsText.color;
         //读取效果描述文本，存入字典
         LoadEffectData();
     }
-
+    private void Update()
+    {
+        //出现返回主界面弹窗
+        if (Input.GetKeyDown(KeyCode.Escape)&&!diceDetailPanel.activeSelf)
+        {
+            ShowReturnPanel();
+        }
+    }
+    public void ShowReturnPanel()
+    {
+        returnPanel.SetActive(true);
+    }
+    public void returnMainScene()
+    {
+        processManager.EndProcess(0f);
+    }
+    public void HideReturnPanel()
+    {
+        returnPanel.SetActive(false);
+    }
     void LoadEffectData()
     {
         if (diceEffectDescription.Count == 0)
@@ -176,8 +203,8 @@ public class GameSceneUI : MonoBehaviour
         //Color color = addColor;
         //color.a = 0;
         sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
-                  /* .Join(addText.transform.DOScale(1f, 0.2f))
-                   .Join(addText.DOColor(color, 0.3f))*/;
+                   /* .Join(addText.transform.DOScale(1f, 0.2f))
+                    .Join(addText.DOColor(color, 0.3f))*/;
         sequence.Append(totalText.transform.DOScale(1f, 0.2f));
         sequence.OnComplete(() =>
         {
