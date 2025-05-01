@@ -102,13 +102,7 @@ public class DiceConstructionSystem : MonoBehaviour
             }
         }
 
-        GetRandomEffect();
-
-        //设置刷新按钮可交互性
-        SetUpdateButtonActive();
-
         diceDetailPanel.SetActive(false);
-
         effectPanel.SetActive(false);
     }
     public void IdentifyNextProcess(ProcessState state)
@@ -118,6 +112,10 @@ public class DiceConstructionSystem : MonoBehaviour
         var sequence = DOTween.Sequence();
         ShowDiceDetailPanel(sequence);
         sequence.Append(effectPanel.transform.DOScale(1, 0.2f));
+
+        GetRandomEffect();
+        //设置刷新按钮可交互性
+        SetUpdateButtonActive();
 
         nextProcessState = state;
     }
