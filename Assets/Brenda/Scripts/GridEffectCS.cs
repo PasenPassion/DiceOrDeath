@@ -32,7 +32,7 @@ public class GridEffectCS : MonoBehaviour
     [Header("Ë¢ÐÂ½ð±ÒText")]
     public TextMeshProUGUI ShuaXinMoneyCostText;
     bool isFirst;
-    int ShuaXinCount=0;
+    int ShuaXinCount = 0;
     float OtherTotal = 0;
 
     void Start()
@@ -96,10 +96,6 @@ public class GridEffectCS : MonoBehaviour
             if (gridso.isActivated)
             {
                 if (gridso.gridType.Equals(GridType.TaiQi))
-                {
-                    gridso.Cost = 5 * gridso.N + 5;
-                }
-                else if (gridso.gridType.Equals(GridType.XuTai))
                 {
                     gridso.Cost = 5;
                 }
@@ -177,8 +173,8 @@ public class GridEffectCS : MonoBehaviour
 
     public void Buy(int ButtonID)
     {
-        
-        if (!TempGrids[ButtonID].isActivated&& GridManager.AllActiveGrids.Count < 5)
+
+        if (!TempGrids[ButtonID].isActivated && GridManager.AllActiveGrids.Count < 5)
         {
             if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
             {
@@ -192,7 +188,7 @@ public class GridEffectCS : MonoBehaviour
             GridManager.AllActiveGrids.Add(TempGrids[ButtonID].gridType, TempGrids[ButtonID]);
             if (TempGrids[ButtonID].name == "TaiQi")
             {
-                TempGrids[ButtonID].Cost = 5 * TempGrids[ButtonID].N + 5;
+                TempGrids[ButtonID].Cost = 5;
             }
             else
             {
@@ -202,7 +198,7 @@ public class GridEffectCS : MonoBehaviour
             spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost, true);
             TempGrids[ButtonID].isActivated = true;
         }
-        else if(TempGrids[ButtonID].isActivated)
+        else if (TempGrids[ButtonID].isActivated)
         {
             if (TempGrids[ButtonID].gridType.Equals(GridType.TaiQi))
             {
@@ -212,17 +208,17 @@ public class GridEffectCS : MonoBehaviour
                 }
                 processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
                 AudioManager.Instance.PlaySfx("upgrade");
-                ++TempGrids[ButtonID].N;
-                TempGrids[ButtonID].Cost = 5 * TempGrids[ButtonID].N + 5;
-            }
-            else if (TempGrids[ButtonID].gridType.Equals(GridType.XuTai))
-            {
-                if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
-                {
-                    return;
-                }
-                processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
-                AudioManager.Instance.PlaySfx("upgrade");
+                //    ++TempGrids[ButtonID].N;
+                //    TempGrids[ButtonID].Cost = 5 * TempGrids[ButtonID].N + 5;
+                //}
+                //else if (TempGrids[ButtonID].gridType.Equals(GridType.XuTai))
+                //{
+                //    if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
+                //    {
+                //        return;
+                //    }
+                //    processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
+                //AudioManager.Instance.PlaySfx("upgrade");
             }
             else
             {

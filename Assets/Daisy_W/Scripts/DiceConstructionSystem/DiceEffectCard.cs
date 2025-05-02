@@ -56,11 +56,11 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         int cost;
         if (effectType == DiceEffectType.ChangePoint)
         {
-            cost = 5;
+            cost = 8;
         }
         else if (effectType == DiceEffectType.Coexist)
         {
-            cost = 8;
+            cost = 10;
         }
         else if (effectType == DiceEffectType.Upgrade)
         {

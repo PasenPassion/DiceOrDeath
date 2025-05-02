@@ -42,7 +42,7 @@ public class EffectCalculation : MonoBehaviour
         processManager = ProcessManager.Instance;
         //gridManager = FindObjectOfType<GridManager>();
         diceManager = FindObjectOfType<DiceManager>();
-        gridMapGenerator=FindObjectOfType<GridMapGenerator>();
+        gridMapGenerator = FindObjectOfType<GridMapGenerator>();
     }
     /// <summary>
     /// 计算最终效果
@@ -295,7 +295,9 @@ public class EffectCalculation : MonoBehaviour
     float YongDao(int level)
     {
         int steps = diceManager.currentRightMoveSteps;
-        return ((level * 2.5f + 5) * steps + (have_AddGridValue ? Add_Grid_Value : 0)) + (level * 0.5f + 5) * steps;
+        if (diceManager.preDir == Vector2.right)
+            steps++;
+        return (level * 2.5f + 5 + (have_AddGridValue ? Add_Grid_Value : 0)) * Mathf.Pow(1.75f, steps);
     }
     float ChuJia(int level, int touchCount)
     {

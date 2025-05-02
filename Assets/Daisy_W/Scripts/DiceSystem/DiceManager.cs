@@ -75,7 +75,7 @@ public class DiceManager : MonoBehaviour
     [Header("坐标和移动相关属性")]
     public bool canPrepare = true;
     bool isPrepared = false;
-    Vector2 preDir = Vector2.zero;
+    public Vector2 preDir = Vector2.zero;
     Vector2Int lastPreparedPos = new Vector2Int(0, 0);
     [Tooltip("当前右移步数")]
     public int currentRightMoveSteps = 0;

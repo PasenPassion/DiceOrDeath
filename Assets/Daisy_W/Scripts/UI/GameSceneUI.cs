@@ -147,7 +147,6 @@ public class GameSceneUI : MonoBehaviour
     }
     public void UpdateScoreText(TextMeshProUGUI text,float score)
     {
-        text.gameObject.SetActive(true);
         string moneyStr = score.ToString("f0");
         string moneytext = "";
         foreach (char c in moneyStr)
@@ -179,7 +178,6 @@ public class GameSceneUI : MonoBehaviour
         //currentScore.text = processManager.currentScore.ToString("f0");
         UpdateScoreText(currentScore, processManager.currentScore);
         //targetScore.text = processManager.levelTargetScore.ToString("f0");
-        Debug.Log(processManager.levelTargetScore.ToString("f0"));
         UpdateScoreText(targetScore, processManager.levelTargetScore);
         coinsText.text = processManager.coins.ToString("f0");
     }
@@ -210,7 +208,7 @@ public class GameSceneUI : MonoBehaviour
         sequence.AppendCallback(() =>
         {
             if (isScore)
-                totalText.text = processManager.currentScore.ToString("f0");
+                UpdateScoreText(totalText, processManager.currentScore);
             else
                 totalText.text = processManager.coins.ToString("f0");
         });

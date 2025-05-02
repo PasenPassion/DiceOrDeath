@@ -343,6 +343,7 @@ public class ProcessManager : MonoBehaviour
         currentLevel++;
         GetCurrentLevelInfo();
         ChangeGameSceneBG();
+        IncreaseScore();
         currentDate = 1;
         AddDebuff();
 
@@ -405,26 +406,35 @@ public class ProcessManager : MonoBehaviour
 
         if ((currentLevel - 1) % 4 == 0)
         {
-            levelTargetScore += 300;
             changeState(ProcessState.GridEffectConstruction, ProcessState.EnterNewLevel);
         }
         else if ((currentLevel - 1) % 4 == 1)
         {
-            levelTargetScore += 200;
             changeState(ProcessState.GridEffectConstruction, ProcessState.GridProbabilityConstruction);
         }
         else if ((currentLevel - 1) % 4 == 2)
         {
-            levelTargetScore += 200;
             changeState(ProcessState.GridEffectConstruction, ProcessState.EnterNewLevel);
         }
         else if ((currentLevel - 1) % 4 == 3)
         {
-            levelTargetScore += 300;
             changeState(ProcessState.DiceConstruction, ProcessState.GridProbabilityConstruction);
         }
     }
-
+    void IncreaseScore()
+    {
+        if(isNewGame)
+        {
+            levelTargetScore = 300;
+        }
+        else
+        {
+            if (currentLevelInfo == levelInfo.Normal)
+                levelTargetScore += 300;
+            else
+                levelTargetScore += 200;
+        }
+    }
 
     //根据关卡数上debuff
     void AddDebuff()
