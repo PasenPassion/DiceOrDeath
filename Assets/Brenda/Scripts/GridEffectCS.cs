@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎªtrueºó²»ÓÃ¹ÜÕâ¸ö½Å±¾
+public class GridEffectCS : MonoBehaviour
 {
     public ProcessManager processManager;
     ProcessState nextProcessState;
@@ -31,8 +31,8 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
     public Sprite QiangHuaImg;
     [Header("Ë¢ÐÂ½ð±ÒText")]
     public TextMeshProUGUI ShuaXinMoneyCostText;
-    bool isFirst = true;
-    int ShuaXinCount = 0;
+    bool isFirst;
+    int ShuaXinCount=0;
     float OtherTotal = 0;
 
     void Start()
@@ -49,64 +49,59 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
     void Create()
     {
         AudioManager.Instance.PlaySfx("update");
-        // µÚÒ»²½£º¹¹ÔìÒ»¸öºòÑ¡ÁÐ±í
-        List<GridSO> candidates = new List<GridSO>(GridManager.AllGrids);
 
-        GridSO qiqi = GridManager.AllGrids.FirstOrDefault(g => g.gridType.ToString() == "QiQi");
-        GridSO xueMeng = GridManager.AllGrids.FirstOrDefault(g => g.gridType.ToString() == "XueMeng");
-        GridSO taiYi = GridManager.AllGrids.FirstOrDefault(g => g.gridType.ToString() == "TaiYi");
-        GridSO lingShu = GridManager.AllGrids.FirstOrDefault(g => g.gridType.ToString() == "LingShu");
+        // ¹¹ÔìºòÑ¡ÁÐ±í
+        List<GridSO> candidates = new List<GridSO>(GridManager.AllGrids.Values);
 
-        // µÚ¶þ²½£º¸ù¾Ý¹æÔòÅÅ³ý²»ºÏ·¨Ïî
-        if (!qiqi.isActivated && !xueMeng.isActivated)
+        GridSO qiqi = GridManager.AllGrids.ContainsKey(GridType.QiQi) ? GridManager.AllGrids[GridType.QiQi] : null;
+        GridSO xueMeng = GridManager.AllGrids.ContainsKey(GridType.XueMeng) ? GridManager.AllGrids[GridType.XueMeng] : null;
+        GridSO taiYi = GridManager.AllGrids.ContainsKey(GridType.TaiYi) ? GridManager.AllGrids[GridType.TaiYi] : null;
+        GridSO lingShu = GridManager.AllGrids.ContainsKey(GridType.LingShu) ? GridManager.AllGrids[GridType.LingShu] : null;
+
+        if (qiqi != null && xueMeng != null)
         {
-            // Á½¸ö¶¼Ã»¼¤»î£¬¿ÉÒÔ±£ÁôÒ»¸ö
-            // Ê²Ã´¶¼²»×ö£¬ÉÔºóÅÐ¶Ï×éºÏ
-        }
-        else if (qiqi.isActivated)
-        {
-            candidates.Remove(xueMeng);
-        }
-        else if (xueMeng.isActivated)
-        {
-            candidates.Remove(qiqi);
+            if (!qiqi.isActivated && !xueMeng.isActivated) { }
+            else if (qiqi.isActivated) candidates.Remove(xueMeng);
+            else if (xueMeng.isActivated) candidates.Remove(qiqi);
         }
 
-        if (!taiYi.isActivated && !lingShu.isActivated)
+        if (taiYi != null && lingShu != null)
         {
-            // Á½¸ö¶¼Ã»¼¤»î£¬¿ÉÒÔ±£ÁôÒ»¸ö
-        }
-        else if (taiYi.isActivated)
-        {
-            candidates.Remove(lingShu);
-        }
-        else if (lingShu.isActivated)
-        {
-            candidates.Remove(taiYi);
+            if (!taiYi.isActivated && !lingShu.isActivated) { }
+            else if (taiYi.isActivated) candidates.Remove(lingShu);
+            else if (lingShu.isActivated) candidates.Remove(taiYi);
         }
 
-        // µÚÈý²½£º²»¶Ï³¢ÊÔËæ»ú×éºÏÈý¸ö²»ÖØ¸´µÄ GridSO
+        // Ëæ»ú×éºÏ
         int tryCount = 100;
         while (tryCount-- > 0)
         {
             List<GridSO> pick = candidates.OrderBy(x => Random.value).Take(3).ToList();
             if (IsValidCombo(pick, qiqi, xueMeng, taiYi, lingShu))
             {
-                TempGrids = TempGrids.Concat(pick).ToList<GridSO>();
+                TempGrids = new List<GridSO>(pick);
                 break;
             }
         }
     }
+
     public void init()
     {
-        foreach (GridSO gridso in GridManager.AllGrids)
+        ShuaXinCount = 0;
+        isFirst = true;
+        BuyGridList.Clear();
+        foreach (GridSO gridso in GridManager.AllGrids.Values)
         {
             gridso.N = 2;
             if (gridso.isActivated)
             {
-                if (gridso.name == "TaiQi")
+                if (gridso.gridType.Equals(GridType.TaiQi))
                 {
                     gridso.Cost = 5 * gridso.N + 5;
+                }
+                else if (gridso.gridType.Equals(GridType.XuTai))
+                {
+                    gridso.Cost = 5;
                 }
                 else
                 {
@@ -117,17 +112,16 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
     }
     public void Display()
     {
-        if (GridManager.isXinShou && GridManager.isXinShouFirstTime)
+        if (GridManager.isXinShou && isFirst)
         {
-
-            TempGrids.Add(GridManager.AllGrids[0]);
-            TempGrids.Add(GridManager.AllGrids[3]);
+            TempGrids.Add(GridManager.AllGrids[GridType.XuTai]);
+            TempGrids.Add(GridManager.AllGrids[GridType.XueMeng]);
             while (TempGrids.Count < 3)
             {
                 int a = Random.Range(0, GridManager.AllGrids.Count);
-                if (!TempGrids.Contains(GridManager.AllGrids[a]) && a != 2)
+                if (!TempGrids.Contains(GridManager.AllGrids.ElementAt(a).Value) && !GridManager.AllGrids.ElementAt(a).Key.Equals(GridType.QiQi))
                 {
-                    TempGrids.Add(GridManager.AllGrids[a]);
+                    TempGrids.Add(GridManager.AllGrids.ElementAt(a).Value);
                 }
             }
             isFirst = false;
@@ -183,11 +177,8 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
 
     public void Buy(int ButtonID)
     {
-        if (GridManager.AllActiveGrids.Count >= 5)
-        {
-            return;
-        }
-        if (!TempGrids[ButtonID].isActivated)
+        
+        if (!TempGrids[ButtonID].isActivated&& GridManager.AllActiveGrids.Count < 5)
         {
             if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
             {
@@ -211,9 +202,9 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
             spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost, true);
             TempGrids[ButtonID].isActivated = true;
         }
-        else
+        else if(TempGrids[ButtonID].isActivated)
         {
-            if (TempGrids[ButtonID].name == "TaiQi")
+            if (TempGrids[ButtonID].gridType.Equals(GridType.TaiQi))
             {
                 if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
                 {
@@ -223,6 +214,15 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
                 AudioManager.Instance.PlaySfx("upgrade");
                 ++TempGrids[ButtonID].N;
                 TempGrids[ButtonID].Cost = 5 * TempGrids[ButtonID].N + 5;
+            }
+            else if (TempGrids[ButtonID].gridType.Equals(GridType.XuTai))
+            {
+                if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
+                {
+                    return;
+                }
+                processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
+                AudioManager.Instance.PlaySfx("upgrade");
             }
             else
             {
@@ -333,6 +333,7 @@ public class GridEffectCS : MonoBehaviour  //Ó¦¸ÃÃ»ÓÐÊ²Ã´ÐèÒªµ÷ÓÃµÄ£¬setaactiveÎ
         Check();
         AudioManager.Instance.PlaySfx("click");
         gameObject.SetActive(false);
+        isFirst = false;
         processManager.changeState(nextProcessState, ProcessState.None);
     }
 }

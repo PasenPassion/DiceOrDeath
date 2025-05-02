@@ -2,11 +2,23 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
-
+public class GtidPostCard
+{
+    public GameObject gameObject;
+    public GridType gridType;
+    public bool haveCoin;
+    public Debuff debuff;
+    public GtidPostCard(GameObject gameObject, GridType gridType, bool haveCoin, Debuff debuff)
+    {
+        this.gameObject = gameObject;
+        this.gridType = gridType;
+        this.haveCoin = haveCoin;
+        this.debuff = debuff;
+    }
+}
 public class GridMapGenerator : MonoBehaviour
 {
     public GridMap gridMap;
-
     ProcessManager processManager;
     public GridDetail gridDetail;
     public Dictionary<Vector2Int, GridType> grids = new Dictionary<Vector2Int, GridType>();
@@ -25,7 +37,7 @@ public class GridMapGenerator : MonoBehaviour
     public GameObject FuDuJiPrefab;
     public GameObject YeGongYanPrefab;
     public GameObject FinalPrefab;
-    Dictionary<Vector2Int, GameObject> tileInstances = new Dictionary<Vector2Int, GameObject>(); // 用于查找tile上金币
+    public Dictionary<Vector2Int, GtidPostCard> tileInstances = new Dictionary<Vector2Int, GtidPostCard>(); // 用于查找tile上金币
     void LoadPrefabs()
     {
         IntToObj.Add(1, Resources.Load<GameObject>("Prefabs/Grids/XuTai"));
@@ -70,7 +82,8 @@ public class GridMapGenerator : MonoBehaviour
 
                     GameObject gridObject = Instantiate(IntToObj[gridMap.grid[i, j]], position, Quaternion.identity, this.transform);
                     gridObject.transform.localScale = Vector3.one * minScale; // 初始缩放
-                    tileInstances.Add(gridPos, gridObject);
+                    GtidPostCard gtidPostCard = new GtidPostCard(gridObject, type, false, Debuff.None);
+                    tileInstances.Add(gridPos, gtidPostCard);
                     int index = gridMap.occupiedPositions.IndexOf(gridPos);
                     // 缩放动画（协程）
                     StartCoroutine(ScaleUp(gridObject.transform, index));
@@ -109,10 +122,10 @@ public class GridMapGenerator : MonoBehaviour
     void SpawnFinalPrefab()
     {
         Vector2Int finalPos = gridMap.occupiedPositions[gridMap.occupiedPositions.Count - 1];
-        if (tileInstances.TryGetValue(finalPos, out GameObject parentTile))
+        if (tileInstances.TryGetValue(finalPos, out GtidPostCard gtidPostCard))
         {
-            Vector3 spawnPosition = parentTile.transform.position - Vector3.up * 0.95f;
-            Instantiate(FinalPrefab, spawnPosition, FinalPrefab.transform.rotation, parentTile.transform);
+            Vector3 spawnPosition =gtidPostCard.gameObject.transform.position - Vector3.up * 0.95f;
+            Instantiate(FinalPrefab, spawnPosition, FinalPrefab.transform.rotation, gtidPostCard.gameObject.transform);
         }
     }
 
@@ -130,22 +143,16 @@ public class GridMapGenerator : MonoBehaviour
             Vector2Int pos = availablePositions[index];
             availablePositions.RemoveAt(index);
 
-            if (tileInstances.TryGetValue(pos, out GameObject parentTile))
+            if (tileInstances.TryGetValue(pos, out GtidPostCard gtidPostCard))
             {
-                Vector3 spawnPosition = parentTile.transform.position + Vector3.up * 0.8f; // 稍微浮起一点
-                GameObject instance = Instantiate(prefab, spawnPosition, prefab.transform.rotation, parentTile.transform);
+                Vector3 spawnPosition = gtidPostCard.gameObject.transform.position + Vector3.up * 0.8f; // 稍微浮起一点
+                Instantiate(prefab, spawnPosition, prefab.transform.rotation, gtidPostCard.gameObject.transform);
 
-                // 更新GridSO的Debuff
-                if (grids.TryGetValue(pos, out GridType gridType))
-                {
-                    if (GridManager.AllActiveGrids.TryGetValue(gridType, out GridSO gridSO))
-                    {
-                        if (processManager.currentGridDiceDebuff == Debuff.FuDuJi)
-                            gridSO.gridDebuffType = Debuff.FuDuJi;
-                        else if (processManager.currentGridDiceDebuff == Debuff.YeGongYan)
-                            gridSO.gridDebuffType = Debuff.YeGongYan;
-                    }
-                }
+                  if (processManager.currentGridDiceDebuff == Debuff.FuDuJi)
+                    gtidPostCard.debuff = Debuff.FuDuJi;
+                  else if (processManager.currentGridDiceDebuff == Debuff.YeGongYan)
+                    gtidPostCard.debuff = Debuff.YeGongYan;
+                   
             }
         }
     }
@@ -165,11 +172,11 @@ public class GridMapGenerator : MonoBehaviour
 
         foreach (var pos in selectedPositions)
         {
-            GameObject parentTile = tileInstances[pos];
+            GameObject parentTile = tileInstances[pos].gameObject;
             Vector3 coinPosition = parentTile.transform.position + Vector3.up * 0.8f;
             Quaternion coinRotation = CoinPrefab.transform.rotation;
             GameObject coin = Instantiate(CoinPrefab, coinPosition, coinRotation, parentTile.transform);
-            //coin.GetComponent<SpriteRenderer>().sortingOrder = 10 * pos.x + pos.y + 100;
+            tileInstances[pos].haveCoin = true;
             coin.name = "YiShu";
         }
     }
@@ -188,10 +195,9 @@ public class GridMapGenerator : MonoBehaviour
     {
         if (selectedPositions.Contains(pos))
         {
-            GameObject tile;
-            if (tileInstances.TryGetValue(pos, out tile))
+            if (tileInstances.TryGetValue(pos, out GtidPostCard gtidPostCard))
             {
-                Transform coin = tile.transform.Find("YiShu");
+                Transform coin = gtidPostCard.gameObject.transform.Find("YiShu");
                 if (coin != null)
                 {
                     processManager.ChangeCoinsNumber(1);
@@ -203,12 +209,9 @@ public class GridMapGenerator : MonoBehaviour
     }
     public Debuff WhichDebuff(Vector2Int pos)
     {
-        if (grids.TryGetValue(pos, out GridType gridType))
+        if (tileInstances.TryGetValue(pos, out GtidPostCard gtidPostCard))
         {
-            if (GridManager.AllActiveGrids.TryGetValue(gridType, out GridSO gridSO))
-            {
-                return gridSO.gridDebuffType;
-            }
+                return gtidPostCard.debuff;
         }
         return Debuff.None;
     }
@@ -233,22 +236,27 @@ public class GridMapGenerator : MonoBehaviour
     public void GridUp(Vector2Int whichGridPos)
     {
         AudioManager.Instance.PlaySfx("grid_up");
-        GameObject go = tileInstances[whichGridPos];
+        GameObject go = tileInstances[whichGridPos].gameObject;
         Vector3 targetPosition = new Vector3(go.transform.position.x, go.transform.position.y + upHeight, go.transform.position.z);
         go.transform.DOMove(targetPosition, duration);
     }
     public void GridDown(Vector2Int whichGridPos)
     {
         AudioManager.Instance.PlaySfx("grid_down");
-        GameObject go = tileInstances[whichGridPos];
+        GameObject go = tileInstances[whichGridPos].gameObject;
         Vector3 targetPosition = new Vector3(go.transform.position.x, yHeight, go.transform.position.z);
         go.transform.DOMove(targetPosition, duration);
     }
-
-
     void OnGenerateComplete()
     {
+        StartCoroutine(DelayedInit());
+    }
+
+    IEnumerator DelayedInit()
+    {
+        yield return null;  // 等待一帧
         gridDetail.Init();
         processManager.changeState(gridMap.nextState, ProcessState.None);
     }
+
 }

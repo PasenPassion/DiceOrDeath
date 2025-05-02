@@ -14,7 +14,7 @@ public class EffectCalculation : MonoBehaviour
 {
     ProcessManager processManager;
     DiceManager diceManager;
-
+    public GridMapGenerator gridMapGenerator;
 
     [Tooltip("是否有下一面得分翻倍加成效果")]
     bool have_NextMultiply_Effect = false;
@@ -42,7 +42,7 @@ public class EffectCalculation : MonoBehaviour
         processManager = ProcessManager.Instance;
         //gridManager = FindObjectOfType<GridManager>();
         diceManager = FindObjectOfType<DiceManager>();
-
+        gridMapGenerator=FindObjectOfType<GridMapGenerator>();
     }
     /// <summary>
     /// 计算最终效果
@@ -114,8 +114,8 @@ public class EffectCalculation : MonoBehaviour
         //计算日期debuff效果
         result = CalculateDateDebuff(result);
         //计算地块骰子debuff效果
-        var grid = GridManager.AllActiveGrids[gridType];
-        Debuff gridDebuff = grid.gridDebuffType;
+        var grid = gridMapGenerator.tileInstances[coordinate];
+        Debuff gridDebuff = grid.debuff;
         result = CalculateGridDiceDebuff(realPoint, gridDebuff, result);
 
 
@@ -299,7 +299,7 @@ public class EffectCalculation : MonoBehaviour
     }
     float ChuJia(int level, int touchCount)
     {
-        return (level * 2.5f + 5 + (have_AddGridValue ? Add_Grid_Value : 0)) * Mathf.Pow(2, touchCount);
+        return (level * 2.5f + 5 + (have_AddGridValue ? Add_Grid_Value : 0)) * Mathf.Pow(1.25f, touchCount);
     }
     float TaiQi(int level)
     {

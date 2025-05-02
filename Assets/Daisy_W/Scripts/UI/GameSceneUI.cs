@@ -136,7 +136,7 @@ public class GameSceneUI : MonoBehaviour
     }
     public void UpdateCS_CoinsText()
     {
-        CS_coinsText.gameObject.SetActive(true);
+        CS_coinsText.transform.parent.gameObject.SetActive(true);
         string moneyStr = processManager.coins.ToString("f0");
         string moneytext = "Coins: <sprite=10>";
         foreach (char c in moneyStr)
@@ -145,9 +145,20 @@ public class GameSceneUI : MonoBehaviour
         }
         CS_coinsText.text = moneytext;
     }
+    public void UpdateScoreText(TextMeshProUGUI text,float score)
+    {
+        text.gameObject.SetActive(true);
+        string moneyStr = score.ToString("f0");
+        string moneytext = "";
+        foreach (char c in moneyStr)
+        {
+            moneytext +=  "<sprite=" + c + ">";
+        }
+        text.text = moneytext;
+    }
     public void EndConstruction()
     {
-        CS_coinsText.gameObject.SetActive(false);
+        CS_coinsText.transform.parent.gameObject.SetActive(false);
     }
     public void SetUI(bool isActivate)
     {
@@ -165,8 +176,11 @@ public class GameSceneUI : MonoBehaviour
             weekText.text = weekText.text + "<sprite=" + c + ">";
         }
         dateText.text = "<sprite=" + (processManager.currentDate - 1) + ">";
-        currentScore.text = processManager.currentScore.ToString("f0");
-        targetScore.text = processManager.levelTargetScore.ToString("f0");
+        //currentScore.text = processManager.currentScore.ToString("f0");
+        UpdateScoreText(currentScore, processManager.currentScore);
+        //targetScore.text = processManager.levelTargetScore.ToString("f0");
+        Debug.Log(processManager.levelTargetScore.ToString("f0"));
+        UpdateScoreText(targetScore, processManager.levelTargetScore);
         coinsText.text = processManager.coins.ToString("f0");
     }
     public void addScoreOrCoins(float num, bool isScore)

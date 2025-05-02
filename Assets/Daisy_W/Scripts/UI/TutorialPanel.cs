@@ -13,6 +13,7 @@ public class TutorialPanel : MonoBehaviour
     public TextAsset TutoTextData;
     string[] tutoLines = new string[0];
     public TextMeshProUGUI TutorialText;
+    public TextMeshProUGUI TiShi;
     bool isTextFull = false;
     bool clickToFull = false;
     int textIndex = 0;

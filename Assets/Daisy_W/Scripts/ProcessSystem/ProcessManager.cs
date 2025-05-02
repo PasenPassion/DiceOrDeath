@@ -179,6 +179,12 @@ public class ProcessManager : MonoBehaviour
         UIManager.UpdateCS_CoinsText();
         processState = ProcessState.GridEffectConstruction;
         gridEffectCS.gameObject.SetActive(true);
+        StartCoroutine(DelayIdentifyGridEffect(nextState));
+    }
+
+    private IEnumerator DelayIdentifyGridEffect(ProcessState nextState)
+    {
+        yield return null; // µÈ´ýÒ»Ö¡
         gridEffectCS.IdentifyNextProcess(nextState);
     }
     /// <summary>
@@ -340,8 +346,8 @@ public class ProcessManager : MonoBehaviour
         currentDate = 1;
         AddDebuff();
 
-        if (!isNewGame)
-            levelTargetScore += 300;
+        /*if (!isNewGame)
+            levelTargetScore += 300;*/
         currentScore = 0;
         UIManager.SetUI(false);
 
@@ -399,18 +405,22 @@ public class ProcessManager : MonoBehaviour
 
         if ((currentLevel - 1) % 4 == 0)
         {
+            levelTargetScore += 300;
             changeState(ProcessState.GridEffectConstruction, ProcessState.EnterNewLevel);
         }
         else if ((currentLevel - 1) % 4 == 1)
         {
+            levelTargetScore += 200;
             changeState(ProcessState.GridEffectConstruction, ProcessState.GridProbabilityConstruction);
         }
         else if ((currentLevel - 1) % 4 == 2)
         {
+            levelTargetScore += 200;
             changeState(ProcessState.GridEffectConstruction, ProcessState.EnterNewLevel);
         }
         else if ((currentLevel - 1) % 4 == 3)
         {
+            levelTargetScore += 300;
             changeState(ProcessState.DiceConstruction, ProcessState.GridProbabilityConstruction);
         }
     }

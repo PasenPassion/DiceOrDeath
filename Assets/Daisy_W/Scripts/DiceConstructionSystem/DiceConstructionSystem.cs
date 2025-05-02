@@ -197,12 +197,12 @@ public class DiceConstructionSystem : MonoBehaviour
             if (changePointIndexList.Contains(effectIndex))
             {
                 randomEffectTypeList[i].effectType = DiceEffectType.ChangePoint;
-                randomEffectTypeList[i].cost = 5;
+                randomEffectTypeList[i].cost = 8;
             }
             else if (coexistIndexList.Contains(effectIndex))
             {
                 randomEffectTypeList[i].effectType = DiceEffectType.Coexist;
-                randomEffectTypeList[i].cost = 8;
+                randomEffectTypeList[i].cost = 10;
             }
             else if (upgradeIndexList.Contains(effectIndex))
             {
