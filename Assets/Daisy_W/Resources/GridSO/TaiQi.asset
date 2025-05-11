@@ -18,14 +18,14 @@ MonoBehaviour:
   level: 1
   probability: 0.15
   touchCount: 0
-  Effect:
-  - "\u4E0D\u4E0E\u80CE\u7D20\u5D4C\u5408 \u76F4\u63A5\u5F97\u5206"
   N: 2
-  CurrentEffect: 
+  CurrentEffect: "\u4E0D\u4E0E\u80CE\u7D20\u5D4C\u5408 \u76F4\u63A5\u5F97\u5206"
   Cost: 10
   IntType: 10
-  a: 100
+  a: 50
   b: 0
-  GridScore: 100
+  c: 0
+  d: 0
+  GridScore: 0
+  EffectTemplate: 
   sprite: {fileID: 21300000, guid: 34d536a1d235ca0469385b8ba73983d1, type: 3}
-  gridDebuffType: 0

@@ -123,20 +123,33 @@ public class DiceConstructionSystem : MonoBehaviour
     {
         AudioManager.Instance.PlaySfx("window_appear");
         diceDetailPanel.SetActive(true);
-        Vector3 pos = diceDetailPanel.transform.position;
-        pos.x = detailPanelExitX;
-        diceDetailPanel.transform.position = pos;
-        sequence.Append(diceDetailPanel.transform.DOMoveX(detailPanelEnterX, 0.3f));
+
+        // 获取 RectTransform 组件
+        RectTransform rectTransform = diceDetailPanel.GetComponent<RectTransform>();
+        // 初始位置（使用 anchoredPosition）
+        rectTransform.anchoredPosition = new Vector2(detailPanelExitX, rectTransform.anchoredPosition.y);
+        // 移动到目标位置（X 轴）
+        sequence.Append(rectTransform.DOAnchorPosX(detailPanelEnterX, 0.3f));
+        //Vector3 pos = diceDetailPanel.transform.position;
+        //pos.x = detailPanelExitX;
+        //diceDetailPanel.transform.position = pos;
+        //sequence.Append(diceDetailPanel.transform.DOMoveX(detailPanelEnterX, 0.3f));
     }
     public void ExitDiceDetailPanel(Sequence sequence)
     {
-        sequence.Append(diceDetailPanel.transform.DOMoveX(detailPanelExitX, 0.3f));
+        // 获取 RectTransform 组件
+        RectTransform rectTransform = diceDetailPanel.GetComponent<RectTransform>();
+        // 移动到目标位置（X 轴）
+        sequence.Append(rectTransform.DOAnchorPosX(detailPanelExitX, 0.3f));
+        //sequence.Append(diceDetailPanel.transform.DOMoveX(detailPanelExitX, 0.3f));
         sequence.AppendCallback(() =>
         {
             diceDetailPanel.SetActive(false);
-            Vector3 pos = diceDetailPanel.transform.position;
-            pos.x = detailPanelEnterX;
-            diceDetailPanel.transform.position = pos;
+            rectTransform.anchoredPosition = new Vector2(detailPanelEnterX, rectTransform.anchoredPosition.y);
+
+            //Vector3 pos = diceDetailPanel.transform.position;
+            //pos.x = detailPanelEnterX;
+            //diceDetailPanel.transform.position = pos;
         });
     }
     public void UpdateEffect()
@@ -214,8 +227,6 @@ public class DiceConstructionSystem : MonoBehaviour
             temp.Remove(effectIndex);
 
         }
-        //TODO: 骰子构筑概率改变
-
     }
     public void closePanel()
     {

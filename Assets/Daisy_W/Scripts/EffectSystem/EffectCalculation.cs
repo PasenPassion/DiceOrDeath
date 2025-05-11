@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
+using System.Drawing;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -27,6 +28,11 @@ public class EffectCalculation : MonoBehaviour
     [Tooltip("是否有格子底分加成效果")]
     bool have_AddGridValue = false;
     float Add_Grid_Value = 0;
+
+    int max_GridAddCoins = 20;
+    int current_GridAddCoins = 0;
+    int max_DiceAddCoins = 20;
+    int current_DiceAddCoins = 0;
 
     Dictionary<Vector2Int, GridType> grids;
 
@@ -60,26 +66,19 @@ public class EffectCalculation : MonoBehaviour
 
         var addMode = dice.AddMode;
         var points = dice.Points;
-        //通过坐标获取格子类型
-        GridType gridType = GridType.XuTai;
-        if (grids.ContainsKey(coordinate))
-        {
-            gridType = grids[coordinate];
-        }
 
-        int realPoint = points[0];
-        Vector3 tempVec = new Vector3();
+
+        Vector3 tempVec;
         switch (addMode)
         {
             //合并点数时需要分开算
             case PointAddMode.Coexist:
                 foreach (var point in points)
                 {
-                    tempVec = CalculateSingleDicePointEffect(dice, point, gridType);
+                    tempVec = CalculateSingleDicePointEffect(dice, point, coordinate);
                     float tempScore = tempVec.z;
                     if (result <= tempScore)
                     {
-                        realPoint = (int)tempVec.x;
                         scoreVec.x = tempVec.x;
                         scoreVec.y = tempVec.y;
                         result = tempScore;
@@ -88,8 +87,7 @@ public class EffectCalculation : MonoBehaviour
                 break;
             case PointAddMode.None:
                 {
-                    realPoint = points[0];
-                    tempVec = CalculateSingleDicePointEffect(dice, points[0], gridType);
+                    tempVec = CalculateSingleDicePointEffect(dice, points[0], coordinate);
                     scoreVec.x = tempVec.x;
                     scoreVec.y = tempVec.y;
                     result = tempVec.z;
@@ -103,78 +101,113 @@ public class EffectCalculation : MonoBehaviour
         if (have_NextMultiply_Effect && isNextSide)
         {
             result *= NextMultiply_Value;
-            have_NextMultiply_Effect = false;
-            isNextSide = false;
         }
         if (have_Multiply_Effect)
         {
             result *= Multiply_Value;
             have_Multiply_Effect = false;
         }
+
+        scoreVec.z = result;
+        return scoreVec;
+    }
+    /// <summary>
+    /// 移动后需要加的效果，在实际加分数前执行
+    /// </summary>
+    /// <param name="dice"></param>
+    /// <param name="coordinate"></param>
+    public void EffectAfterMoveComplete(DiceBase dice, Vector2Int coordinate)
+    {
+        //印章加金币
+        var seal = dice.Seal;
+        if (seal == Seal.CoinAdd2 && current_DiceAddCoins < max_DiceAddCoins)
+        {
+            current_DiceAddCoins += 1;
+            processManager.ChangeCoinsNumber(1);
+        }
+        //印章下一面加分
+        else if (seal == Seal.NextMultiply3)
+        {
+            NextMultiply_Value = 3;
+            have_NextMultiply_Effect = true;
+        }
+
+        //金币地块加金币
+        GridType gridType = GridType.XuTai;
+        if (grids.ContainsKey(coordinate))
+        {
+            gridType = grids[coordinate];
+        }
+        if (gridType == GridType.YiShu && current_GridAddCoins < max_GridAddCoins)
+        {
+            current_GridAddCoins += 2;
+            processManager.ChangeCoinsNumber(2);
+        }
+
+        //肤渎祭地块效果扣总分
+        var grid = gridMapGenerator.tileInstances[coordinate];
+        Debuff gridDebuff = grid.debuff;
+        if (gridDebuff == Debuff.FuDuJi && processManager.currentGridDiceDebuff == Debuff.FuDuJi)
+        {
+            processManager.currentScore *= 0.9f;
+        }
+
+        // 重置下一面总分加分效果buff
+        if (have_NextMultiply_Effect && isNextSide)
+        {
+            isNextSide = false;
+            have_NextMultiply_Effect = false;
+        }
+    }
+    /// <summary>
+    /// 计算单个骰子点数的效果
+    /// 返回值（地块基础分数，倍率，总分）
+    /// </summary>
+    Vector3 CalculateSingleDicePointEffect(DiceBase dice, int point, Vector2Int coordinate)
+    {
+        float result = 0;
+        int diceScore = 0;
+        Vector3 gridScore;
+
+        //先算骰子分数(有的可能对格子分数有影响)
+        diceScore = CalculateDiceScore(dice, point);
+
+        //通过坐标获取格子类型
+        GridType gridType = GridType.XuTai;
+        if (grids.ContainsKey(coordinate))
+        {
+            gridType = grids[coordinate];
+        }
+        //算格子分数
+        gridScore = CalculateGridScore(gridType, point);
+        result = gridScore.z;
+        ////先列出特殊情况
+        //if (gridType == GridType.TaiQi)
+        //{
+        //    result = gridScore;
+        //    return new Vector3(1, gridScore, result);
+        //}
+
+        //最后算骰子*格子得分
+        //result = diceScore * gridScore;
+
         //计算日期debuff效果
         result = CalculateDateDebuff(result);
         //计算地块骰子debuff效果
         var grid = gridMapGenerator.tileInstances[coordinate];
         Debuff gridDebuff = grid.debuff;
-        result = CalculateGridDiceDebuff(realPoint, gridDebuff, result);
+        result = CalculateGridDiceDebuff(point, gridDebuff, result);
 
-
-        scoreVec.z = result;
-        return scoreVec;
+        return new Vector3(gridScore.x, gridScore.y, result);
     }
 
-
-    /// <summary>
-    /// 计算单个骰子点数的效果
-    /// 返回值（点数，格子分数，总分）
-    /// </summary>
-    Vector3 CalculateSingleDicePointEffect(DiceBase dice, int point, GridType gridType)
+    int CalculateDiceScore(DiceBase dice, int point)
     {
-        float result = 0;
-        float diceScore = 0, gridScore = 0;
-
-        //先算骰子分数(有的可能对格子分数有影响)
-        diceScore = CalculateDiceScore(dice, point);
-
-
-        //算格子分数
-        gridScore = CalculateGridScore(gridType, point);
-
-        //先列出特殊情况
-        if (gridType == GridType.TaiQi)
-        {
-            result = gridScore;
-            return new Vector3(1, gridScore, result);
-        }
-
-        //最后算得分
-        result = diceScore * gridScore;
-
-        return new Vector3(point, gridScore, result);
-    }
-
-    float CalculateDiceScore(DiceBase dice, int point)
-    {
-        float result = point;
+        int result = point;
 
         var seal = dice.Seal;
         var material = dice.Material;
-        switch (seal)
-        {
-            case Seal.CoinAdd2:
-                {
-                    processManager.ChangeCoinsNumber(2);
-                }
-                break;
-            case Seal.NextMultiply3:
-                {
-                    NextMultiply_Value = 3;
-                    have_NextMultiply_Effect = true;
-                }
-                break;
-            default:
-                break;
-        }
+
         switch (material)
         {
             case DiceMaterial.ScoreMultiply2:
@@ -185,7 +218,7 @@ public class EffectCalculation : MonoBehaviour
                 break;
             case DiceMaterial.PointAdd2:
                 {
-                    result += 2f;
+                    result += 2;
                 }
                 break;
             case DiceMaterial.GridAdd40:
@@ -200,9 +233,9 @@ public class EffectCalculation : MonoBehaviour
         return result;
 
     }
-    float CalculateGridScore(GridType gridType, int point)
+    Vector3 CalculateGridScore(GridType gridType, int point)
     {
-        float result = 0;
+        Vector3 result = Vector3.zero;
         var grid = GridManager.AllActiveGrids[gridType];
 
         int level = grid.level;
@@ -247,65 +280,97 @@ public class EffectCalculation : MonoBehaviour
         return result;
     }
     #region 各种格子效果
-    float XuTai(int level)
+    Vector3 XuTai(int level)
     {
-        return level * 5 + 5;
+        float baseScore = level * 5 + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float power = 1;
+        float totalScore = baseScore * power;
+        return new Vector3(baseScore, power, totalScore);
     }
-    float HolyMother(int level, int point)
+    Vector3 HolyMother(int level, int point)
     {
-        return (level * 5 + 20) * (1 + point * 0.75f) + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float power = point;
+        float totalScore = baseScore * power;
+        return new Vector3(baseScore, power, totalScore);
     }
-    float QiQi(int level, int point)
+    Vector3 QiQi(int level, int point)
     {
+        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float power;
         if (point % 2 == 1)
-        {
-            return (level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0)) * (1.5f + 0.25f * level);
-        }
-        return level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+            power = 3.25f + 0.25f * level;
+        else
+            power = 1;
+        float totalScore = baseScore * power;
+        return new Vector3(baseScore, power, totalScore);
     }
-    float XueMeng(int level, int point)
+    Vector3 XueMeng(int level, int point)
     {
+        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float power;
         if (point % 2 == 0)
-        {
-            return (level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0)) * (1.5f + 0.25f * level);
-        }
-        return level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+            power = 1.5f + 0.25f * level;
+        else
+            power = 1;
+        float totalScore = baseScore * power;
+        return new Vector3(baseScore, power, totalScore);
     }
-    float TaiYi(int level, int point)
+    Vector3 TaiYi(int level, int point)
     {
+        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float power;
         if (point == 1)
-        {
-            return (level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0)) * (2 + 0.5f * level);
-        }
-        return level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+            power = 4.5f + 0.5f * level;
+        else
+            power = 1;
+        float totalScore = baseScore * power;
+        return new Vector3(baseScore, power, totalScore);
     }
-    float LingShu(int level, int point)
+    Vector3 LingShu(int level, int point)
     {
+        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float power;
         if (point == 2)
-        {
-            return (level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0)) * (2.5f + 0.25f * level);
-        }
-        return level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+            power = 2.5f + 0.25f * level;
+        else
+            power = 1;
+        float totalScore = baseScore * power;
+        return new Vector3(baseScore, power, totalScore);
     }
-    float YiShu(int level)
+    Vector3 YiShu(int level)
     {
-        processManager.ChangeCoinsNumber(2);
-        return level * 5 + 10 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 5 + 10 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float power = 1;
+        float totalScore = baseScore * power;
+        return new Vector3(baseScore, power, totalScore);
     }
-    float YongDao(int level)
+    Vector3 YongDao(int level)
     {
+        float baseScore = level * 2.5f + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
+
         int steps = diceManager.currentRightMoveSteps;
         if (diceManager.preDir == Vector2.right)
             steps++;
-        return (level * 2.5f + 5 + (have_AddGridValue ? Add_Grid_Value : 0)) * Mathf.Pow(1.75f, steps);
+        steps /= 2;
+
+        float power = Mathf.Pow(2f, steps);
+        float totalScore = baseScore * power;
+        return new Vector3(baseScore, power, totalScore);
     }
-    float ChuJia(int level, int touchCount)
+    Vector3 ChuJia(int level, int touchCount)
     {
-        return (level * 2.5f + 5 + (have_AddGridValue ? Add_Grid_Value : 0)) * Mathf.Pow(1.25f, touchCount);
+        float baseScore = level * 2.5f + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float power = Mathf.Pow(1.35f, touchCount);
+        float totalScore = baseScore * power;
+        return new Vector3(baseScore, power, totalScore);
     }
-    float TaiQi(int level)
+    Vector3 TaiQi(int level)
     {
-        return level * 100 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 50 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float power = 1;
+        float totalScore = baseScore * power;
+        return new Vector3(baseScore, power, totalScore);
     }
     #endregion
     float CalculateDateDebuff(float result)
@@ -368,12 +433,6 @@ public class EffectCalculation : MonoBehaviour
                     if (point == 4)
                     {
                         result *= 0.5f;
-                    }
-                    break;
-                case Debuff.FuDuJi:
-                    if (gridDebuff == Debuff.FuDuJi)
-                    {
-                        result *= 0.9f;
                     }
                     break;
                 case Debuff.YeGongYan:

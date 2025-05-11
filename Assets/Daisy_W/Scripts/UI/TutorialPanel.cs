@@ -136,7 +136,6 @@ public class TutorialPanel : MonoBehaviour
         {
             diceManager.canPrepare = true;
             limitDiceMove = false;
-            Debug.Log("÷’µ„“∆∂Ø");
         }
     }
     void ShowHightlightGrid(string stateName)

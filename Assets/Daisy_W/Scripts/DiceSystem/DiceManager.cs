@@ -73,6 +73,7 @@ public class DiceManager : MonoBehaviour
     Vector2Int dicePos = new Vector2Int(0, 0);
     public float gridSize = 1.2f;
     [Header("坐标和移动相关属性")]
+    bool updatedDate = false;
     public bool canPrepare = true;
     bool isPrepared = false;
     public Vector2 preDir = Vector2.zero;
@@ -531,6 +532,7 @@ public class DiceManager : MonoBehaviour
     {
         isMoving = true;
         canPrepare = false;
+        updatedDate = false;
         AudioManager.Instance.PlaySfx("move");
 
         //更新数据
@@ -569,35 +571,31 @@ public class DiceManager : MonoBehaviour
         sequence.Join(camTransform.DOMove(camTargetPos, moveTime)).SetEase(Ease.OutBounce);
         sequence.InsertCallback(moveTime * 0.95f, () =>
         {
+            //提前更新影响下一次预选的效果
+            UpdatePreEffect();
+
             canPrepare = true;
         });
     }
     void OnMoveComplete(Vector3 direction)
     {
         isMoving = false;
-        RemainingMoveSteps--;
         //拾取金币
         gridMapGenerator.CheckAndCollectCoin(currentPos);
+        //更新影响下一次预选的效果
+        UpdatePreEffect();
         //分数更新
         float result = scoreVec.z;
         processManager.currentScore += result;
         AudioManager.Instance.PlaySfx("get_score");
         UIManager.addScoreOrCoins(result, true);
-        //更新地块接触次数
-        GridType gridType = gridMapGenerator.grids[currentPos];
-        var grid = GridManager.AllActiveGrids[gridType];
-        grid.touchCount++;
+
         //关卡结算
         if (RemainingMoveSteps == 0)
         {
             processManager.changeState(ProcessState.LevelCompletion, ProcessState.None);
         }
-        //更新星期
-        currentTotalMoveSteps++;
-        if (currentTotalMoveSteps % 3 == 0)
-        {
-            processManager.ChangeDate();
-        }
+        //更新UI
         UpdateRightDice();
         gridDetail.ChangeFrame(currentPos + new Vector2Int(1, 0), currentPos + new Vector2Int(0, 1));
         gridDetail.ResetUIBgScale();
@@ -612,6 +610,31 @@ public class DiceManager : MonoBehaviour
         //    MoveAnimation(pendingMoveDirections[0]);
         //    pendingMoveDirections.RemoveAt(0);
         //}
+    }
+    void UpdatePreEffect()
+    {
+        //以日期是否更新为标志判断是否需要更新
+        if (!updatedDate)
+        {
+            RemainingMoveSteps--;
+            updateDate();
+            //移动后需要添加的效果
+            effectCalculation.EffectAfterMoveComplete(diceSides[DiceSide.Bottom].GetComponent<DiceBase>(), currentPos);
+            //更新地块接触次数
+            GridType gridType = gridMapGenerator.grids[currentPos];
+            var grid = GridManager.AllActiveGrids[gridType];
+            grid.touchCount++;
+        }
+    }
+    void updateDate()
+    {
+        //更新星期
+        currentTotalMoveSteps++;
+        if (currentTotalMoveSteps % 3 == 0)
+        {
+            processManager.ChangeDate();
+        }
+        updatedDate = true;
     }
     void RollRight()
     {
@@ -727,5 +750,16 @@ public class DiceManager : MonoBehaviour
                 dice.GetComponent<RightDice>().DisplayBackSides(false);
             }
         }
+    }
+    public void ResetDiceData()
+    {
+        DiceSideDatas = new List<DiceSideData>() {
+            new DiceSideData() { index = 0, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 1, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 2, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 3, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 4, points = new List<int>() { 3 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 5, points = new List<int>() { 4 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+        };
     }
 }

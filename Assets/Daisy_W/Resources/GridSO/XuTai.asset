@@ -18,14 +18,14 @@ MonoBehaviour:
   level: 1
   probability: 0.15
   touchCount: 0
-  Effect:
-  - "\u65E0"
   N: 2
-  CurrentEffect: 
+  CurrentEffect: "\u6CA1\u6709\u7279\u6B8A\u6548\u679C\u54E6\uFF01"
   Cost: 8
   IntType: 1
   a: 5
   b: 5
-  GridScore: 10
+  c: 0
+  d: 0
+  GridScore: 0
+  EffectTemplate: 
   sprite: {fileID: 21300000, guid: cde86285b705ede4cbeec8a0b24f1d55, type: 3}
-  gridDebuffType: 0

@@ -58,7 +58,8 @@ public class DiceUI_Info : MonoBehaviour
         }
         else
         {
-            pointText.transform.parent.gameObject.SetActive(false);
+            pointText.text = str + points[0].ToString();
+            //pointText.transform.parent.gameObject.SetActive(false);
         }
 
         DiceEffect effect;
@@ -71,8 +72,8 @@ public class DiceUI_Info : MonoBehaviour
         }
         else
         {
-            //materialText.text = "无材质";
-            materialText.transform.parent.gameObject.SetActive(false);
+            materialText.text = "无材质";
+            //materialText.transform.parent.gameObject.SetActive(false);
         }
 
 
@@ -84,8 +85,8 @@ public class DiceUI_Info : MonoBehaviour
         }
         else
         {
-            //sealText.text = "无印章";
-            sealText.transform.parent.gameObject.SetActive(false);
+            sealText.text = "无印章";
+            //sealText.transform.parent.gameObject.SetActive(false);
         }
     }
     public void UpdateSprite()
@@ -111,7 +112,7 @@ public class DiceUI_Info : MonoBehaviour
         {
             var point2 = dice.Points[2];
             pointImage[2].gameObject.SetActive(true);
-            pointImage[2].sprite = diceManager.coexistLeftSprites[point2 - 1];
+            pointImage[2].sprite = diceManager.coexistRightSprites[point2 - 1];
         }
         else
         {

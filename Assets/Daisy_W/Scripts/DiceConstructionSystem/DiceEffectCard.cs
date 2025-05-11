@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using DG.Tweening;
+using System.Collections.Generic;
 
 public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler
 {
@@ -11,6 +12,23 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
     DiceManager diceManager;
     Transform diceParent;
 
+    int max_useTimes = 3;
+    static Dictionary<DiceEffect, int> current_useTimes = new()
+    {
+        { DiceEffect.ChangePoint1,0 },
+        { DiceEffect.ChangePoint2,0 },
+        { DiceEffect.ChangePoint3,0 },
+        { DiceEffect.ChangePoint4,0 },
+        { DiceEffect.Coexist1,0 },
+        { DiceEffect.Coexist2,0 },
+        { DiceEffect.Coexist3,0 },
+        { DiceEffect.Coexist4,0 },
+        { DiceEffect.ScoreMultiply2,0 },
+        { DiceEffect.PointAdd2,0 },
+        { DiceEffect.GridAdd40,0 },
+        { DiceEffect.CoinAdd2,0 },
+        { DiceEffect.NextMultiply3,0}
+    };
     public DiceEffect effect;
     public DiceEffectType effectType;
     public int cost;
@@ -36,6 +54,23 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
     }
     public void SetOriginalData()
     {
+        //重置使用次数
+        current_useTimes = new()
+        {
+            { DiceEffect.ChangePoint1,0 },
+            { DiceEffect.ChangePoint2,0 },
+            { DiceEffect.ChangePoint3,0 },
+            { DiceEffect.ChangePoint4,0 },
+            { DiceEffect.Coexist1,0 },
+            { DiceEffect.Coexist2,0 },
+            { DiceEffect.Coexist3,0 },
+            { DiceEffect.Coexist4,0 },
+            { DiceEffect.ScoreMultiply2,0 },
+            { DiceEffect.PointAdd2,0 },
+            { DiceEffect.GridAdd40,0 },
+            { DiceEffect.CoinAdd2,0 },
+            { DiceEffect.NextMultiply3,0}
+        };
         originalPosition = transform.position;
         originalScale = transform.localScale;
     }
@@ -109,14 +144,15 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         if (targetUIWithMaxOverlap != null)
         {
             int index = targetUIWithMaxOverlap.GetSiblingIndex();
-            //先判断钱是否充足和骰子面是否还有共用的位置
-            if (!processManager.isEnoughCoins(cost) || !CanCoexist(index))
+            //先判断钱是否充足和是否可以添加该效果，可使用次数是否超出限制
+            if (!processManager.isEnoughCoins(cost) || !CanAddEffect(index) || current_useTimes[effect] >= max_useTimes)
             {
                 transform.DOMove(originalPosition, 0.4f);
                 highlightGrid.gameObject.SetActive(false);
                 return;
             }
             processManager.ChangeCoinsNumber(-cost);
+            current_useTimes[effect]++;
             //花完钱后更新刷新按钮的可交互性
             constructionSystem.SetUpdateButtonActive();
 
@@ -131,13 +167,58 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
             transform.DOMove(originalPosition, 0.4f);
         }
     }
-    bool CanCoexist(int index)
+    bool CanAddEffect(int index)
     {
         if (effectType == DiceEffectType.Coexist)
         {
-            int count = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>().Points.Count;
-            //最多三个点数共用
-            if (count >= 3)
+            int addPoint = 0;
+
+            if (effect == DiceEffect.Coexist1)
+                addPoint = 1;
+            else if (effect == DiceEffect.Coexist2)
+                addPoint = 2;
+            else if (effect == DiceEffect.Coexist3)
+                addPoint = 3;
+            else if (effect == DiceEffect.Coexist4)
+                addPoint = 4;
+
+            var points = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>().Points;
+            int count = points.Count;
+            //最多三个点数共用，不能添加已有点数
+            if (count >= 3 || points.Contains(addPoint))
+            {
+                return false;
+            }
+        }
+        else if (effectType == DiceEffectType.ChangePoint)
+        {
+            int changePoint = 0;
+
+            if (effect == DiceEffect.ChangePoint1)
+                changePoint = 1;
+            else if (effect == DiceEffect.ChangePoint2)
+                changePoint = 2;
+            else if (effect == DiceEffect.ChangePoint3)
+                changePoint = 3;
+            else if (effect == DiceEffect.ChangePoint4)
+                changePoint = 4;
+            var points = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>().Points;
+            //不能变成已有点数
+            if (points.Contains(changePoint))
+            {
+                return false;
+            }
+        }
+        else if (effectType == DiceEffectType.Upgrade)
+        {
+            var mat = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>().Material;
+            var seal = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>().Seal;
+            //不能变成已有材质或添加已有印章
+            if ((effect == DiceEffect.ScoreMultiply2 && mat == DiceMaterial.ScoreMultiply2)
+                || (effect == DiceEffect.PointAdd2 && mat == DiceMaterial.PointAdd2)
+                || (effect == DiceEffect.GridAdd40 && mat == DiceMaterial.GridAdd40)
+                || (effect == DiceEffect.CoinAdd2 && seal == Seal.CoinAdd2)
+                || (effect == DiceEffect.NextMultiply3 && seal == Seal.NextMultiply3))
             {
                 return false;
             }

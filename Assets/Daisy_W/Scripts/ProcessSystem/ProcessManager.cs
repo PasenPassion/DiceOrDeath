@@ -77,7 +77,18 @@ public class ProcessManager : MonoBehaviour
     public float currentScore = 0;
     public int levelTargetScore;
     public int coins = 20;
-
+    List<int> levelTargetScoreList = new List<int>() {
+        300,600,800,1000,
+        1300,1600,1800,2000,
+        2300,2600,2800,3000,
+        3600,4200,4600,5000,
+        5800,6600,7050,7500,
+        8250,9000,9500,10000,
+        11500,13000,14000,15000,
+        16500,18000,19000,20000,
+        30000,40000,45000,50000,
+        65000,80000,90000,100000
+    };
     List<Debuff> DateDebuffType = new()
     { Debuff.None, Debuff.ChiLun, Debuff.AnXi, Debuff.DuShenJiJia, Debuff.HuiYueLianJia };
     List<Debuff> GridDiceDebuffType = new()
@@ -97,8 +108,8 @@ public class ProcessManager : MonoBehaviour
     public EffectCalculation effectCalculation;
 
     [Tooltip("结算时间")]
-    public float settleTime = 3f;
-    bool isWin = false;
+    float settleTime = 0f;
+    //bool isWin = false;
     public bool isNewGame = true;//是否是新流程
     #endregion
     private void Awake()
@@ -210,8 +221,9 @@ public class ProcessManager : MonoBehaviour
     }
     void GenerateMap(ProcessState nextState)
     {
+        UIManager.CloseTotalCoins();
         PlayGameSceneMusic();
-        UIManager.EndConstruction();
+        //UIManager.CloseTotalCoins();
         processState = ProcessState.GenerateMap;
         gridMap.StartGenerate(nextState);
     }
@@ -247,8 +259,8 @@ public class ProcessManager : MonoBehaviour
             {
                 //流程结束，显示胜利结算界面
                 UIManager.SettleAnim(true);
-                isWin = true;
-                changeState(ProcessState.EndGame, ProcessState.None);
+                //isWin = true;
+                //changeState(ProcessState.EndGame, ProcessState.None);
                 return;
             }
             //胜利进入构筑界面
@@ -257,13 +269,13 @@ public class ProcessManager : MonoBehaviour
         else
         {
             //失败
-            AudioManager.Instance.PlaySfx("mouse_jizha");
             UIManager.SettleAnim(false);
-            changeState(ProcessState.EndGame, ProcessState.None);
+            //changeState(ProcessState.EndGame, ProcessState.None);
         }
     }
     protected virtual void EnterNewLevel()
     {
+        UIManager.CloseTotalCoins();
         UIManager.LevelChangeAnim();
         TransitionManager.Instance.LoadScene("Demo", TransitionName, 1.5f);
     }
@@ -271,9 +283,17 @@ public class ProcessManager : MonoBehaviour
     void GameOver()
     {
         processState = ProcessState.EndGame;
-        if (isWin)
-            settleTime *= 2f;//胜利动画是失败动画的两倍时间
-        EndProcess(settleTime);
+        //if (isWin)
+        //    settleTime *= 2f;//胜利动画是失败动画的两倍时间
+        EndProcess();
+    }
+    public void EndProcess()
+    {
+        SceneManager.sceneLoaded -= ChangeLevel;
+
+        TransitionManager.Instance.LoadScene("main", TransitionName, settleTime);//返回主界面
+        Destroy(gameObject);
+        ResetData();
     }
     #endregion
     #region 金币相关函数
@@ -302,26 +322,12 @@ public class ProcessManager : MonoBehaviour
     {
         effectCalculation.SetGrids(grids);
     }
-    public void EndProcess(float time)
-    {
-        SceneManager.sceneLoaded -= ChangeLevel;
-
-        TransitionManager.Instance.LoadScene("main", TransitionName, time);//返回主界面
-        Destroy(gameObject);
-        ResetData();
-    }
+    
     //重置静态数据
     void ResetData()
     {
         gridManager.ResetGridsValue();
-        DiceManager.DiceSideDatas = new List<DiceSideData>() {
-            new DiceSideData() { index = 0, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 1, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 2, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 3, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 4, points = new List<int>() { 3 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 5, points = new List<int>() { 4 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            };
+        diceManager.ResetDiceData();
     }
     protected virtual void ChangeLevel(Scene scene, LoadSceneMode mode)
     {
@@ -340,10 +346,11 @@ public class ProcessManager : MonoBehaviour
         UIManager = FindObjectOfType<GameSceneUI>();
         UIManager.processManager = this;
 
+        IncreaseScore();
         currentLevel++;
         GetCurrentLevelInfo();
         ChangeGameSceneBG();
-        IncreaseScore();
+        // IncreaseScore();
         currentDate = 1;
         AddDebuff();
 
@@ -364,15 +371,15 @@ public class ProcessManager : MonoBehaviour
     {
         if (currentLevelInfo == levelInfo.Normal)
         {
-            UIManager.ChangeBG(0);
+            UIManager.ChangeBG("normal");
         }
         else if (currentLevelInfo == levelInfo.Hard)
         {
-            UIManager.ChangeBG(1);
+            UIManager.ChangeBG("hard");
         }
         else if (currentLevelInfo == levelInfo.Boss)
         {
-            UIManager.ChangeBG(2);
+            UIManager.ChangeBG("boss");
         }
     }
     void PlayGameSceneMusic()
@@ -423,17 +430,19 @@ public class ProcessManager : MonoBehaviour
     }
     void IncreaseScore()
     {
-        if(isNewGame)
-        {
-            levelTargetScore = 300;
-        }
-        else
-        {
-            if (currentLevelInfo == levelInfo.Normal)
-                levelTargetScore += 300;
-            else
-                levelTargetScore += 200;
-        }
+        //levelTargetScore = levelTargetScoreList[currentLevel];
+        levelTargetScore = (currentLevel+1) * 250;
+        //if(isNewGame)
+        //{
+        //    levelTargetScore = 300;
+        //}
+        //else
+        //{
+        //    if (currentLevelInfo == levelInfo.Normal)
+        //        levelTargetScore += 300;
+        //    else
+        //        levelTargetScore += 200;
+        //}
     }
 
     //根据关卡数上debuff

@@ -33,7 +33,7 @@ public class GameSceneUI : MonoBehaviour
     public TextMeshProUGUI CS_coinsText;
 
     [Header("预估分数")]
-    public TextMeshProUGUI pointScore;
+    public TextMeshProUGUI powerScore;
     public TextMeshProUGUI gridScore;
     public TextMeshProUGUI totalScore;
     [Header("总分")]
@@ -69,7 +69,6 @@ public class GameSceneUI : MonoBehaviour
 
     [Header("结算界面图片")]
     public Image settleImage;
-    public Sprite[] settleSprites;
     [Header("关卡衔接图片")]
     public Image levelChangeImage;
     public Sprite[] changeLevelSprites;
@@ -81,7 +80,7 @@ public class GameSceneUI : MonoBehaviour
 
     [Header("背景图片")]
     public Image backgroundImage;
-    public Sprite[] backgroundSprites;
+    //public Sprite[] backgroundSprites;
 
     [Header("返回界面")]
     public GameObject returnPanel;
@@ -100,7 +99,7 @@ public class GameSceneUI : MonoBehaviour
     private void Update()
     {
         //出现返回主界面弹窗
-        if (Input.GetKeyDown(KeyCode.Escape)&&!diceDetailPanel.activeSelf)
+        if (Input.GetKeyDown(KeyCode.Escape) && !diceDetailPanel.activeSelf)
         {
             ShowReturnPanel();
         }
@@ -111,7 +110,7 @@ public class GameSceneUI : MonoBehaviour
     }
     public void returnMainScene()
     {
-        processManager.EndProcess(0f);
+        processManager.EndProcess();
     }
     public void HideReturnPanel()
     {
@@ -138,24 +137,24 @@ public class GameSceneUI : MonoBehaviour
     {
         CS_coinsText.transform.parent.gameObject.SetActive(true);
         string moneyStr = processManager.coins.ToString("f0");
-        string moneytext = "Coins: <sprite=10>";
+        string moneytext = "<sprite=10>";
         foreach (char c in moneyStr)
         {
             moneytext = moneytext + "<sprite=" + c + ">";
         }
         CS_coinsText.text = moneytext;
     }
-    public void UpdateScoreText(TextMeshProUGUI text,float score)
+    public void UpdateScoreText(TextMeshProUGUI text, float score)
     {
         string moneyStr = score.ToString("f0");
         string moneytext = "";
         foreach (char c in moneyStr)
         {
-            moneytext +=  "<sprite=" + c + ">";
+            moneytext += "<sprite=" + c + ">";
         }
         text.text = moneytext;
     }
-    public void EndConstruction()
+    public void CloseTotalCoins()
     {
         CS_coinsText.transform.parent.gameObject.SetActive(false);
     }
@@ -215,8 +214,8 @@ public class GameSceneUI : MonoBehaviour
         //Color color = addColor;
         //color.a = 0;
         sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
-                   /* .Join(addText.transform.DOScale(1f, 0.2f))
-                    .Join(addText.DOColor(color, 0.3f))*/;
+                     /* .Join(addText.transform.DOScale(1f, 0.2f))
+                      .Join(addText.DOColor(color, 0.3f))*/;
         sequence.Append(totalText.transform.DOScale(1f, 0.2f));
         sequence.OnComplete(() =>
         {
@@ -225,8 +224,8 @@ public class GameSceneUI : MonoBehaviour
     }
     public void updatePreScore(Vector3 preScoreVec)
     {
-        pointScore.text = preScoreVec.x.ToString("f0");
-        gridScore.text = preScoreVec.y.ToString("f0");
+        gridScore.text = preScoreVec.x.ToString("f0");
+        powerScore.text = preScoreVec.y.ToString("f0");
         totalScore.text = preScoreVec.z.ToString("f0");
     }
     public void ShowDebuff()
@@ -276,10 +275,12 @@ public class GameSceneUI : MonoBehaviour
         settleImage.gameObject.SetActive(true);
         if (!isWin)
         {
+            AudioManager.Instance.PlaySfx("fail");
             settleImage.GetComponent<Animator>().SetTrigger("lose");
         }
         else
         {
+            AudioManager.Instance.PlaySfx("win");
             settleImage.GetComponent<Animator>().SetTrigger("win");
         }
     }
@@ -305,8 +306,29 @@ public class GameSceneUI : MonoBehaviour
     {
         dateText.text = "<sprite=" + (processManager.currentDate - 1) + ">";
     }
-    public void ChangeBG(int index)
+    public void ChangeBG(string info)
     {
-        backgroundImage.sprite = backgroundSprites[index];
+        backgroundImage.GetComponent<Animator>().Play(info);
+        if (info == "normal")
+        {
+            backgroundImage.transform.GetChild(0).DORotate(new Vector3(0, 0, -360), 15, RotateMode.LocalAxisAdd)
+            .SetSpeedBased(true)
+            .SetLoops(-1, LoopType.Restart)
+            .SetEase(Ease.Linear);
+
+            backgroundImage.transform.GetChild(1).DORotate(new Vector3(0, 0, 360), 15, RotateMode.LocalAxisAdd)
+            .SetSpeedBased(true)
+            .SetLoops(-1, LoopType.Restart)
+            .SetEase(Ease.Linear);
+        }
+    }
+    public void GameOver()
+    {
+        Animator anim = settleImage.GetComponent<Animator>();
+        AnimatorStateInfo stateInfo = anim.GetCurrentAnimatorStateInfo(0);
+        if (stateInfo.normalizedTime > 0.95f)
+        {
+            processManager.changeState(ProcessState.EndGame, ProcessState.None);
+        }
     }
 }

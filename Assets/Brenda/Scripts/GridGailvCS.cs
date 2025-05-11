@@ -147,7 +147,7 @@ public class GridGailvCS : MonoBehaviour
     {
         if (ChooseOne != null)
         {
-            if (!processManager.isEnoughCoins(spendMoney))
+            if (CreateObj.Count<=1||!processManager.isEnoughCoins(spendMoney)|| ChooseOne.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount<=0.0001f)
             {
                 return;
             }
@@ -165,7 +165,7 @@ public class GridGailvCS : MonoBehaviour
     {
         if (ChooseOne != null)
         {
-            if (!processManager.isEnoughCoins(spendMoney))
+            if (CreateObj.Count <= 1 || !processManager.isEnoughCoins(spendMoney)||ChooseOne.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount >=1)
             {
                 return;
             }

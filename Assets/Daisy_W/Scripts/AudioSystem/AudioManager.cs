@@ -75,7 +75,6 @@ public class AudioManager : MonoBehaviour
         musicSource.clip = newClip;
         // 设置新音乐的播放位置（不超过音乐长度）
         float startTime = Mathf.Min(currentPlaybackTime, newClip.length - 0.1f);
-        Debug.Log("Start time: " + startTime);
         musicSource.time = startTime;
         musicSource.Play();
 

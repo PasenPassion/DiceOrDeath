@@ -86,6 +86,7 @@ public class TutorialProcessManager : ProcessManager
     }
     protected override void EnterNewLevel()
     {
+        UIManager.CloseTotalCoins();
         UIManager.LevelChangeAnim();
         TransitionManager.Instance.LoadScene("Tutorial", TransitionName, 1.5f);
     }

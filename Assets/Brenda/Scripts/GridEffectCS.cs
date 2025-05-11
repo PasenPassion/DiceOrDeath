@@ -138,8 +138,10 @@ public class GridEffectCS : MonoBehaviour
         {
             GridImageList[i].sprite = TempGrids[i].sprite;
             spendMoneyAndUpdateText(GridMoneyCostTextList[i], TempGrids[i].Cost, true);
-            int a = Random.Range(0, TempGrids[i].Effect.Count);
-            TempGrids[i].CurrentEffect = TempGrids[i].Effect[a];
+            if (TempGrids[i].gridType.Equals(GridType.XueMeng) || TempGrids[i].gridType.Equals(GridType.QiQi) || TempGrids[i].gridType.Equals(GridType.TaiYi) || TempGrids[i].gridType.Equals(GridType.LingShu))
+            {
+                TempGrids[i].CurrentEffect = string.Format(TempGrids[i].EffectTemplate, TempGrids[i].ComputePow(TempGrids[i].level));
+            }
             if (!TempGrids[i].isActivated)
             {
                 ButtonImageList[i].sprite = BuyImg;
@@ -151,8 +153,10 @@ public class GridEffectCS : MonoBehaviour
             GridEffectTextList[i].text = TempGrids[i].CurrentEffect;
             GridNameTextList[i].text = TempGrids[i].Name;
             GridLevelTextList[i].text = TempGrids[i].level.ToString();
-            CurrentScoreText[i].text = TempGrids[i].GridScore.ToString();
+                CurrentScoreText[i].text = TempGrids[i].GridScore.ToString();
             float nextScore = TempGrids[i].ComputeGridScore(TempGrids[i].level + 1);
+            if (!TempGrids[i].isActivated)
+                nextScore = TempGrids[i].ComputeGridScore(1);
             AfterScoreText[i].text = nextScore.ToString();
         }
         ShuaXinCount++;
@@ -196,6 +200,11 @@ public class GridEffectCS : MonoBehaviour
             }
             ButtonImageList[ButtonID].sprite = QiangHuaImg;
             spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost, true);
+            spendMoneyAndUpdateText(GridLevelTextList[ButtonID], TempGrids[ButtonID].level, false);
+            TempGrids[ButtonID].GridScore = TempGrids[ButtonID].ComputeGridScore(1);
+            float nextScore = TempGrids[ButtonID].ComputeGridScore(2);
+            CurrentScoreText[ButtonID].text = TempGrids[ButtonID].GridScore.ToString();
+            AfterScoreText[ButtonID].text = nextScore.ToString();
             TempGrids[ButtonID].isActivated = true;
         }
         else if (TempGrids[ButtonID].isActivated)
@@ -208,17 +217,6 @@ public class GridEffectCS : MonoBehaviour
                 }
                 processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
                 AudioManager.Instance.PlaySfx("upgrade");
-                //    ++TempGrids[ButtonID].N;
-                //    TempGrids[ButtonID].Cost = 5 * TempGrids[ButtonID].N + 5;
-                //}
-                //else if (TempGrids[ButtonID].gridType.Equals(GridType.XuTai))
-                //{
-                //    if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
-                //    {
-                //        return;
-                //    }
-                //    processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
-                //AudioManager.Instance.PlaySfx("upgrade");
             }
             else
             {
@@ -233,6 +231,11 @@ public class GridEffectCS : MonoBehaviour
 
             }
             TempGrids[ButtonID].level++;
+            if (TempGrids[ButtonID].gridType.Equals(GridType.XueMeng) || TempGrids[ButtonID].gridType.Equals(GridType.QiQi) || TempGrids[ButtonID].gridType.Equals(GridType.TaiYi) || TempGrids[ButtonID].gridType.Equals(GridType.LingShu))
+            {
+                TempGrids[ButtonID].CurrentEffect = string.Format(TempGrids[ButtonID].EffectTemplate, TempGrids[ButtonID].ComputePow(TempGrids[ButtonID].level));
+            }
+            GridEffectTextList[ButtonID].text = TempGrids[ButtonID].CurrentEffect;
             TempGrids[ButtonID].GridScore = TempGrids[ButtonID].ComputeGridScore(TempGrids[ButtonID].level);
             float nextScore = TempGrids[ButtonID].ComputeGridScore(TempGrids[ButtonID].level + 1);
             spendMoneyAndUpdateText(GridLevelTextList[ButtonID], TempGrids[ButtonID].level, false);
