@@ -1,0 +1,5 @@
+ScoreMultiply2|材质：该面得分*2
+PointAdd2|材质：该面计分时点数底数+2
+GridAdd40|材质：得分时该面接触的地块底分+40
+CoinAdd2|印章：该面得分时金币+2
+NextMultiply3|印章：着地时使下一面得分*3
