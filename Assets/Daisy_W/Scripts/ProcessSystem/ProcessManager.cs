@@ -195,8 +195,8 @@ public class ProcessManager : MonoBehaviour
 
     private IEnumerator DelayIdentifyGridEffect(ProcessState nextState)
     {
-        gridEffectCS.IdentifyNextProcess(nextState);
         yield return null; // 等待一帧
+        gridEffectCS.IdentifyNextProcess(nextState);
     }
     /// <summary>
     /// 显示格子概率构筑窗口

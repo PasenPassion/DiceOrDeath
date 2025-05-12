@@ -102,7 +102,7 @@ public class GridEffectCS : MonoBehaviour
         BuyGridList.Clear();
         foreach (GridSO gridso in GridManager.AllGrids.Values)
         {
-            gridso.N = 2;
+            gridso.N = 1;
             if (gridso.isActivated)
             {
                 if (gridso.gridType.Equals(GridType.TaiQi))
@@ -167,7 +167,10 @@ public class GridEffectCS : MonoBehaviour
             GridEffectTextList[i].text = TempGrids[i].CurrentEffect;
             GridNameTextList[i].text = TempGrids[i].Name;
             GridLevelTextList[i].text = TempGrids[i].level.ToString();
-            CurrentScoreText[i].text = TempGrids[i].GridScore.ToString();
+            if (TempGrids[i].isActivated)
+                CurrentScoreText[i].text = TempGrids[i].ComputeGridScore(TempGrids[i].level).ToString();
+            else
+                CurrentScoreText[i].text = "0";
             float nextScore = TempGrids[i].ComputeGridScore(TempGrids[i].level + 1);
             if (!TempGrids[i].isActivated)
                 nextScore = TempGrids[i].ComputeGridScore(1);

@@ -355,7 +355,7 @@ public class EffectCalculation : MonoBehaviour
             steps++;
         float baseScore = steps * (30 + level * 10) + (have_AddGridValue ? Add_Grid_Value : 0);
 
-        float power = Mathf.Pow(2f, steps);
+        float power = 1;
         float totalScore = baseScore * power;
         return new Vector3(baseScore, power, totalScore);
     }

@@ -22,8 +22,8 @@ MonoBehaviour:
   CurrentEffect: "\u4E0E\u80CE\u7D20\u5D4C\u5408\u65F6\u83B7\u5F972\u91D1\u5E01\uFF08\u4E0A\u965020\uFF09"
   Cost: 15
   IntType: 7
-  a: 0
-  b: 0
+  a: 5
+  b: 10
   c: 1
   d: 4
   GridScore: 0
