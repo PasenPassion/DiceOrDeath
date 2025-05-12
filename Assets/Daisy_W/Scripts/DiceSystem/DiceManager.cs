@@ -548,6 +548,7 @@ public class DiceManager : MonoBehaviour
         if (isTuto && currentPos.x == 11 && currentPos.y == 8)
         {
             isTuto = false;
+            gridDetail.HideDetail();
             processManager.ShowDialog(16, 1);
         }
         //计算目标位置和旋转
@@ -593,6 +594,8 @@ public class DiceManager : MonoBehaviour
         //关卡结算
         if (RemainingMoveSteps == 0)
         {
+            //隐藏地块详情
+            gridDetail.HideDetail();
             processManager.changeState(ProcessState.LevelCompletion, ProcessState.None);
         }
         //更新UI

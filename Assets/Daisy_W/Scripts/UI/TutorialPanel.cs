@@ -24,11 +24,15 @@ public class TutorialPanel : MonoBehaviour
     Coroutine showTextCoroutine;
     //某些对话需要限制骰子移动
     public static bool limitDiceMove = false;
+    List<int> AntiWrongClick = new()
+    {
+        17,20
+    };
     private void Start()
     {
         diceManager = FindObjectOfType<DiceManager>();
         tutorialProcessManager = FindObjectOfType<TutorialProcessManager>();
-        
+
         LoadTutorialData();
 
     }
@@ -48,7 +52,7 @@ public class TutorialPanel : MonoBehaviour
     public void DisplayTutorialText(int textIndex, int remainDialogCount)
     {
         gameObject.SetActive(true);
-        if (textIndex == 20)
+        if (AntiWrongClick.Contains(textIndex))
         {
             transform.GetChild(0).gameObject.SetActive(true);
         }
@@ -96,7 +100,7 @@ public class TutorialPanel : MonoBehaviour
     }
     private void Update()
     {
-        if ((Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space)) && textIndex != 20)
+        if ((Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space)) /*&& !AntiWrongClick.Contains(textIndex)*/)
         {
             ClickTuto();
         }

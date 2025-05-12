@@ -40,11 +40,7 @@ public class TutorialProcessManager : ProcessManager
         }
         else
             GridManager.isXinShouFirstTime = false;
-        if (isFirstDebuffAppear && currentDateDebuff != Debuff.None)
-        {
-            ShowDialog(21, 2);
-            isFirstDebuffAppear = false;
-        }
+        
     }
 
     #region ×´Ì¬ÇÐ»»º¯Êý¸²Ð´
@@ -55,6 +51,11 @@ public class TutorialProcessManager : ProcessManager
             ShowDialog(0, 5);
         }
         base.GameStart();
+        if (isFirstDebuffAppear && currentDateDebuff != Debuff.None)
+        {
+            ShowDialog(21, 2);
+            isFirstDebuffAppear = false;
+        }
     }
     protected override void DisplayGridEffectConstructionWindow(ProcessState nextState)
     {
@@ -83,12 +84,6 @@ public class TutorialProcessManager : ProcessManager
             isFirstDiceEffect = false;
         }
         base.DisplayDiceConstructionWindow(nextState);
-    }
-    protected override void EnterNewLevel()
-    {
-        UIManager.CloseTotalCoins();
-        UIManager.LevelChangeAnim();
-        TransitionManager.Instance.LoadScene("Tutorial", TransitionName, 1.5f);
     }
     #endregion
     public override void ShowDialog(int index, int dialogCount)

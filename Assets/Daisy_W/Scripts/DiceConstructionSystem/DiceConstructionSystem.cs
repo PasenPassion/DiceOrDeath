@@ -59,8 +59,11 @@ public class DiceConstructionSystem : MonoBehaviour
 
     public GameObject diceDetailPanel;
     public GameObject effectPanel;
+    public GameObject rightUI;
     public float detailPanelExitX = -10f;
     public float detailPanelEnterX = -2f;
+    public float rightUIExitX = -10f;
+    public float rightUIEnterX = -2f;
     public Transform diceParent;
     public Transform effectParent;
     public TextMeshProUGUI updateMoneyText;
@@ -125,11 +128,13 @@ public class DiceConstructionSystem : MonoBehaviour
         diceDetailPanel.SetActive(true);
 
         // 获取 RectTransform 组件
-        RectTransform rectTransform = diceDetailPanel.GetComponent<RectTransform>();
+        RectTransform detailPanelRectTransform = diceDetailPanel.GetComponent<RectTransform>();
+        RectTransform rightUIRectTransform = rightUI.GetComponent<RectTransform>();
         // 初始位置（使用 anchoredPosition）
-        rectTransform.anchoredPosition = new Vector2(detailPanelExitX, rectTransform.anchoredPosition.y);
+        detailPanelRectTransform.anchoredPosition = new Vector2(detailPanelExitX, detailPanelRectTransform.anchoredPosition.y);
         // 移动到目标位置（X 轴）
-        sequence.Append(rectTransform.DOAnchorPosX(detailPanelEnterX, 0.3f));
+        sequence.Append(detailPanelRectTransform.DOAnchorPosX(detailPanelEnterX, 0.3f));
+        sequence.Join(rightUIRectTransform.DOAnchorPosX(rightUIExitX, 0.3f));
         //Vector3 pos = diceDetailPanel.transform.position;
         //pos.x = detailPanelExitX;
         //diceDetailPanel.transform.position = pos;
@@ -138,14 +143,16 @@ public class DiceConstructionSystem : MonoBehaviour
     public void ExitDiceDetailPanel(Sequence sequence)
     {
         // 获取 RectTransform 组件
-        RectTransform rectTransform = diceDetailPanel.GetComponent<RectTransform>();
+        RectTransform detailPanelRectTransform = diceDetailPanel.GetComponent<RectTransform>();
+        RectTransform rightUIRectTransform = rightUI.GetComponent<RectTransform>();
         // 移动到目标位置（X 轴）
-        sequence.Append(rectTransform.DOAnchorPosX(detailPanelExitX, 0.3f));
+        sequence.Append(detailPanelRectTransform.DOAnchorPosX(detailPanelExitX, 0.3f));
+        sequence.Join(rightUIRectTransform.DOAnchorPosX(rightUIEnterX, 0.3f));
         //sequence.Append(diceDetailPanel.transform.DOMoveX(detailPanelExitX, 0.3f));
         sequence.AppendCallback(() =>
         {
             diceDetailPanel.SetActive(false);
-            rectTransform.anchoredPosition = new Vector2(detailPanelEnterX, rectTransform.anchoredPosition.y);
+            detailPanelRectTransform.anchoredPosition = new Vector2(detailPanelEnterX, detailPanelRectTransform.anchoredPosition.y);
 
             //Vector3 pos = diceDetailPanel.transform.position;
             //pos.x = detailPanelEnterX;

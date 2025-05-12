@@ -66,6 +66,7 @@ public class ProcessManager : MonoBehaviour
 {
     #region         变量
     public static ProcessManager Instance;
+    public bool isTuto = false;
     public GameSceneUI UIManager;
     public ProcessState processState = ProcessState.GridEffectConstruction;
     [Header("场景切换方式")]
@@ -229,6 +230,7 @@ public class ProcessManager : MonoBehaviour
     }
     protected virtual void GameStart()
     {
+        UIManager.showUpUI();
         //开始第一次游戏后不视为新流程
         if (isNewGame)
         {
@@ -247,13 +249,7 @@ public class ProcessManager : MonoBehaviour
         if (currentScore >= levelTargetScore)
         {
             //成功，获得金币
-            if (currentLevelInfo == levelInfo.Boss)
-                coins += 5;
-            else if (currentLevelInfo == levelInfo.Hard)
-                coins += 4;
-            else
-                coins += 3;
-            UIManager.addScoreOrCoins(coins, false);
+            GetWinCoins();
 
             if (currentLevel == 40)
             {
@@ -273,13 +269,35 @@ public class ProcessManager : MonoBehaviour
             //changeState(ProcessState.EndGame, ProcessState.None);
         }
     }
+    void GetWinCoins()
+    {
+        if (currentLevelInfo == levelInfo.Boss)
+            coins += 5;
+        else if (currentLevelInfo == levelInfo.Hard)
+            coins += 4;
+        else
+            coins += 3;
+        UIManager.addScoreOrCoins(coins, false);
+    }
     protected virtual void EnterNewLevel()
     {
         UIManager.CloseTotalCoins();
-        UIManager.LevelChangeAnim();
-        TransitionManager.Instance.LoadScene("Demo", TransitionName, 1.5f);
-    }
+        //记录小boss关的日期debuff
+        Debuff lastDateDebuff = Debuff.None;
+        if (currentLevelInfo == levelInfo.Hard)
+        {
+            lastDateDebuff = currentDateDebuff;
+        }
 
+        SetNewLevelInfo();
+        AddDebuff();
+
+        UIManager.LevelChangeAnim(lastDateDebuff);
+        if (!isTuto)
+            TransitionManager.Instance.LoadScene("Demo", TransitionName, 1.5f);
+        else
+            TransitionManager.Instance.LoadScene("Tutorial", TransitionName, 1.5f);
+    }
     void GameOver()
     {
         processState = ProcessState.EndGame;
@@ -322,7 +340,7 @@ public class ProcessManager : MonoBehaviour
     {
         effectCalculation.SetGrids(grids);
     }
-    
+
     //重置静态数据
     void ResetData()
     {
@@ -335,6 +353,7 @@ public class ProcessManager : MonoBehaviour
         {
             GridManager.isXinShou = false;
             GridManager.isXinShouFirstTime = false;
+            SetNewLevelInfo();
         }
 
         //重新赋值管理器
@@ -345,20 +364,6 @@ public class ProcessManager : MonoBehaviour
         effectCalculation = FindObjectOfType<EffectCalculation>();
         UIManager = FindObjectOfType<GameSceneUI>();
         UIManager.processManager = this;
-
-        IncreaseScore();
-        currentLevel++;
-        GetCurrentLevelInfo();
-        ChangeGameSceneBG();
-        // IncreaseScore();
-        currentDate = 1;
-        AddDebuff();
-
-        /*if (!isNewGame)
-            levelTargetScore += 300;*/
-        currentScore = 0;
-        UIManager.SetUI(false);
-
         diceConstructionSystem = FindObjectOfType<DiceConstructionSystem>();
         //diceConstructionSystem.gameObject.SetActive(false);
         gridEffectCS = FindObjectOfType<GridEffectCS>();
@@ -366,6 +371,19 @@ public class ProcessManager : MonoBehaviour
         gridProbabilityCS = FindObjectOfType<GridGailvCS>();
         gridProbabilityCS.gameObject.SetActive(false);
 
+        ChangeGameSceneBG();
+        // SetTargetScore();
+        UIManager.ShowDebuff();
+
+        UIManager.SetUI(false);
+    }
+    void SetNewLevelInfo()
+    {
+        SetTargetScore();
+        currentLevel++;
+        GetCurrentLevelInfo();
+        currentDate = 1;
+        currentScore = 0;
     }
     void ChangeGameSceneBG()
     {
@@ -428,7 +446,7 @@ public class ProcessManager : MonoBehaviour
             changeState(ProcessState.DiceConstruction, ProcessState.GridProbabilityConstruction);
         }
     }
-    void IncreaseScore()
+    void SetTargetScore()
     {
         levelTargetScore = levelTargetScoreList[currentLevel];
         //levelTargetScore = (currentLevel+1) * 250;
@@ -472,7 +490,6 @@ public class ProcessManager : MonoBehaviour
             currentDateDebuff = Debuff.None;
             currentGridDiceDebuff = Debuff.None;
         }
-        UIManager.ShowDebuff();
     }
     void GetCurrentLevelInfo()
     {
