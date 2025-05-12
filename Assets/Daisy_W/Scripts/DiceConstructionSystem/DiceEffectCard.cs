@@ -54,7 +54,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
     }
     public void SetOriginalData()
     {
-        //ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½Ã´ï¿½ï¿½ï¿½
+        //ÖØÖÃÊ¹ÓÃ´ÎÊý
         current_useTimes = new()
         {
             { DiceEffect.ChangePoint1,0 },
@@ -91,19 +91,19 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         //int cost;
         //if (effectType == DiceEffectType.ChangePoint)
         //{
-        //    cost = 7;
+        //    cost = 8;
         //}
         //else if (effectType == DiceEffectType.Coexist)
         //{
-        //    cost = 9;
+        //    cost = 10;
         //}
         //else if (effectType == DiceEffectType.Upgrade)
         //{
-        //    cost = 10;
+        //    cost = 12;
         //}
         //else
         //    cost = 0;
-        detailText.text = "cost: " + cost + '\n' + "Ð§ï¿½ï¿½:" + description;
+        detailText.text = "cost: " + cost + '\n' + "Ð§¹û:" + description;
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -136,7 +136,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
             highlightGrid.gameObject.SetActive(false);
         }
     }
-    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ¬ï¿½ï¿½ï¿½ï¿½
+    //´¦Àí¿¨Æ¬¸²¸Ç
     private void ProcessCardDrop()
     {
         RectTransform targetUIWithMaxOverlap = GetTargetUIWithMaxOverlap();
@@ -144,7 +144,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         if (targetUIWithMaxOverlap != null)
         {
             int index = targetUIWithMaxOverlap.GetSiblingIndex();
-            //ï¿½ï¿½ï¿½Ð¶ï¿½Ç®ï¿½Ç·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¸ï¿½Ð§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½Ã´ï¿½ï¿½ï¿½ï¿½Ç·ñ³¬³ï¿½ï¿½ï¿½ï¿½ï¿½
+            //ÏÈÅÐ¶ÏÇ®ÊÇ·ñ³ä×ãºÍÊÇ·ñ¿ÉÒÔÌí¼Ó¸ÃÐ§¹û£¬¿ÉÊ¹ÓÃ´ÎÊýÊÇ·ñ³¬³öÏÞÖÆ
             if (!processManager.isEnoughCoins(cost) || !CanAddEffect(index) || current_useTimes[effect] >= max_useTimes)
             {
                 transform.DOMove(originalPosition, 0.4f);
@@ -153,7 +153,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
             }
             processManager.ChangeCoinsNumber(-cost);
             current_useTimes[effect]++;
-            //ï¿½ï¿½ï¿½ï¿½Ç®ï¿½ï¿½ï¿½ï¿½ï¿½Ë¢ï¿½Â°ï¿½Å¥ï¿½Ä¿É½ï¿½ï¿½ï¿½ï¿½ï¿½
+            //»¨ÍêÇ®ºó¸üÐÂË¢ÐÂ°´Å¥µÄ¿É½»»¥ÐÔ
             constructionSystem.SetUpdateButtonActive();
 
             highlightGrid.gameObject.SetActive(false);
@@ -163,7 +163,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         }
         else
         {
-            //ï¿½Øµï¿½Ô­Î»
+            //»Øµ½Ô­Î»
             transform.DOMove(originalPosition, 0.4f);
         }
     }
@@ -184,7 +184,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
 
             var points = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>().Points;
             int count = points.Count;
-            //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ðµï¿½ï¿½ï¿½
+            //×î¶àÈý¸öµãÊý¹²ÓÃ£¬²»ÄÜÌí¼ÓÒÑÓÐµãÊý
             if (count >= 3 || points.Contains(addPoint))
             {
                 return false;
@@ -203,7 +203,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
             else if (effect == DiceEffect.ChangePoint4)
                 changePoint = 4;
             var points = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>().Points;
-            //ï¿½ï¿½ï¿½Ü±ï¿½ï¿½ï¿½ï¿½ï¿½Ðµï¿½ï¿½ï¿½
+            //²»ÄÜ±ä³ÉÒÑÓÐµãÊý
             if (points.Contains(changePoint))
             {
                 return false;
@@ -213,7 +213,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         {
             var mat = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>().Material;
             var seal = diceManager.DiceRoot.GetChild(index).GetComponent<DiceBase>().Seal;
-            //ï¿½ï¿½ï¿½Ü±ï¿½ï¿½ï¿½ï¿½ï¿½Ð²ï¿½ï¿½Ê»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¡ï¿½ï¿½
+            //²»ÄÜ±ä³ÉÒÑÓÐ²ÄÖÊ»òÌí¼ÓÒÑÓÐÓ¡ÕÂ
             if ((effect == DiceEffect.ScoreMultiply2 && mat == DiceMaterial.ScoreMultiply2)
                 || (effect == DiceEffect.PointAdd2 && mat == DiceMaterial.PointAdd2)
                 || (effect == DiceEffect.GridAdd40 && mat == DiceMaterial.GridAdd40)
@@ -225,7 +225,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         }
         return true;
     }
-    //ï¿½Ãµï¿½ï¿½ë¿¨Æ¬ï¿½Øµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¿ï¿½ï¿½UI
+    //µÃµ½Óë¿¨Æ¬ÖØµþÃæ»ý×î´óµÄÄ¿±êUI
     private RectTransform GetTargetUIWithMaxOverlap()
     {
         RectTransform targetUIWithMaxOverlap = null;
@@ -248,7 +248,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         return targetUIWithMaxOverlap;
     }
 
-    //ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å¿ï¿½Æ¬ï¿½ï¿½Ð§
+    //³É¹¦Ìí¼ÓÐ§¹û£¬¸üÐÂ÷»×ÓÃæµÄÐ§¹û£¬²¥·Å¿¨Æ¬¶¯Ð§
     private void ApplyEffectAndAnimate(RectTransform targetUIWithMaxOverlap)
     {
         AudioManager.Instance.PlaySfx("add_dice_effect");
@@ -266,7 +266,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         sequence.Append(transform.DOScale(originalScale, 0.5f));
     }
 
-    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½UIï¿½Ç·ï¿½ï¿½Øµï¿½
+    //¼ì²éÁ½¸öUIÊÇ·ñÖØµþ
     private bool IsOverlapping(RectTransform rect1, RectTransform rect2)
     {
         Rect r1 = GetScreenRect(rect1);
@@ -274,7 +274,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         return r1.Overlaps(r2);
     }
 
-    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½UIï¿½ï¿½ï¿½Øµï¿½ï¿½ï¿½ï¿½
+    //¼ÆËãÁ½¸öUIµÄÖØµþÃæ»ý
     private float CalculateOverlapArea(RectTransform rect1, RectTransform rect2)
     {
         Rect r1 = GetScreenRect(rect1);
@@ -286,7 +286,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         return xOverlap * yOverlap;
     }
 
-    //ï¿½ï¿½È¡UIï¿½ï¿½ï¿½ï¿½Ä»ï¿½Ïµï¿½Rect
+    //»ñÈ¡UIÔÚÆÁÄ»ÉÏµÄRect
     private Rect GetScreenRect(RectTransform rectTransform)
     {
         Vector3[] corners = new Vector3[4];

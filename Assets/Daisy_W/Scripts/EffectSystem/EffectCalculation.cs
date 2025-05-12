@@ -17,19 +17,19 @@ public class EffectCalculation : MonoBehaviour
     DiceManager diceManager;
     public GridMapGenerator gridMapGenerator;
 
-    [Tooltip("ï¿½Ç·ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½Ã·Ö·ï¿½ï¿½ï¿½ï¿½Ó³ï¿½Ð§ï¿½ï¿½")]
+    [Tooltip("ÊÇ·ñÓÐÏÂÒ»ÃæµÃ·Ö·­±¶¼Ó³ÉÐ§¹û")]
     bool have_NextMultiply_Effect = false;
     float NextMultiply_Value = 0;
     bool isNextSide = false;
-    [Tooltip("ï¿½Ç·ï¿½ï¿½ÐµÃ·Ö·ï¿½ï¿½ï¿½ï¿½Ó³ï¿½Ð§ï¿½ï¿½")]
+    [Tooltip("ÊÇ·ñÓÐµÃ·Ö·­±¶¼Ó³ÉÐ§¹û")]
     bool have_Multiply_Effect = false;
     float Multiply_Value = 0;
 
-    [Tooltip("ï¿½Ç·ï¿½ï¿½Ð¸ï¿½ï¿½Óµ×·Ö¼Ó³ï¿½Ð§ï¿½ï¿½")]
+    [Tooltip("ÊÇ·ñÓÐ¸ñ×Óµ×·Ö¼Ó³ÉÐ§¹û")]
     bool have_AddGridValue = false;
     float Add_Grid_Value = 0;
 
-    int max_GridAddCoins = 5;
+    int max_GridAddCoins = 20;
     int current_GridAddCoins = 0;
     int max_DiceAddCoins = 5;
     int current_DiceAddCoins = 0;
@@ -51,13 +51,13 @@ public class EffectCalculation : MonoBehaviour
         gridMapGenerator = FindObjectOfType<GridMapGenerator>();
     }
     /// <summary>
-    /// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½
+    /// ¼ÆËã×îÖÕÐ§¹û
     /// </summary>
-    /// <param name="dice">ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½</param>
-    /// <param name="coordinate">ï¿½ï¿½ï¿½ï¿½</param>
+    /// <param name="dice">÷»×ÓÃæ</param>
+    /// <param name="coordinate">×ø±ê</param>
     public Vector3 CalculateFinalEffect(DiceBase dice, Vector2Int coordinate)
     {
-        Vector3 scoreVec = Vector3.zero;//xÎªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½yÎªï¿½ï¿½ï¿½Ó·ï¿½ï¿½ï¿½ï¿½ï¿½zÎªï¿½Ü·ï¿½
+        Vector3 scoreVec = Vector3.zero;//xÎªµãÊý£¬yÎª¸ñ×Ó·ÖÊý£¬zÎª×Ü·Ö
         float result = 0;
 
         have_AddGridValue = false;
@@ -71,7 +71,7 @@ public class EffectCalculation : MonoBehaviour
         Vector3 tempVec;
         switch (addMode)
         {
-            //ï¿½Ï²ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½Òªï¿½Ö¿ï¿½ï¿½ï¿½
+            //ºÏ²¢µãÊýÊ±ÐèÒª·Ö¿ªËã
             case PointAddMode.Coexist:
                 foreach (var point in points)
                 {
@@ -97,7 +97,7 @@ public class EffectCalculation : MonoBehaviour
                 break;
         }
 
-        //ï¿½Ü·Öµï¿½ï¿½ï¿½Ð§ï¿½ï¿½
+        //×Ü·Öµþ¼ÓÐ§¹û
         if (have_NextMultiply_Effect && isNextSide)
         {
             result *= NextMultiply_Value;
@@ -112,27 +112,27 @@ public class EffectCalculation : MonoBehaviour
         return scoreVec;
     }
     /// <summary>
-    /// ï¿½Æ¶ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½Óµï¿½Ð§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Êµï¿½Ê¼Ó·ï¿½ï¿½ï¿½Ç°Ö´ï¿½ï¿½
+    /// ÒÆ¶¯ºóÐèÒª¼ÓµÄÐ§¹û£¬ÔÚÊµ¼Ê¼Ó·ÖÊýÇ°Ö´ÐÐ
     /// </summary>
     /// <param name="dice"></param>
     /// <param name="coordinate"></param>
     public void EffectAfterMoveComplete(DiceBase dice, Vector2Int coordinate)
     {
-        //Ó¡ï¿½Â¼Ó½ï¿½ï¿½
+        //Ó¡ÕÂ¼Ó½ð±Ò
         var seal = dice.Seal;
         if (seal == Seal.CoinAdd2 && current_DiceAddCoins < max_DiceAddCoins)
         {
             current_DiceAddCoins += 1;
             processManager.ChangeCoinsNumber(1);
         }
-        //Ó¡ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½Ó·ï¿½
+        //Ó¡ÕÂÏÂÒ»Ãæ¼Ó·Ö
         else if (seal == Seal.NextMultiply3)
         {
             NextMultiply_Value = 3;
             have_NextMultiply_Effect = true;
         }
 
-        //ï¿½ï¿½ÒµØ¿ï¿½Ó½ï¿½ï¿½
+        //½ð±ÒµØ¿é¼Ó½ð±Ò
         GridType gridType = GridType.XuTai;
         if (grids.ContainsKey(coordinate))
         {
@@ -140,11 +140,11 @@ public class EffectCalculation : MonoBehaviour
         }
         if (gridType == GridType.YiShu && current_GridAddCoins < max_GridAddCoins)
         {
-            current_GridAddCoins += 1;
-            processManager.ChangeCoinsNumber(1);
+            current_GridAddCoins += 2;
+            processManager.ChangeCoinsNumber(2);
         }
 
-        //ï¿½ï¿½ï¿½Â¼ï¿½ï¿½Ø¿ï¿½Ð§ï¿½ï¿½ï¿½ï¿½ï¿½Ü·ï¿½
+        //·ôäÂ¼ÀµØ¿éÐ§¹û¿Û×Ü·Ö
         var grid = gridMapGenerator.tileInstances[coordinate];
         Debuff gridDebuff = grid.debuff;
         if (gridDebuff == Debuff.FuDuJi && processManager.currentGridDiceDebuff == Debuff.FuDuJi)
@@ -152,7 +152,7 @@ public class EffectCalculation : MonoBehaviour
             processManager.currentScore *= 0.9f;
         }
 
-        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½Ü·Ö¼Ó·ï¿½Ð§ï¿½ï¿½buff
+        // ÖØÖÃÏÂÒ»Ãæ×Ü·Ö¼Ó·ÖÐ§¹ûbuff
         if (have_NextMultiply_Effect && isNextSide)
         {
             isNextSide = false;
@@ -160,8 +160,8 @@ public class EffectCalculation : MonoBehaviour
         }
     }
     /// <summary>
-    /// ï¿½ï¿½ï¿½ãµ¥ï¿½ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½
-    /// ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½ï¿½Ø¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê£ï¿½ï¿½Ü·Ö£ï¿½
+    /// ¼ÆËãµ¥¸ö÷»×ÓµãÊýµÄÐ§¹û
+    /// ·µ»ØÖµ£¨µØ¿é»ù´¡·ÖÊý£¬±¶ÂÊ£¬×Ü·Ö£©
     /// </summary>
     Vector3 CalculateSingleDicePointEffect(DiceBase dice, int point, Vector2Int coordinate)
     {
@@ -169,31 +169,31 @@ public class EffectCalculation : MonoBehaviour
         int diceScore = 0;
         Vector3 gridScore;
 
-        //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó·ï¿½ï¿½ï¿½(ï¿½ÐµÄ¿ï¿½ï¿½Ü¶Ô¸ï¿½ï¿½Ó·ï¿½ï¿½ï¿½ï¿½ï¿½Ó°ï¿½ï¿½)
+        //ÏÈËã÷»×Ó·ÖÊý(ÓÐµÄ¿ÉÄÜ¶Ô¸ñ×Ó·ÖÊýÓÐÓ°Ïì)
         diceScore = CalculateDiceScore(dice, point);
 
-        //Í¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        //Í¨¹ý×ø±ê»ñÈ¡¸ñ×ÓÀàÐÍ
         GridType gridType = GridType.XuTai;
         if (grids.ContainsKey(coordinate))
         {
             gridType = grids[coordinate];
         }
-        //ï¿½ï¿½ï¿½ï¿½Ó·ï¿½ï¿½ï¿½
+        //Ëã¸ñ×Ó·ÖÊý
         gridScore = CalculateGridScore(gridType, point);
         //result = gridScore.z;
-        ////ï¿½ï¿½ï¿½Ð³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        ////ÏÈÁÐ³öÌØÊâÇé¿ö
         //if (gridType == GridType.TaiQi)
         //{
         //    result = gridScore;
         //    return new Vector3(1, gridScore, result);
         //}
 
-        //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½*ï¿½ï¿½ï¿½ÓµÃ·ï¿½
+        //×îºóËã÷»×Ó*¸ñ×ÓµÃ·Ö
         result = diceScore * gridScore.z;
 
-        //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½debuffÐ§ï¿½ï¿½
+        //¼ÆËãÈÕÆÚdebuffÐ§¹û
         result = CalculateDateDebuff(result);
-        //ï¿½ï¿½ï¿½ï¿½Ø¿ï¿½ï¿½ï¿½ï¿½ï¿½debuffÐ§ï¿½ï¿½
+        //¼ÆËãµØ¿é÷»×ÓdebuffÐ§¹û
         var grid = gridMapGenerator.tileInstances[coordinate];
         Debuff gridDebuff = grid.debuff;
         result = CalculateGridDiceDebuff(point, gridDebuff, result);
@@ -223,7 +223,7 @@ public class EffectCalculation : MonoBehaviour
                 break;
             case DiceMaterial.GridAdd40:
                 {
-                    Add_Grid_Value = 50;
+                    Add_Grid_Value = 40;
                     have_AddGridValue = true;
                 }
                 break;
@@ -279,27 +279,27 @@ public class EffectCalculation : MonoBehaviour
         }
         return result;
     }
-    #region ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½Ð§ï¿½ï¿½
+    #region ¸÷ÖÖ¸ñ×ÓÐ§¹û
     Vector3 XuTai(int level)
     {
-        float baseScore = level * 5 + 10 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 5 + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power = 1;
         float totalScore = baseScore * power;
         return new Vector3(baseScore, power, totalScore);
     }
     Vector3 HolyMother(int level, int point)
     {
-        float baseScore = level * 5 + 25 + (have_AddGridValue ? Add_Grid_Value : 0);
-        float power = point * (level * 0.1f + 0.6f);
+        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float power = point;
         float totalScore = baseScore * power;
         return new Vector3(baseScore, power, totalScore);
     }
     Vector3 QiQi(int level, int point)
     {
-        float baseScore = level * 5 + 25 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power;
         if (point % 2 == 1)
-            power = 1.65f + 0.35f * level;
+            power = 3.25f + 0.25f * level;
         else
             power = 1;
         float totalScore = baseScore * power;
@@ -307,10 +307,10 @@ public class EffectCalculation : MonoBehaviour
     }
     Vector3 XueMeng(int level, int point)
     {
-        float baseScore = level * 5 + 25 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power;
         if (point % 2 == 0)
-            power = 1.65f + 0.35f * level;
+            power = 1.5f + 0.25f * level;
         else
             power = 1;
         float totalScore = baseScore * power;
@@ -318,10 +318,10 @@ public class EffectCalculation : MonoBehaviour
     }
     Vector3 TaiYi(int level, int point)
     {
-        float baseScore = level * 5 + 25 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power;
         if (point == 1)
-            power = 1.5f + 0.5f * level;
+            power = 4.5f + 0.5f * level;
         else
             power = 1;
         float totalScore = baseScore * power;
@@ -329,10 +329,10 @@ public class EffectCalculation : MonoBehaviour
     }
     Vector3 LingShu(int level, int point)
     {
-        float baseScore = level * 5 + 25 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power;
         if (point == 2)
-            power = 1.5f + 0.5f * level;
+            power = 2.5f + 0.25f * level;
         else
             power = 1;
         float totalScore = baseScore * power;
@@ -340,8 +340,6 @@ public class EffectCalculation : MonoBehaviour
     }
     Vector3 YiShu(int level)
     {
-        max_GridAddCoins = level + 4;
-
         float baseScore = level * 5 + 10 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power = 1;
         float totalScore = baseScore * power;
@@ -349,26 +347,27 @@ public class EffectCalculation : MonoBehaviour
     }
     Vector3 YongDao(int level)
     {
+        float baseScore = level * 2.5f + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
 
         int steps = diceManager.currentRightMoveSteps;
         if (diceManager.preDir == Vector2.right)
             steps++;
-        float baseScore = steps * (30 + level * 10) + (have_AddGridValue ? Add_Grid_Value : 0);
+        steps /= 2;
 
-        float power = 1;
+        float power = Mathf.Pow(2f, steps);
         float totalScore = baseScore * power;
         return new Vector3(baseScore, power, totalScore);
     }
     Vector3 ChuJia(int level, int touchCount)
     {
-        float baseScore = level * 5f + 10 + (have_AddGridValue ? Add_Grid_Value : 0);
-        float power = Mathf.Pow(1.5f, touchCount);
+        float baseScore = level * 2.5f + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float power = Mathf.Pow(1.35f, touchCount);
         float totalScore = baseScore * power;
         return new Vector3(baseScore, power, totalScore);
     }
     Vector3 TaiQi(int level)
     {
-        float baseScore = level * 30 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 50 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power = 1;
         float totalScore = baseScore * power;
         return new Vector3(baseScore, power, totalScore);

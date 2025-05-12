@@ -22,11 +22,10 @@ MonoBehaviour:
   CurrentEffect: "\u4E0D\u4E0E\u80CE\u7D20\u5D4C\u5408 \u76F4\u63A5\u5F97\u5206"
   Cost: 10
   IntType: 10
-  a: 30
+  a: 50
   b: 0
-  c: 30
+  c: 0
   d: 0
   GridScore: 0
-  EffectTemplate: "\u5D4C\u5408\u76F4\u63A5\u5F97{0}\u5206\u301030*\u7B49\u7EA7\u3011
-    \u5347\u7EA7\u4EF7\u683C\u4E3A3\u56FA\u5B9A\u4E0D\u53D8"
+  EffectTemplate: 
   sprite: {fileID: 21300000, guid: 34d536a1d235ca0469385b8ba73983d1, type: 3}

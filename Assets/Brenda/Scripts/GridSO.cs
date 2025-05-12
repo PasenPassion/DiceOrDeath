@@ -22,12 +22,10 @@ public class GridSO : ScriptableObject
     public float GridScore;
     public string EffectTemplate;
     public Sprite sprite;
-    //更新基础分值
     public float ComputeGridScore(int level)
     {
         return a * level + b ;
     }
-    //更新详情描述
     public float ComputePow(int level)
     {
         return c * level + d;

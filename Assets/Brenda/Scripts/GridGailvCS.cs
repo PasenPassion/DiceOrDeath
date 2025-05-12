@@ -26,7 +26,7 @@ public class GridGailvCS : MonoBehaviour
     {
         processManager = ProcessManager.Instance;
         targetToHide = FindObjectOfType<GridGailvCS>().gameObject;
-        spendMoney = clickCount + 2;
+        spendMoney = clickCount * 3 + 1;
         spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
         spendMoneyAndUpdateText(IncreaseCostText, spendMoney);
     }
@@ -154,7 +154,7 @@ public class GridGailvCS : MonoBehaviour
             processManager.ChangeCoinsNumber(-spendMoney);
             AudioManager.Instance.PlaySfx("minus_gailv");
             clickCount++;
-            spendMoney = clickCount + 2;
+            spendMoney = clickCount * 3 + 1;
             spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
             spendMoneyAndUpdateText(IncreaseCostText, spendMoney);
             AdjustFillAmount(ChooseOne, ChooseOne.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount - 0.04f);
@@ -172,7 +172,7 @@ public class GridGailvCS : MonoBehaviour
             processManager.ChangeCoinsNumber(-spendMoney);
             AudioManager.Instance.PlaySfx("add_gailv");
             clickCount++;
-            spendMoney = clickCount + 2;
+            spendMoney = clickCount * 3 + 1;
             spendMoneyAndUpdateText(IncreaseCostText, spendMoney);
             spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
             AdjustFillAmount(ChooseOne, ChooseOne.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount + 0.04f);

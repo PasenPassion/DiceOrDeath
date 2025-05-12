@@ -31,7 +31,7 @@ public class GridMapGenerator : MonoBehaviour
     [SerializeField] private float duration = 1;
     public static Dictionary<int, GameObject> IntToObj = new Dictionary<int, GameObject>();
 
-    int CoinNumber = 5;
+    int CoinNumber = 4;
     List<Vector2Int> selectedPositions = new List<Vector2Int>();
     public GameObject CoinPrefab;
     public GameObject FuDuJiPrefab;

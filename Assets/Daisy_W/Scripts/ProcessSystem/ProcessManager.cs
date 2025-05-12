@@ -247,7 +247,13 @@ public class ProcessManager : MonoBehaviour
         if (currentScore >= levelTargetScore)
         {
             //成功，获得金币
-            GetWinCoins();
+            if (currentLevelInfo == levelInfo.Boss)
+                coins += 5;
+            else if (currentLevelInfo == levelInfo.Hard)
+                coins += 4;
+            else
+                coins += 3;
+            UIManager.addScoreOrCoins(coins, false);
 
             if (currentLevel == 40)
             {
@@ -266,16 +272,6 @@ public class ProcessManager : MonoBehaviour
             UIManager.SettleAnim(false);
             //changeState(ProcessState.EndGame, ProcessState.None);
         }
-    }
-    void GetWinCoins()
-    {
-        if (currentLevelInfo == levelInfo.Boss)
-            coins += 7;
-        else if (currentLevelInfo == levelInfo.Hard)
-            coins += 5;
-        else
-            coins += 3;
-        UIManager.addScoreOrCoins(coins, false);
     }
     protected virtual void EnterNewLevel()
     {
@@ -434,8 +430,9 @@ public class ProcessManager : MonoBehaviour
     }
     void IncreaseScore()
     {
-        //levelTargetScore = levelTargetScoreList[currentLevel];
-        levelTargetScore = (currentLevel+1) * 250;
+        levelTargetScore = levelTargetScoreList[currentLevel];
+        //levelTargetScore = (currentLevel+1) * 250;
+
         //if(isNewGame)
         //{
         //    levelTargetScore = 300;

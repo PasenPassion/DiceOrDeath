@@ -34,17 +34,7 @@ public class GridEffectCS : MonoBehaviour
     bool isFirst;
     int ShuaXinCount = 0;
     float OtherTotal = 0;
-    List<GridType> havePowGrids = new()
-    {
-        GridType.HolyMother,
-        GridType.QiQi,
-        GridType.XueMeng,
-        GridType.TaiYi,
-        GridType.LingShu,
-        GridType.YiShu,
-        GridType.YongDao,
-        GridType.TaiQi
-    };
+
     void Start()
     {
         processManager = ProcessManager.Instance;
@@ -102,21 +92,17 @@ public class GridEffectCS : MonoBehaviour
         BuyGridList.Clear();
         foreach (GridSO gridso in GridManager.AllGrids.Values)
         {
-            gridso.N = 1;
+            gridso.N = 2;
             if (gridso.isActivated)
             {
                 if (gridso.gridType.Equals(GridType.TaiQi))
                 {
-                    gridso.Cost = 3;
+                    gridso.Cost = 5;
                 }
                 else
                 {
-                    gridso.Cost = gridso.N + 4;
+                    gridso.Cost = 2 * gridso.N + 4;
                 }
-            }
-            else
-            {
-                gridso.Cost = 10;
             }
         }
     }
@@ -140,8 +126,8 @@ public class GridEffectCS : MonoBehaviour
         {
             if (!isFirst)
             {
-                if (!processManager.isEnoughCoins(ShuaXinCount + 1)) return;
-                processManager.ChangeCoinsNumber(-(ShuaXinCount + 1));
+                if (!processManager.isEnoughCoins(2 * ShuaXinCount + 4)) return;
+                processManager.ChangeCoinsNumber(-(2 * ShuaXinCount + 4));
             }
             TempGrids.Clear();
             Create();
@@ -167,17 +153,14 @@ public class GridEffectCS : MonoBehaviour
             GridEffectTextList[i].text = TempGrids[i].CurrentEffect;
             GridNameTextList[i].text = TempGrids[i].Name;
             GridLevelTextList[i].text = TempGrids[i].level.ToString();
-            if (TempGrids[i].isActivated)
-                CurrentScoreText[i].text = TempGrids[i].ComputeGridScore(TempGrids[i].level).ToString();
-            else
-                CurrentScoreText[i].text = "0";
+                CurrentScoreText[i].text = TempGrids[i].GridScore.ToString();
             float nextScore = TempGrids[i].ComputeGridScore(TempGrids[i].level + 1);
             if (!TempGrids[i].isActivated)
                 nextScore = TempGrids[i].ComputeGridScore(1);
             AfterScoreText[i].text = nextScore.ToString();
         }
         ShuaXinCount++;
-        spendMoneyAndUpdateText(ShuaXinMoneyCostText, ShuaXinCount + 1, true);
+        spendMoneyAndUpdateText(ShuaXinMoneyCostText, 2 * ShuaXinCount + 4, true);
 
     }
     bool IsValidCombo(List<GridSO> list, GridSO qiqi, GridSO xueMeng, GridSO taiYi, GridSO lingShu)
@@ -209,11 +192,11 @@ public class GridEffectCS : MonoBehaviour
             GridManager.AllActiveGrids.Add(TempGrids[ButtonID].gridType, TempGrids[ButtonID]);
             if (TempGrids[ButtonID].name == "TaiQi")
             {
-                TempGrids[ButtonID].Cost = 3;
+                TempGrids[ButtonID].Cost = 5;
             }
             else
             {
-                TempGrids[ButtonID].Cost = TempGrids[ButtonID].N + 4;
+                TempGrids[ButtonID].Cost = 2 * TempGrids[ButtonID].N + 4;
             }
             ButtonImageList[ButtonID].sprite = QiangHuaImg;
             spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost, true);
@@ -244,11 +227,11 @@ public class GridEffectCS : MonoBehaviour
                 processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
                 AudioManager.Instance.PlaySfx("upgrade");
                 ++TempGrids[ButtonID].N;
-                TempGrids[ButtonID].Cost = TempGrids[ButtonID].N + 4;
+                TempGrids[ButtonID].Cost = 2 * TempGrids[ButtonID].N + 4;
 
             }
             TempGrids[ButtonID].level++;
-            if (havePowGrids.Contains(TempGrids[ButtonID].gridType))
+            if (TempGrids[ButtonID].gridType.Equals(GridType.XueMeng) || TempGrids[ButtonID].gridType.Equals(GridType.QiQi) || TempGrids[ButtonID].gridType.Equals(GridType.TaiYi) || TempGrids[ButtonID].gridType.Equals(GridType.LingShu))
             {
                 TempGrids[ButtonID].CurrentEffect = string.Format(TempGrids[ButtonID].EffectTemplate, TempGrids[ButtonID].ComputePow(TempGrids[ButtonID].level));
             }
