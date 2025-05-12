@@ -62,7 +62,7 @@ public class GridDetail : MonoBehaviour
             if (kvp.Value.Equals(ButtonID))
             {
                 gridType = kvp.Key;
-                if (gridType == GridType.XuTai) { HideDetail(); return; }
+                //if (gridType == GridType.XuTai) { HideDetail(); return; }
             }
         }
         Vector3 pos = TextRightPos.position;
@@ -97,7 +97,7 @@ public class GridDetail : MonoBehaviour
         if (gridMapGenerator.grids.ContainsKey(whichGrid))
         {
             GridType gridType = gridMapGenerator.grids[whichGrid];
-            if (gridType == GridType.XuTai) { HideDetail(); return; }
+            //if (gridType == GridType.XuTai) { HideDetail(); return; }
             Vector3 pos = TextRightPos.position;
             Detail.transform.position = pos;
             showGridDetailText.text = GridManager.AllActiveGrids[gridType].CurrentEffect;

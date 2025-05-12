@@ -23,9 +23,9 @@ MonoBehaviour:
   Cost: 10
   IntType: 5
   a: 5
-  b: 20
+  b: 25
   c: 0.5
-  d: 4.5
+  d: 1.5
   GridScore: 0
-  EffectTemplate: "\u4E0E\u80CE\u7D201\u5D4C\u5408\u65F6 \u7578\u53D8\u6307\u6570*{0}"
+  EffectTemplate: "\u4E0E\u80CE\u7D201\u5D4C\u5408\u65F6 \u7578\u53D8\u6307\u6570*{0}\u30101.5+0.5*\u7B49\u7EA7\u3011"
   sprite: {fileID: 21300000, guid: 76fef090ab30a2d42b13b76483039175, type: 3}

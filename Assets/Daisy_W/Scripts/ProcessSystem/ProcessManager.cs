@@ -195,8 +195,8 @@ public class ProcessManager : MonoBehaviour
 
     private IEnumerator DelayIdentifyGridEffect(ProcessState nextState)
     {
-        yield return null; // 等待一帧
         gridEffectCS.IdentifyNextProcess(nextState);
+        yield return null; // 等待一帧
     }
     /// <summary>
     /// 显示格子概率构筑窗口
@@ -247,13 +247,7 @@ public class ProcessManager : MonoBehaviour
         if (currentScore >= levelTargetScore)
         {
             //成功，获得金币
-            if (currentLevelInfo == levelInfo.Boss)
-                coins += 5;
-            else if (currentLevelInfo == levelInfo.Hard)
-                coins += 4;
-            else
-                coins += 3;
-            UIManager.addScoreOrCoins(coins, false);
+            GetWinCoins();
 
             if (currentLevel == 40)
             {
@@ -272,6 +266,16 @@ public class ProcessManager : MonoBehaviour
             UIManager.SettleAnim(false);
             //changeState(ProcessState.EndGame, ProcessState.None);
         }
+    }
+    void GetWinCoins()
+    {
+        if (currentLevelInfo == levelInfo.Boss)
+            coins += 7;
+        else if (currentLevelInfo == levelInfo.Hard)
+            coins += 5;
+        else
+            coins += 3;
+        UIManager.addScoreOrCoins(coins, false);
     }
     protected virtual void EnterNewLevel()
     {

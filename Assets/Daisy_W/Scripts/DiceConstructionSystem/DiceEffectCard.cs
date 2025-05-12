@@ -88,21 +88,21 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
     public void OnPointerEnter(PointerEventData eventData)
     {
         detailImage.gameObject.SetActive(true);
-        int cost;
-        if (effectType == DiceEffectType.ChangePoint)
-        {
-            cost = 8;
-        }
-        else if (effectType == DiceEffectType.Coexist)
-        {
-            cost = 10;
-        }
-        else if (effectType == DiceEffectType.Upgrade)
-        {
-            cost = 12;
-        }
-        else
-            cost = 0;
+        //int cost;
+        //if (effectType == DiceEffectType.ChangePoint)
+        //{
+        //    cost = 7;
+        //}
+        //else if (effectType == DiceEffectType.Coexist)
+        //{
+        //    cost = 9;
+        //}
+        //else if (effectType == DiceEffectType.Upgrade)
+        //{
+        //    cost = 10;
+        //}
+        //else
+        //    cost = 0;
         detailText.text = "cost: " + cost + '\n' + "Ð§¹û:" + description;
     }
 

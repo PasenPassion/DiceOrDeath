@@ -29,9 +29,9 @@ public class EffectCalculation : MonoBehaviour
     bool have_AddGridValue = false;
     float Add_Grid_Value = 0;
 
-    int max_GridAddCoins = 20;
+    int max_GridAddCoins = 5;
     int current_GridAddCoins = 0;
-    int max_DiceAddCoins = 20;
+    int max_DiceAddCoins = 5;
     int current_DiceAddCoins = 0;
 
     Dictionary<Vector2Int, GridType> grids;
@@ -140,8 +140,8 @@ public class EffectCalculation : MonoBehaviour
         }
         if (gridType == GridType.YiShu && current_GridAddCoins < max_GridAddCoins)
         {
-            current_GridAddCoins += 2;
-            processManager.ChangeCoinsNumber(2);
+            current_GridAddCoins += 1;
+            processManager.ChangeCoinsNumber(1);
         }
 
         //肤渎祭地块效果扣总分
@@ -223,7 +223,7 @@ public class EffectCalculation : MonoBehaviour
                 break;
             case DiceMaterial.GridAdd40:
                 {
-                    Add_Grid_Value = 40;
+                    Add_Grid_Value = 50;
                     have_AddGridValue = true;
                 }
                 break;
@@ -282,24 +282,24 @@ public class EffectCalculation : MonoBehaviour
     #region 各种格子效果
     Vector3 XuTai(int level)
     {
-        float baseScore = level * 5 + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 5 + 10 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power = 1;
         float totalScore = baseScore * power;
         return new Vector3(baseScore, power, totalScore);
     }
     Vector3 HolyMother(int level, int point)
     {
-        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
-        float power = point;
+        float baseScore = level * 5 + 25 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float power = point * (level * 0.1f + 0.6f);
         float totalScore = baseScore * power;
         return new Vector3(baseScore, power, totalScore);
     }
     Vector3 QiQi(int level, int point)
     {
-        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 5 + 25 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power;
         if (point % 2 == 1)
-            power = 3.25f + 0.25f * level;
+            power = 1.65f + 0.35f * level;
         else
             power = 1;
         float totalScore = baseScore * power;
@@ -307,10 +307,10 @@ public class EffectCalculation : MonoBehaviour
     }
     Vector3 XueMeng(int level, int point)
     {
-        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 5 + 25 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power;
         if (point % 2 == 0)
-            power = 1.5f + 0.25f * level;
+            power = 1.65f + 0.35f * level;
         else
             power = 1;
         float totalScore = baseScore * power;
@@ -318,10 +318,10 @@ public class EffectCalculation : MonoBehaviour
     }
     Vector3 TaiYi(int level, int point)
     {
-        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 5 + 25 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power;
         if (point == 1)
-            power = 4.5f + 0.5f * level;
+            power = 1.5f + 0.5f * level;
         else
             power = 1;
         float totalScore = baseScore * power;
@@ -329,10 +329,10 @@ public class EffectCalculation : MonoBehaviour
     }
     Vector3 LingShu(int level, int point)
     {
-        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 5 + 25 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power;
         if (point == 2)
-            power = 2.5f + 0.25f * level;
+            power = 1.5f + 0.5f * level;
         else
             power = 1;
         float totalScore = baseScore * power;
@@ -340,6 +340,8 @@ public class EffectCalculation : MonoBehaviour
     }
     Vector3 YiShu(int level)
     {
+        max_GridAddCoins = level + 4;
+
         float baseScore = level * 5 + 10 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power = 1;
         float totalScore = baseScore * power;
@@ -347,12 +349,11 @@ public class EffectCalculation : MonoBehaviour
     }
     Vector3 YongDao(int level)
     {
-        float baseScore = level * 2.5f + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
 
         int steps = diceManager.currentRightMoveSteps;
         if (diceManager.preDir == Vector2.right)
             steps++;
-        steps /= 2;
+        float baseScore = steps * (30 + level * 10) + (have_AddGridValue ? Add_Grid_Value : 0);
 
         float power = Mathf.Pow(2f, steps);
         float totalScore = baseScore * power;
@@ -360,14 +361,14 @@ public class EffectCalculation : MonoBehaviour
     }
     Vector3 ChuJia(int level, int touchCount)
     {
-        float baseScore = level * 2.5f + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
-        float power = Mathf.Pow(1.35f, touchCount);
+        float baseScore = level * 5f + 10 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float power = Mathf.Pow(1.5f, touchCount);
         float totalScore = baseScore * power;
         return new Vector3(baseScore, power, totalScore);
     }
     Vector3 TaiQi(int level)
     {
-        float baseScore = level * 50 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 30 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power = 1;
         float totalScore = baseScore * power;
         return new Vector3(baseScore, power, totalScore);

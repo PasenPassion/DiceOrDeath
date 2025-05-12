@@ -46,7 +46,7 @@ public class GridManager : MonoBehaviour
             else
             {
                 AllGrids[GridType.XuTai].ResetValue(true, 1, 0.7f, 0, 2, "没有特殊效果哦！", 8, 10);
-                AllGrids[GridType.XueMeng].ResetValue(true, 1, 0.3f, 0, 2, "与偶数胎素嵌合时 畸变指数*1.75", 8, 25);
+                AllGrids[GridType.XueMeng].ResetValue(true, 1, 0.3f, 0, 2, "与偶数胎素嵌合时 畸变指数*2【1.65+0.35*等级】", 8, 25);
                 AllActiveGrids.Add(GridType.XuTai, AllGrids[GridType.XuTai]);
                 AllActiveGrids.Add(GridType.XueMeng, AllGrids[GridType.XueMeng]);
             }
@@ -60,14 +60,14 @@ public class GridManager : MonoBehaviour
     public void ResetGridsValue()
     {
         AllGrids[GridType.XuTai].ResetValue(true, 1, 0.15f, 0, 2, "没有特殊效果哦！", 8, 10);
-        AllGrids[GridType.HolyMother].ResetValue(false, 1, 0.15f, 0, 2, "畸变指数额外*胎素", 10, 0);
-        AllGrids[GridType.QiQi].ResetValue(false, 1, 0.15f, 0, 2, "与奇数胎素嵌合时 畸变指数*3.5", 10, 0);
-        AllGrids[GridType.XueMeng].ResetValue(false, 1, 0.15f, 0, 2, "与偶数胎素嵌合时 畸变指数*1.75", 10, 0);
-        AllGrids[GridType.TaiYi].ResetValue(false, 1, 0.15f, 0, 2, "与胎素1嵌合时 畸变指数*5", 10, 0);
-        AllGrids[GridType.LingShu].ResetValue(false, 1, 0.15f, 0, 2, "与胎素2嵌合时 畸变指数*2.75", 10, 0);
-        AllGrids[GridType.YiShu].ResetValue(false, 1, 0.15f, 0, 2, "与胎素嵌合时获得2金币（上限20）", 15, 0);
-        AllGrids[GridType.YongDao].ResetValue(false, 1, 0.15f, 0, 2, "本周中每向右移动两次 畸变指数*2", 10, 0f);
-        AllGrids[GridType.ChuJia].ResetValue(false, 1, 0.15f, 0, 2, "本周中每嵌合一次 畸变指数*1.35", 10, 0f);
-        AllGrids[GridType.TaiQi].ResetValue(false, 1, 0.15f, 0, 2, "不与胎素嵌合 直接得分", 10, 0);
+        AllGrids[GridType.HolyMother].ResetValue(false, 1, 0.15f, 0, 2, "嵌合时畸变指数*0.7胎素【0.6+0.1*等级】", 10, 0);
+        AllGrids[GridType.QiQi].ResetValue(false, 1, 0.15f, 0, 2, "与奇数胎素嵌合时 畸变指数*2【1.65+0.35*等级】", 10, 0);
+        AllGrids[GridType.XueMeng].ResetValue(false, 1, 0.15f, 0, 2, "与偶数胎素嵌合时 畸变指数*2【1.65+0.35*等级】", 10, 0);
+        AllGrids[GridType.TaiYi].ResetValue(false, 1, 0.15f, 0, 2, "与胎素1嵌合时 畸变指数*2【1.5+0.5*等级】", 10, 0);
+        AllGrids[GridType.LingShu].ResetValue(false, 1, 0.15f, 0, 2, "与胎素2嵌合时 畸变指数*2【1.5+0.5*等级】", 10, 0);
+        AllGrids[GridType.YiShu].ResetValue(false, 1, 0.15f, 0, 2, "与胎素嵌合时获得1金币 上限为5【4+等级】", 15, 0);
+        AllGrids[GridType.YongDao].ResetValue(false, 1, 0.15f, 0, 2, "本周中每向右移动一次 畸变指数+40【30+10*等级】", 10, 0f);
+        AllGrids[GridType.ChuJia].ResetValue(false, 1, 0.15f, 0, 2, "本周中每嵌合一次 畸变指数*1.5", 10, 0f);
+        AllGrids[GridType.TaiQi].ResetValue(false, 1, 0.15f, 0, 2, "嵌合直接得30分【30*等级】 升级价格为3固定不变", 10, 0);
     }
 }
