@@ -88,6 +88,9 @@ public class GameSceneUI : MonoBehaviour
 
     [Header("ÉÏ²àUI")]
     public GameObject upUI;
+
+    [Header("ÓÒ²à÷»×ÓÕÚÕÖ")]
+    public GameObject rightDiceMask;
     void Start()
     {
         processManager = ProcessManager.Instance;
@@ -216,8 +219,8 @@ public class GameSceneUI : MonoBehaviour
         //Color color = addColor;
         //color.a = 0;
         sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
-                          /* .Join(addText.transform.DOScale(1f, 0.2f))
-                           .Join(addText.DOColor(color, 0.3f))*/;
+                            /* .Join(addText.transform.DOScale(1f, 0.2f))
+                             .Join(addText.DOColor(color, 0.3f))*/;
         sequence.Append(totalText.transform.DOScale(1f, 0.2f));
         sequence.OnComplete(() =>
         {
@@ -226,8 +229,27 @@ public class GameSceneUI : MonoBehaviour
     }
     public void updatePreScore(Vector3 preScoreVec)
     {
-        gridScore.text = preScoreVec.x.ToString("f0");
-        powerScore.text = preScoreVec.y.ToString("f0");
+        if (Mathf.Approximately(preScoreVec.x, Mathf.Floor(preScoreVec.x)))
+        {
+            gridScore.text = preScoreVec.x.ToString("f0");
+            gridScore.fontSize = 20;
+        }
+        else
+        {
+            gridScore.text = preScoreVec.x.ToString("f2");
+            gridScore.fontSize = 15;
+        }
+
+        if(Mathf.Approximately(preScoreVec.y, Mathf.Floor(preScoreVec.y)))
+        {
+            powerScore.text = preScoreVec.y.ToString("f0");
+            powerScore.fontSize = 20;
+        }
+        else
+        {
+            powerScore.text = preScoreVec.y.ToString("f2");
+            powerScore.fontSize = 15;
+        }
         totalScore.text = preScoreVec.z.ToString("f0");
     }
     public void ShowDebuff()
@@ -362,5 +384,9 @@ public class GameSceneUI : MonoBehaviour
         {
             processManager.changeState(ProcessState.EndGame, ProcessState.None);
         }
+    }
+    public void AppearRightDice()
+    {
+        rightDiceMask.GetComponent<Animator>().SetTrigger("appear");
     }
 }

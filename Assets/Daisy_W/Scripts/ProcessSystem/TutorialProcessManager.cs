@@ -53,7 +53,7 @@ public class TutorialProcessManager : ProcessManager
         base.GameStart();
         if (isFirstDebuffAppear && currentDateDebuff != Debuff.None)
         {
-            ShowDialog(21, 2);
+            ShowDialog(23, 2);
             isFirstDebuffAppear = false;
         }
     }
@@ -61,7 +61,7 @@ public class TutorialProcessManager : ProcessManager
     {
         if (isFirstGridEffect)
         {
-            ShowDialog(17, 3);
+            ShowDialog(18, 3);
             isFirstGridEffect = false;
         }
         base.DisplayGridEffectConstructionWindow(nextState);
@@ -70,7 +70,7 @@ public class TutorialProcessManager : ProcessManager
     {
         if (isFirstGridGailv)
         {
-            ShowDialog(20, 1);
+            ShowDialog(21, 2);
             isFirstGridGailv = false;
         }
         base.DisplayGridProbabilityConstructionWindow(nextState);
@@ -79,8 +79,7 @@ public class TutorialProcessManager : ProcessManager
     {
         if (isFirstDiceEffect)
         {
-            Debug.Log("显示骰子效果窗口");
-            ShowDialog(23, 2);
+            ShowDialog(25, 2);
             isFirstDiceEffect = false;
         }
         base.DisplayDiceConstructionWindow(nextState);

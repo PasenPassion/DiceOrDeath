@@ -24,9 +24,10 @@ public class TutorialPanel : MonoBehaviour
     Coroutine showTextCoroutine;
     //某些对话需要限制骰子移动
     public static bool limitDiceMove = false;
+    //防止误触地块强化和概率界面
     List<int> AntiWrongClick = new()
     {
-        17,20
+        18,21
     };
     private void Start()
     {
@@ -100,15 +101,15 @@ public class TutorialPanel : MonoBehaviour
     }
     private void Update()
     {
-        if ((Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space)) /*&& !AntiWrongClick.Contains(textIndex)*/)
+        if ((Input.GetMouseButtonDown(0)) /*&& !AntiWrongClick.Contains(textIndex)*/)
         {
             ClickTuto();
         }
-        if ((textIndex == 0 || textIndex == 7 || textIndex == 16) && limitDiceMove)
+        if ((textIndex == 0 || textIndex == 7 || textIndex == 14 || textIndex == 17) && limitDiceMove)
         {
             diceManager.canPrepare = false;
         }
-        else if ((textIndex == 4 || textIndex == 15) && limitDiceMove)
+        else if ((textIndex == 4 || textIndex == 13|| textIndex == 16) && limitDiceMove)
         {
             diceManager.canPrepare = true;
         }
@@ -136,7 +137,8 @@ public class TutorialPanel : MonoBehaviour
     void ExitTutorialText()
     {
         gameObject.SetActive(false);
-        if (textIndex == 16 && limitDiceMove)
+        //显示完终点后，恢复骰子移动限制
+        if (textIndex == 17 && limitDiceMove)
         {
             diceManager.canPrepare = true;
             limitDiceMove = false;
@@ -153,34 +155,37 @@ public class TutorialPanel : MonoBehaviour
             case 2:
                 ShowHightlightGrid("scaleTargetScore");
                 break;
-            case 9:
+            case 8:
                 ShowHightlightGrid("scaleGridIcon");
                 break;
-            case 10:
+            case 9:
                 ShowHightlightGrid("scaleGridDetail");
                 break;
-            case 11:
+            case 10:
                 ShowHightlightGrid("scaleDice");
                 break;
-            case 14:
-                ShowHightlightGrid("scaleRightDice");
+            case 12:
+                ShowHightlightGrid("scaleScoreFrame");
                 break;
             case 16:
-                ShowHightlightGrid("scaleEnd");
+                ShowHightlightGrid("scaleRightDice");
                 break;
             case 17:
-                ShowHightlightGrid("scaleNewGrid");
+                ShowHightlightGrid("scaleEnd");
                 break;
             case 18:
+                ShowHightlightGrid("scaleNewGrid");
+                break;
+            case 19:
                 ShowHightlightGrid("scaleOldGrid");
                 break;
-            case 21:
+            case 23:
                 ShowHightlightGrid("scaleDebuff");
                 break;
-            case 23:
+            case 25:
                 ShowHightlightGrid("scaleEffectCard");
                 break;
-            case 24:
+            case 26:
                 ShowHightlightGrid("scaleDiceDetail");
                 break;
             default:

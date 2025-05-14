@@ -1053,6 +1053,7 @@ MonoBehaviour:
   returnPanel: {fileID: 433512521}
   diceDetailPanel: {fileID: 0}
   upUI: {fileID: 673376375}
+  rightDiceMask: {fileID: 1450553022}
 --- !u!4 &679144418
 Transform:
   m_ObjectHideFlags: 0
@@ -1558,6 +1559,11 @@ Transform:
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6340855244953168388, guid: 21c3c2d48919deb42841c7b2161a1a75, type: 3}
   m_PrefabInstance: {fileID: 4398675999873235138}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1450553022 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1939941026536638360, guid: 0613d5f29d6b59a4583694b50a675019, type: 3}
+  m_PrefabInstance: {fileID: 1855185225}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1527529918
 GameObject:

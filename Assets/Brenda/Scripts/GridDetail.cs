@@ -49,9 +49,9 @@ public class GridDetail : MonoBehaviour
         if (GridManager.isXinShou && isFirst)
         {
             var tuto = FindObjectOfType<TutorialProcessManager>();
-            if (tuto.dialogIndex == 9)
+            if (tuto.dialogIndex == 8)
             {
-                tuto.ShowDialog(10, 6);
+                tuto.ShowDialog(9, 5);
                 isFirst = false;
             }
         }

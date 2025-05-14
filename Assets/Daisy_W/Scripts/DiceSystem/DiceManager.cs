@@ -51,7 +51,7 @@ public class DiceManager : MonoBehaviour
             new DiceSideData() { index = 2, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
             new DiceSideData() { index = 3, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
             new DiceSideData() { index = 4, points = new List<int>() { 3 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 5, points = new List<int>() { 4 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 5, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
             };
 
     [Header("骰子相关属性")]
@@ -202,6 +202,7 @@ public class DiceManager : MonoBehaviour
                 diceSides[side] = child;
             child.GetComponent<DiceBase>().CurrentSide = side;
         }
+        UIManager.AppearRightDice();
         UpdateRightDice();
     }
     void UpdateRightDice()
@@ -384,7 +385,7 @@ public class DiceManager : MonoBehaviour
 
                 if (isTuto && currentPos.x == 1 && currentPos.y == 0)
                 {
-                    processManager.ShowDialog(7, 3);
+                    processManager.ShowDialog(7, 2);
                 }
             }
             else if (canPrepare)
@@ -544,12 +545,17 @@ public class DiceManager : MonoBehaviour
         {
             RollLeft();
         }
+        //显示教程中的骰子相关信息
+        if (isTuto && currentPos.x == 2 && currentPos.y == 2)
+        {
+            processManager.ShowDialog(14, 3);
+        }
         //显示教程中的终点信息
         if (isTuto && currentPos.x == 11 && currentPos.y == 8)
         {
             isTuto = false;
             gridDetail.HideDetail();
-            processManager.ShowDialog(16, 1);
+            processManager.ShowDialog(17, 1);
         }
         //计算目标位置和旋转
         targetPos += direction * gridSize;
@@ -597,6 +603,18 @@ public class DiceManager : MonoBehaviour
             //隐藏地块详情
             gridDetail.HideDetail();
             processManager.changeState(ProcessState.LevelCompletion, ProcessState.None);
+        }
+        //TODO:边缘泛光效果
+        else if (RemainingMoveSteps == 3)
+        {
+            if (processManager.currentScore < processManager.levelTargetScore * 0.9f)
+            {
+
+            }
+            else
+            {
+
+            }
         }
         //更新UI
         UpdateRightDice();
@@ -762,7 +780,7 @@ public class DiceManager : MonoBehaviour
             new DiceSideData() { index = 2, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
             new DiceSideData() { index = 3, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
             new DiceSideData() { index = 4, points = new List<int>() { 3 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 5, points = new List<int>() { 4 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 5, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
         };
     }
 }

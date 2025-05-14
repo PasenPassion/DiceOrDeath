@@ -29,10 +29,9 @@ public class EffectCalculation : MonoBehaviour
     bool have_AddGridValue = false;
     float Add_Grid_Value = 0;
 
-    int max_GridAddCoins = 20;
+    int max_GridAddCoins = 5;
     int current_GridAddCoins = 0;
     int max_DiceAddCoins = 5;
-    int current_DiceAddCoins = 0;
 
     Dictionary<Vector2Int, GridType> grids;
 
@@ -120,9 +119,9 @@ public class EffectCalculation : MonoBehaviour
     {
         //印章加金币
         var seal = dice.Seal;
-        if (seal == Seal.CoinAdd2 && current_DiceAddCoins < max_DiceAddCoins)
+        if (seal == Seal.CoinAdd2 && dice.AddCoinNum < max_DiceAddCoins)
         {
-            current_DiceAddCoins += 1;
+            dice.AddCoinNum += 1;
             processManager.ChangeCoinsNumber(1);
         }
         //印章下一面加分
@@ -149,7 +148,7 @@ public class EffectCalculation : MonoBehaviour
         Debuff gridDebuff = grid.debuff;
         if (gridDebuff == Debuff.FuDuJi && processManager.currentGridDiceDebuff == Debuff.FuDuJi)
         {
-            processManager.currentScore *= 0.9f;
+            processManager.currentScore *= 0.92f;
         }
 
         // 重置下一面总分加分效果buff
@@ -166,7 +165,7 @@ public class EffectCalculation : MonoBehaviour
     Vector3 CalculateSingleDicePointEffect(DiceBase dice, int point, Vector2Int coordinate)
     {
         float result = 0;
-        int diceScore = 0;
+        float diceScore = 0;
         Vector3 gridScore;
 
         //先算骰子分数(有的可能对格子分数有影响)
@@ -180,6 +179,8 @@ public class EffectCalculation : MonoBehaviour
         }
         //算格子分数
         gridScore = CalculateGridScore(gridType, point);
+        //骰子点数*倍率
+        diceScore *= gridScore.y;
         //result = gridScore.z;
         ////先列出特殊情况
         //if (gridType == GridType.TaiQi)
@@ -223,7 +224,7 @@ public class EffectCalculation : MonoBehaviour
                 break;
             case DiceMaterial.GridAdd40:
                 {
-                    Add_Grid_Value = 40;
+                    Add_Grid_Value = 50;
                     have_AddGridValue = true;
                 }
                 break;
@@ -253,9 +254,9 @@ public class EffectCalculation : MonoBehaviour
             case GridType.QiQi:
                 result = QiQi(level, point);
                 break;
-            case GridType.XueMeng:
-                result = XueMeng(level, point);
-                break;
+            //case GridType.XueMeng:
+            //    result = XueMeng(level, point);
+            //    break;
             case GridType.TaiYi:
                 result = TaiYi(level, point);
                 break;
@@ -282,94 +283,95 @@ public class EffectCalculation : MonoBehaviour
     #region 各种格子效果
     Vector3 XuTai(int level)
     {
-        float baseScore = level * 5 + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 5 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power = 1;
-        float totalScore = baseScore * power;
+        float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
     }
     Vector3 HolyMother(int level, int point)
     {
-        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
-        float power = point;
-        float totalScore = baseScore * power;
+        float baseScore = level * 5 + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float power = 1.25f + 0.25f * level;
+        float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
     }
     Vector3 QiQi(int level, int point)
     {
-        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 5 + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power;
         if (point % 2 == 1)
-            power = 3.25f + 0.25f * level;
+            power = 1.5f + 0.3f * level;
         else
             power = 1;
-        float totalScore = baseScore * power;
+        float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
     }
-    Vector3 XueMeng(int level, int point)
-    {
-        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
-        float power;
-        if (point % 2 == 0)
-            power = 1.5f + 0.25f * level;
-        else
-            power = 1;
-        float totalScore = baseScore * power;
-        return new Vector3(baseScore, power, totalScore);
-    }
+    //Vector3 XueMeng(int level, int point)
+    //{
+    //    float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+    //    float power;
+    //    if (point % 2 == 0)
+    //        power = 1.5f + 0.25f * level;
+    //    else
+    //        power = 1;
+    //    float totalScore = baseScore * power;
+    //    return new Vector3(baseScore, power, totalScore);
+    //}
     Vector3 TaiYi(int level, int point)
     {
-        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 5 + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power;
         if (point == 1)
-            power = 4.5f + 0.5f * level;
+            power = 3.6f + 0.4f * level;
         else
             power = 1;
-        float totalScore = baseScore * power;
+        float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
     }
     Vector3 LingShu(int level, int point)
     {
-        float baseScore = level * 5 + 20 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 5 + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power;
         if (point == 2)
-            power = 2.5f + 0.25f * level;
+            power = 1.65f + 0.35f * level;
         else
             power = 1;
-        float totalScore = baseScore * power;
+        float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
     }
     Vector3 YiShu(int level)
     {
-        float baseScore = level * 5 + 10 + (have_AddGridValue ? Add_Grid_Value : 0);
+        max_GridAddCoins = level + 4;
+        float baseScore = level * 5 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power = 1;
-        float totalScore = baseScore * power;
+        float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
     }
     Vector3 YongDao(int level)
     {
-        float baseScore = level * 2.5f + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = (have_AddGridValue ? Add_Grid_Value : 0);
 
         int steps = diceManager.currentRightMoveSteps;
         if (diceManager.preDir == Vector2.right)
             steps++;
-        steps /= 2;
+        baseScore += steps * 5 * level;
 
-        float power = Mathf.Pow(2f, steps);
-        float totalScore = baseScore * power;
+        float power = 1;
+        float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
     }
     Vector3 ChuJia(int level, int touchCount)
     {
-        float baseScore = level * 2.5f + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
-        float power = Mathf.Pow(1.35f, touchCount);
-        float totalScore = baseScore * power;
+        float baseScore = (level * 5f + 5) * Mathf.Pow(1.35f, touchCount) + (have_AddGridValue ? Add_Grid_Value : 0);
+        float power = 1;
+        float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
     }
     Vector3 TaiQi(int level)
     {
-        float baseScore = level * 50 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 25 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power = 1;
-        float totalScore = baseScore * power;
+        float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
     }
     #endregion
@@ -386,25 +388,25 @@ public class EffectCalculation : MonoBehaviour
                 case Debuff.ChiLun:
                     if (weekdays.Contains(date))
                     {
-                        result *= 0.75f;
+                        result *= 0.8f;
                     }
                     break;
                 case Debuff.AnXi:
                     if (restDays.Contains(date))
                     {
-                        result *= 0.4f;
+                        result *= 0.5f;
                     }
                     break;
                 case Debuff.DuShenJiJia:
                     if (date % 2 == 1)
                     {
-                        result *= 0.7f;
+                        result *= 0.75f;
                     }
                     break;
                 case Debuff.HuiYueLianJia:
                     if (date % 2 == 0)
                     {
-                        result *= 0.6f;
+                        result *= 0.65f;
                     }
                     break;
             }
@@ -420,25 +422,25 @@ public class EffectCalculation : MonoBehaviour
                 case Debuff.GuShenShiTaiLv:
                     if (point % 2 == 1)
                     {
-                        result *= 0.75f;
+                        result *= 0.8f;
                     }
                     break;
                 case Debuff.ShuangShengKuiNongZhou:
                     if (point % 2 == 0)
                     {
-                        result *= 0.75f;
+                        result *= 0.8f;
                     }
                     break;
                 case Debuff.JinShu:
-                    if (point == 4)
+                    if (point == 3)
                     {
-                        result *= 0.5f;
+                        result *= 0.6f;
                     }
                     break;
                 case Debuff.YeGongYan:
                     if (gridDebuff == Debuff.YeGongYan)
                     {
-                        result *= 0.5f;
+                        result *= 0.44f;
                     }
                     break;
                 default:

@@ -79,16 +79,16 @@ public class ProcessManager : MonoBehaviour
     public int levelTargetScore;
     public int coins = 20;
     List<int> levelTargetScoreList = new List<int>() {
-        300,600,800,1000,
-        1300,1600,1800,2000,
-        2300,2600,2800,3000,
-        3600,4200,4600,5000,
-        5800,6600,7050,7500,
-        8250,9000,9500,10000,
-        11500,13000,14000,15000,
-        16500,18000,19000,20000,
-        30000,40000,45000,50000,
-        65000,80000,90000,100000
+        150,300,450,600,
+        750,900,1050,1200,
+        1400,1600,1800,2000,
+        2250,2500,2750,3000,
+        3500,4000,4500,5000,
+        6250,7500,8750,10000,
+        12500,15000,17500,20000,
+        27500,35000,42500,50000,
+        62500,75000,87500,100000,
+        200000,300000,400000,500000
     };
     List<Debuff> DateDebuffType = new()
     { Debuff.None, Debuff.ChiLun, Debuff.AnXi, Debuff.DuShenJiJia, Debuff.HuiYueLianJia };
@@ -271,12 +271,12 @@ public class ProcessManager : MonoBehaviour
     }
     void GetWinCoins()
     {
-        if (currentLevelInfo == levelInfo.Boss)
-            coins += 5;
-        else if (currentLevelInfo == levelInfo.Hard)
-            coins += 4;
-        else
+        if (currentLevelInfo == levelInfo.Normal)
             coins += 3;
+        else if (currentLevelInfo == levelInfo.Hard)
+            coins += 5;
+        else
+            coins += 7;
         UIManager.addScoreOrCoins(coins, false);
     }
     protected virtual void EnterNewLevel()

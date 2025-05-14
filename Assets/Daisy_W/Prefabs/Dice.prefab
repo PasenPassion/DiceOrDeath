@@ -530,6 +530,7 @@ MonoBehaviour:
   addMode: 0
   seal: 0
   material: 0
+  addCoinNum: 0
 --- !u!65 &6941913869315075781
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -650,7 +651,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: 21300000, guid: 0868c6b8f3eaf0f40b748a452ba75492, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5e746deb360d17241977dec4e98deb98, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -855,6 +856,7 @@ MonoBehaviour:
   addMode: 0
   seal: 0
   material: 0
+  addCoinNum: 0
 --- !u!65 &6444203517217879512
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1385,6 +1387,7 @@ MonoBehaviour:
   addMode: 0
   seal: 0
   material: 0
+  addCoinNum: 0
 --- !u!65 &7975128728277512215
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1878,6 +1881,7 @@ MonoBehaviour:
   addMode: 0
   seal: 0
   material: 0
+  addCoinNum: 0
 --- !u!65 &5719276678652850062
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2371,6 +2375,7 @@ MonoBehaviour:
   addMode: 0
   seal: 0
   material: 0
+  addCoinNum: 0
 --- !u!65 &8792947403362826680
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2612,6 +2617,7 @@ MonoBehaviour:
   addMode: 0
   seal: 0
   material: 0
+  addCoinNum: 0
 --- !u!65 &4635065274374594970
 BoxCollider:
   m_ObjectHideFlags: 0

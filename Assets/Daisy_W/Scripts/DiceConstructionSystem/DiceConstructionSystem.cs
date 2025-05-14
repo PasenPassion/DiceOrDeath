@@ -77,7 +77,7 @@ public class DiceConstructionSystem : MonoBehaviour
     public TextAsset effectDescriptionText;
     Dictionary<DiceEffect, string> effectDescription = new Dictionary<DiceEffect, string>();
     List<DiceEffectCard> randomEffectTypeList = new();
-    int updateTimes = 0;
+    int updateTimes = 1;
     ProcessState nextProcessState;
     void Start()
     {
@@ -163,7 +163,7 @@ public class DiceConstructionSystem : MonoBehaviour
     {
         AudioManager.Instance.PlaySfx("update");
 
-        int spendMoney = updateTimes * 2 + 4;
+        int spendMoney = updateTimes + 1;
         //先看钱够不够
         if (!processManager.isEnoughCoins(spendMoney))
         {
@@ -181,7 +181,7 @@ public class DiceConstructionSystem : MonoBehaviour
     public void SetUpdateButtonActive()
     {
         //下次刷新需要花费的钱
-        int spendMoney = updateTimes * 2 + 4;
+        int spendMoney = updateTimes + 1;
         string moneyStr = spendMoney.ToString();
         string moneytext = "<sprite=10>";
         foreach (char c in moneyStr)
@@ -217,17 +217,23 @@ public class DiceConstructionSystem : MonoBehaviour
             if (changePointIndexList.Contains(effectIndex))
             {
                 randomEffectTypeList[i].effectType = DiceEffectType.ChangePoint;
-                randomEffectTypeList[i].cost = 8;
+                if (effectIndex != 3)
+                    randomEffectTypeList[i].cost = 7;
+                else
+                    randomEffectTypeList[i].cost = 10;
             }
             else if (coexistIndexList.Contains(effectIndex))
             {
                 randomEffectTypeList[i].effectType = DiceEffectType.Coexist;
-                randomEffectTypeList[i].cost = 10;
+                if (effectIndex != 7)
+                    randomEffectTypeList[i].cost = 9;
+                else
+                    randomEffectTypeList[i].cost = 12;
             }
             else if (upgradeIndexList.Contains(effectIndex))
             {
                 randomEffectTypeList[i].effectType = DiceEffectType.Upgrade;
-                randomEffectTypeList[i].cost = 12;
+                randomEffectTypeList[i].cost = 10;
             }
             randomEffectTypeList[i].description = effectDescription[effect];
 

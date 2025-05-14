@@ -40,6 +40,8 @@ public class DiceBase : MonoBehaviour
     [SerializeField] private PointAddMode addMode;
     [SerializeField] private Seal seal;
     [SerializeField] private DiceMaterial material;
+    //以下为额外属性
+    [SerializeField] int addCoinNum = 0;//通过印章已经获得的金币数量
     private DiceManager diceManager;
 
     public void Initialize(DiceManager diceManager, DiceSide side, int index, List<int> points, PointAddMode addMode, DiceMaterial material = DiceMaterial.None, Seal seal = Seal.None)
@@ -83,7 +85,11 @@ public class DiceBase : MonoBehaviour
         get => seal;
         set => seal = value;
     }
-
+    public int AddCoinNum
+    {
+        get => addCoinNum;
+        set => addCoinNum = value;
+    }
 
 }
 
