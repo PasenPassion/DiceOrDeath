@@ -43,7 +43,11 @@ public class DiceManager : MonoBehaviour
     [Header("剩余可移动步数")]
     public int RemainingMoveSteps = 21;
     public Vector3 scoreVec = Vector3.zero;
-
+    [Header("替换材质")]
+    public Image image;
+    public float OriginIntensity=1.1f;
+    public Color red= new Color(0.4f,0.05f,0,1);
+    public Color gold = new Color(0.54f, 0.48f, 0.36f, 1);
     //初始化骰子数据包，索引与子物体排序相同
     public static List<DiceSideData> DiceSideDatas = new List<DiceSideData>() {
             new DiceSideData() { index = 0, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
@@ -112,6 +116,7 @@ public class DiceManager : MonoBehaviour
     void Awake()
     {
         CurrentInputType = InputType.None;
+        image.GetComponent<Image>().material.SetFloat("_GlowIntensity", OriginIntensity);
         InitDiceSides();
     }
     /// <summary>
@@ -605,16 +610,19 @@ public class DiceManager : MonoBehaviour
             processManager.changeState(ProcessState.LevelCompletion, ProcessState.None);
         }
         //TODO:边缘泛光效果
-        else if (RemainingMoveSteps == 3)
+        else if (2<RemainingMoveSteps&& RemainingMoveSteps < 10)
         {
+            image.transform.gameObject.SetActive(true);
             if (processManager.currentScore < processManager.levelTargetScore * 0.9f)
             {
-
+                image.GetComponent<Image>().material.SetColor("_Color", red);
             }
             else
             {
-
+                image.GetComponent<Image>().material.SetColor("_Color", gold);
             }
+            OriginIntensity += 0.125f;
+            image.GetComponent<Image>().material.SetFloat("_GlowIntensity", OriginIntensity);
         }
         //更新UI
         UpdateRightDice();
