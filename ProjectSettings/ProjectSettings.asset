@@ -800,7 +800,13 @@ PlayerSettings:
   XboxOneOverrideIdentityName: 
   XboxOneOverrideIdentityPublisher: 
   vrEditorSettings: {}
-  cloudServicesEnabled: {}
+  cloudServicesEnabled:
+    Build: 0
+    Game Performance: 0
+    Legacy Analytics: 0
+    Purchasing: 0
+    UDP: 0
+    Unity Ads: 0
   luminIcon:
     m_Name: 
     m_ModelFolderPath: 
@@ -820,11 +826,11 @@ PlayerSettings:
   apiCompatibilityLevel: 6
   activeInputHandler: 0
   windowsGamepadBackendHint: 0
-  cloudProjectId: 4b01340d-00d8-4f39-922e-7863f3b7abbb
+  cloudProjectId: 22f60f98-1550-4d39-a1a8-5fe1d062986b
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: Dice_Birth
-  organizationId: yuwoweiwu
+  projectName: DiceOrDeath
+  organizationId: brendaaaaa
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}
