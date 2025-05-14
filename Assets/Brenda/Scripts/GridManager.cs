@@ -54,7 +54,7 @@ public class GridManager : MonoBehaviour
             else
             {
                 AllGrids[GridType.XuTai].ResetValue(true, 1, 0.79f, 0, 2, "没有特殊效果哦！", 6, 5);
-                AllGrids[GridType.QiQi].ResetValue(true, 1, 0.21f, 0, 2, "与点数1接触时 骰子点数*4【3.6+0.4*等级】", 10, 10);
+                AllGrids[GridType.QiQi].ResetValue(true, 1, 0.21f, 0, 2, "与奇数点数接触时 骰子点数*1.8【1.5+0.3*等级】", 10, 10);
                 AllActiveGrids.Add(GridType.XuTai, AllGrids[GridType.XuTai]);
                 AllActiveGrids.Add(GridType.QiQi, AllGrids[GridType.QiQi]);
             }
@@ -68,13 +68,13 @@ public class GridManager : MonoBehaviour
     public void ResetGridsValue()
     {
         AllGrids[GridType.XuTai].ResetValue(true, 1, 0.15f, 0, 2, "没有特殊效果哦！", 6, 5);
-        AllGrids[GridType.HolyMother].ResetValue(false, 1, 0.15f, 0, 2, "得分时骰子点数*1.5", 10, 10);
-        AllGrids[GridType.QiQi].ResetValue(false, 1, 0.15f, 0, 2, "与奇数点数接触时 骰子点数*1.8", 10, 10);
-        AllGrids[GridType.TaiYi].ResetValue(false, 1, 0.15f, 0, 2, "与点数1接触时 骰子点数*4", 10, 10);
-        AllGrids[GridType.LingShu].ResetValue(false, 1, 0.15f, 0, 2, "与点数2接触时 骰子点数*2", 10, 10);
-        AllGrids[GridType.YiShu].ResetValue(false, 1, 0.15f, 0, 2, "与骰子接触时获得1金币 上限为5", 10, 5);
-        AllGrids[GridType.YongDao].ResetValue(false, 1, 0.15f, 0, 2, "本周中骰子每向右移动一次 地块分数+5", 10, 0f);
+        AllGrids[GridType.HolyMother].ResetValue(false, 1, 0.15f, 0, 2, "得分时骰子点数*1.5【1.25+0.25*等级】", 10, 10);
+        AllGrids[GridType.QiQi].ResetValue(false, 1, 0.15f, 0, 2, "与奇数点数接触时 骰子点数*1.8【1.5+0.3*等级】", 10, 10);
+        AllGrids[GridType.TaiYi].ResetValue(false, 1, 0.15f, 0, 2, "与点数1接触时 骰子点数*4【3.6+0.4*等级】", 10, 10);
+        AllGrids[GridType.LingShu].ResetValue(false, 1, 0.15f, 0, 2, "与点数2接触时 骰子点数*2【1.65+0.35*等级】", 10, 10);
+        AllGrids[GridType.YiShu].ResetValue(false, 1, 0.15f, 0, 2, "与骰子接触时获得1金币 上限为5【4+等级】", 10, 5);
+        AllGrids[GridType.YongDao].ResetValue(false, 1, 0.15f, 0, 2, "本周中骰子每向右移动一次 地块分数+5【5*等级】", 10, 0f);
         AllGrids[GridType.ChuJia].ResetValue(false, 1, 0.15f, 0, 2, "本周中每与骰子接触一次 地块分数*1.35", 10, 5f);
-        AllGrids[GridType.TaiQi].ResetValue(false, 1, 0.15f, 0, 2, "与骰子接触时直接得15分\r\n强化价格为4固定不变", 10, 25f);
+        AllGrids[GridType.TaiQi].ResetValue(false, 1, 0.15f, 0, 2, "与骰子接触时直接得15分【15*等级】\r\n强化价格为4固定不变", 10, 25f);
     }
 }

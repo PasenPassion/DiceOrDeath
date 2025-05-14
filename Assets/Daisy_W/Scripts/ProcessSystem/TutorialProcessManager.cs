@@ -26,7 +26,7 @@ public class TutorialProcessManager : ProcessManager
     {
         tutorialPanel = FindObjectOfType<TutorialPanel>();
         tutorialPanel.gameObject.SetActive(false);
-        if (dialogIndex == 24)
+        if (dialogIndex == 26)
         {
             Destroy(tutorialPanel.gameObject);
         }

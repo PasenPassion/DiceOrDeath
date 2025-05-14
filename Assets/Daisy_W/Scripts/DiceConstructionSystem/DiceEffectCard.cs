@@ -12,7 +12,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
     DiceManager diceManager;
     Transform diceParent;
 
-    int max_useTimes = 3;
+    int max_useTimes = 2;
     static Dictionary<DiceEffect, int> current_useTimes = new()
     {
         { DiceEffect.ChangePoint1,0 },

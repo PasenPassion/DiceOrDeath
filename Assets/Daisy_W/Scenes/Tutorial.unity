@@ -3836,18 +3836,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: GridEffectConstructionPanel
       objectReference: {fileID: 0}
-    - target: {fileID: 4837960294061062708, guid: 8ae5f5fa5f1927745b096f0d4702e43a, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8359451361713428920, guid: 8ae5f5fa5f1927745b096f0d4702e43a, type: 3}
-      propertyPath: isXinShou
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8359451361713428920, guid: 8ae5f5fa5f1927745b096f0d4702e43a, type: 3}
-      propertyPath: processManager
-      value: 
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

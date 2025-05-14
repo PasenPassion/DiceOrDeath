@@ -179,15 +179,16 @@ public class EffectCalculation : MonoBehaviour
         }
         //算格子分数
         gridScore = CalculateGridScore(gridType, point);
+        ////先列出特殊情况
+        if (gridType == GridType.TaiQi)
+        {
+            result = gridScore.z;
+            return new Vector3(gridScore.z, 1, result);
+        }
         //骰子点数*倍率
         diceScore *= gridScore.y;
         //result = gridScore.z;
-        ////先列出特殊情况
-        //if (gridType == GridType.TaiQi)
-        //{
-        //    result = gridScore;
-        //    return new Vector3(1, gridScore, result);
-        //}
+        
 
         //最后算骰子*格子得分
         result = diceScore * gridScore.z;
@@ -369,7 +370,7 @@ public class EffectCalculation : MonoBehaviour
     }
     Vector3 TaiQi(int level)
     {
-        float baseScore = level * 25 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = level * 15 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power = 1;
         float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
