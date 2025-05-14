@@ -10,6 +10,16 @@ public class GridManager : MonoBehaviour
     public static Dictionary<GridType, GameObject> NeedCreateObj = new Dictionary<GridType, GameObject>();
     public static bool isXinShou;   //是否是新手流程管理器
     public static bool isXinShouFirstTime;   //是否是新手流程第一关
+    public static List<GridType> havePowGrids = new()
+    {
+        GridType.HolyMother,
+        GridType.QiQi,
+        GridType.TaiYi,
+        GridType.LingShu,
+        GridType.YiShu,
+        GridType.YongDao,
+        GridType.TaiQi
+    };
     void Start()
     {
         processManager = ProcessManager.Instance;
@@ -20,7 +30,6 @@ public class GridManager : MonoBehaviour
             AllGrids.Add(GridType.XuTai, Resources.Load("GridSO/XuTai") as GridSO);
             AllGrids.Add(GridType.HolyMother, Resources.Load("GridSO/HolyMother") as GridSO);
             AllGrids.Add(GridType.QiQi, Resources.Load("GridSO/QiQi") as GridSO);
-            AllGrids.Add(GridType.XueMeng, Resources.Load("GridSO/XueMeng") as GridSO);
             AllGrids.Add(GridType.TaiYi, Resources.Load("GridSO/TaiYi") as GridSO);
             AllGrids.Add(GridType.LingShu, Resources.Load("GridSO/LingShu") as GridSO);
             AllGrids.Add(GridType.YiShu, Resources.Load("GridSO/YiShu") as GridSO);
@@ -31,7 +40,6 @@ public class GridManager : MonoBehaviour
             NeedCreateObj.Add(GridType.XuTai, Resources.Load<GameObject>("Prefabs/UI/XuTai"));
             NeedCreateObj.Add(GridType.HolyMother, Resources.Load<GameObject>("Prefabs/UI/HolyMother"));
             NeedCreateObj.Add(GridType.QiQi, Resources.Load<GameObject>("Prefabs/UI/QiQi"));
-            NeedCreateObj.Add(GridType.XueMeng, Resources.Load<GameObject>("Prefabs/UI/XueMeng"));
             NeedCreateObj.Add(GridType.TaiYi, Resources.Load<GameObject>("Prefabs/UI/TaiYi"));
             NeedCreateObj.Add(GridType.LingShu, Resources.Load<GameObject>("Prefabs/UI/LingShu"));
             NeedCreateObj.Add(GridType.YiShu, Resources.Load<GameObject>("Prefabs/UI/YiShu"));
@@ -40,15 +48,15 @@ public class GridManager : MonoBehaviour
             NeedCreateObj.Add(GridType.TaiQi, Resources.Load<GameObject>("Prefabs/UI/TaiQi"));
             if (!isXinShou)
             {
-                AllGrids[GridType.XuTai].ResetValue(true, 1, 0.15f, 0, 2, "没有特殊效果哦！", 8, 10);
+                AllGrids[GridType.XuTai].ResetValue(true, 1, 0.15f, 0, 2, "没有特殊效果哦！", 6, 5);
                 AllActiveGrids.Add(GridType.XuTai, AllGrids[GridType.XuTai]);
             }
             else
             {
-                AllGrids[GridType.XuTai].ResetValue(true, 1, 0.7f, 0, 2, "没有特殊效果哦！", 8, 10);
-                AllGrids[GridType.XueMeng].ResetValue(true, 1, 0.3f, 0, 2, "与偶数胎素嵌合时 畸变指数*1.75", 8, 25);
+                AllGrids[GridType.XuTai].ResetValue(true, 1, 0.79f, 0, 2, "没有特殊效果哦！", 6, 5);
+                AllGrids[GridType.QiQi].ResetValue(true, 1, 0.21f, 0, 2, "与点数1接触时 骰子点数*4【3.6+0.4*等级】", 10, 10);
                 AllActiveGrids.Add(GridType.XuTai, AllGrids[GridType.XuTai]);
-                AllActiveGrids.Add(GridType.XueMeng, AllGrids[GridType.XueMeng]);
+                AllActiveGrids.Add(GridType.QiQi, AllGrids[GridType.QiQi]);
             }
         }
         foreach (var so in AllActiveGrids)
@@ -59,15 +67,14 @@ public class GridManager : MonoBehaviour
 
     public void ResetGridsValue()
     {
-        AllGrids[GridType.XuTai].ResetValue(true, 1, 0.15f, 0, 2, "没有特殊效果哦！", 8, 10);
-        AllGrids[GridType.HolyMother].ResetValue(false, 1, 0.15f, 0, 2, "畸变指数额外*胎素", 10, 0);
-        AllGrids[GridType.QiQi].ResetValue(false, 1, 0.15f, 0, 2, "与奇数胎素嵌合时 畸变指数*3.5", 10, 0);
-        AllGrids[GridType.XueMeng].ResetValue(false, 1, 0.15f, 0, 2, "与偶数胎素嵌合时 畸变指数*1.75", 10, 0);
-        AllGrids[GridType.TaiYi].ResetValue(false, 1, 0.15f, 0, 2, "与胎素1嵌合时 畸变指数*5", 10, 0);
-        AllGrids[GridType.LingShu].ResetValue(false, 1, 0.15f, 0, 2, "与胎素2嵌合时 畸变指数*2.75", 10, 0);
-        AllGrids[GridType.YiShu].ResetValue(false, 1, 0.15f, 0, 2, "与胎素嵌合时获得2金币（上限20）", 15, 0);
-        AllGrids[GridType.YongDao].ResetValue(false, 1, 0.15f, 0, 2, "本周中每向右移动两次 畸变指数*2", 10, 0f);
-        AllGrids[GridType.ChuJia].ResetValue(false, 1, 0.15f, 0, 2, "本周中每嵌合一次 畸变指数*1.35", 10, 0f);
-        AllGrids[GridType.TaiQi].ResetValue(false, 1, 0.15f, 0, 2, "不与胎素嵌合 直接得分", 10, 0);
+        AllGrids[GridType.XuTai].ResetValue(true, 1, 0.15f, 0, 2, "没有特殊效果哦！", 6, 5);
+        AllGrids[GridType.HolyMother].ResetValue(false, 1, 0.15f, 0, 2, "得分时骰子点数*1.5", 10, 10);
+        AllGrids[GridType.QiQi].ResetValue(false, 1, 0.15f, 0, 2, "与奇数点数接触时 骰子点数*1.8", 10, 10);
+        AllGrids[GridType.TaiYi].ResetValue(false, 1, 0.15f, 0, 2, "与点数1接触时 骰子点数*4", 10, 10);
+        AllGrids[GridType.LingShu].ResetValue(false, 1, 0.15f, 0, 2, "与点数2接触时 骰子点数*2", 10, 10);
+        AllGrids[GridType.YiShu].ResetValue(false, 1, 0.15f, 0, 2, "与骰子接触时获得1金币 上限为5", 10, 5);
+        AllGrids[GridType.YongDao].ResetValue(false, 1, 0.15f, 0, 2, "本周中骰子每向右移动一次 地块分数+5", 10, 0f);
+        AllGrids[GridType.ChuJia].ResetValue(false, 1, 0.15f, 0, 2, "本周中每与骰子接触一次 地块分数*1.35", 10, 5f);
+        AllGrids[GridType.TaiQi].ResetValue(false, 1, 0.15f, 0, 2, "与骰子接触时直接得25分\r\n强化价格为4固定不变", 10, 25f);
     }
 }

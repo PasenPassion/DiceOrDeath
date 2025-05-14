@@ -23,7 +23,7 @@ MonoBehaviour:
   Cost: 8
   IntType: 1
   a: 5
-  b: 5
+  b: 0
   c: 0
   d: 0
   GridScore: 0

@@ -34,7 +34,7 @@ public class GridEffectCS : MonoBehaviour
     bool isFirst;
     int ShuaXinCount = 0;
     float OtherTotal = 0;
-
+    
     void Start()
     {
         processManager = ProcessManager.Instance;
@@ -46,45 +46,7 @@ public class GridEffectCS : MonoBehaviour
         init();
         Display();
     }
-    void Create()
-    {
-        AudioManager.Instance.PlaySfx("update");
-
-        // 构造候选列表
-        List<GridSO> candidates = new List<GridSO>(GridManager.AllGrids.Values);
-
-        GridSO qiqi = GridManager.AllGrids.ContainsKey(GridType.QiQi) ? GridManager.AllGrids[GridType.QiQi] : null;
-        GridSO xueMeng = GridManager.AllGrids.ContainsKey(GridType.XueMeng) ? GridManager.AllGrids[GridType.XueMeng] : null;
-        GridSO taiYi = GridManager.AllGrids.ContainsKey(GridType.TaiYi) ? GridManager.AllGrids[GridType.TaiYi] : null;
-        GridSO lingShu = GridManager.AllGrids.ContainsKey(GridType.LingShu) ? GridManager.AllGrids[GridType.LingShu] : null;
-
-        if (qiqi != null && xueMeng != null)
-        {
-            if (!qiqi.isActivated && !xueMeng.isActivated) { }
-            else if (qiqi.isActivated) candidates.Remove(xueMeng);
-            else if (xueMeng.isActivated) candidates.Remove(qiqi);
-        }
-
-        if (taiYi != null && lingShu != null)
-        {
-            if (!taiYi.isActivated && !lingShu.isActivated) { }
-            else if (taiYi.isActivated) candidates.Remove(lingShu);
-            else if (lingShu.isActivated) candidates.Remove(taiYi);
-        }
-
-        // 随机组合
-        int tryCount = 100;
-        while (tryCount-- > 0)
-        {
-            List<GridSO> pick = candidates.OrderBy(x => Random.value).Take(3).ToList();
-            if (IsValidCombo(pick, qiqi, xueMeng, taiYi, lingShu))
-            {
-                TempGrids = new List<GridSO>(pick);
-                break;
-            }
-        }
-    }
-
+    
     public void init()
     {
         ShuaXinCount = 0;
@@ -92,17 +54,21 @@ public class GridEffectCS : MonoBehaviour
         BuyGridList.Clear();
         foreach (GridSO gridso in GridManager.AllGrids.Values)
         {
-            gridso.N = 2;
+            gridso.N = 1;
             if (gridso.isActivated)
             {
                 if (gridso.gridType.Equals(GridType.TaiQi))
                 {
-                    gridso.Cost = 5;
+                    gridso.Cost = 4;
                 }
                 else
                 {
-                    gridso.Cost = 2 * gridso.N + 4;
+                    gridso.Cost = gridso.N + 4;
                 }
+            }
+            else
+            {
+                gridso.Cost = 10;
             }
         }
     }
@@ -111,11 +77,11 @@ public class GridEffectCS : MonoBehaviour
         if (GridManager.isXinShou && isFirst)
         {
             TempGrids.Add(GridManager.AllGrids[GridType.XuTai]);
-            TempGrids.Add(GridManager.AllGrids[GridType.XueMeng]);
+            TempGrids.Add(GridManager.AllGrids[GridType.QiQi]);
             while (TempGrids.Count < 3)
             {
                 int a = Random.Range(0, GridManager.AllGrids.Count);
-                if (!TempGrids.Contains(GridManager.AllGrids.ElementAt(a).Value) && !GridManager.AllGrids.ElementAt(a).Key.Equals(GridType.QiQi))
+                if (!TempGrids.Contains(GridManager.AllGrids.ElementAt(a).Value))
                 {
                     TempGrids.Add(GridManager.AllGrids.ElementAt(a).Value);
                 }
@@ -126,11 +92,29 @@ public class GridEffectCS : MonoBehaviour
         {
             if (!isFirst)
             {
-                if (!processManager.isEnoughCoins(2 * ShuaXinCount + 4)) return;
-                processManager.ChangeCoinsNumber(-(2 * ShuaXinCount + 4));
+                if (!processManager.isEnoughCoins(ShuaXinCount + 1)) return;
+                processManager.ChangeCoinsNumber(-(ShuaXinCount + 1));
             }
             TempGrids.Clear();
-            Create();
+            while (TempGrids.Count < 3)
+            {
+                int a = Random.Range(0, GridManager.AllGrids.Count);
+                var kvp = GridManager.AllGrids.ElementAt(a);
+                var key = kvp.Key;
+                var value = kvp.Value;
+
+                if (TempGrids.Contains(value)) continue; // 已经添加过，跳过
+
+                // 已有 TaiYi 就不能添加 LingShu，反之亦然
+                if ((key == GridType.TaiYi && TempGrids.Contains(GridManager.AllGrids[GridType.LingShu])) ||
+                    (key == GridType.LingShu && TempGrids.Contains(GridManager.AllGrids[GridType.TaiYi])))
+                {
+                    continue; // 跳过这次添加
+                }
+
+                TempGrids.Add(value);
+            }
+
             isFirst = false;
         }
         // 第四步：UI 更新等逻辑保持不变
@@ -138,7 +122,7 @@ public class GridEffectCS : MonoBehaviour
         {
             GridImageList[i].sprite = TempGrids[i].sprite;
             spendMoneyAndUpdateText(GridMoneyCostTextList[i], TempGrids[i].Cost, true);
-            if (TempGrids[i].gridType.Equals(GridType.XueMeng) || TempGrids[i].gridType.Equals(GridType.QiQi) || TempGrids[i].gridType.Equals(GridType.TaiYi) || TempGrids[i].gridType.Equals(GridType.LingShu))
+            if (GridManager.havePowGrids.Contains(TempGrids[i].gridType))
             {
                 TempGrids[i].CurrentEffect = string.Format(TempGrids[i].EffectTemplate, TempGrids[i].ComputePow(TempGrids[i].level));
             }
@@ -153,28 +137,20 @@ public class GridEffectCS : MonoBehaviour
             GridEffectTextList[i].text = TempGrids[i].CurrentEffect;
             GridNameTextList[i].text = TempGrids[i].Name;
             GridLevelTextList[i].text = TempGrids[i].level.ToString();
-                CurrentScoreText[i].text = TempGrids[i].GridScore.ToString();
+            if (TempGrids[i].isActivated)
+                CurrentScoreText[i].text = TempGrids[i].ComputeGridScore(TempGrids[i].level).ToString();
+            else
+                CurrentScoreText[i].text = "0";
             float nextScore = TempGrids[i].ComputeGridScore(TempGrids[i].level + 1);
             if (!TempGrids[i].isActivated)
                 nextScore = TempGrids[i].ComputeGridScore(1);
             AfterScoreText[i].text = nextScore.ToString();
         }
         ShuaXinCount++;
-        spendMoneyAndUpdateText(ShuaXinMoneyCostText, 2 * ShuaXinCount + 4, true);
+        spendMoneyAndUpdateText(ShuaXinMoneyCostText, ShuaXinCount + 1, true);
 
     }
-    bool IsValidCombo(List<GridSO> list, GridSO qiqi, GridSO xueMeng, GridSO taiYi, GridSO lingShu)
-    {
-        // 判断 QiQi 和 XueMeng 同时存在
-        if (list.Contains(qiqi) && list.Contains(xueMeng) && !qiqi.isActivated && !xueMeng.isActivated)
-            return false;
-
-        // 判断 TaiYi 和 LingShu 同时存在
-        if (list.Contains(taiYi) && list.Contains(lingShu) && !taiYi.isActivated && !lingShu.isActivated)
-            return false;
-        return list.Select(g => g.gridType).Distinct().Count() == list.Count;
-    }
-
+    
     public void Buy(int ButtonID)
     {
 
@@ -190,13 +166,9 @@ public class GridEffectCS : MonoBehaviour
 
             BuyGridList.Add(TempGrids[ButtonID]);
             GridManager.AllActiveGrids.Add(TempGrids[ButtonID].gridType, TempGrids[ButtonID]);
-            if (TempGrids[ButtonID].name == "TaiQi")
+            if (!TempGrids[ButtonID].gridType.Equals(GridType.TaiQi))
             {
-                TempGrids[ButtonID].Cost = 5;
-            }
-            else
-            {
-                TempGrids[ButtonID].Cost = 2 * TempGrids[ButtonID].N + 4;
+                TempGrids[ButtonID].Cost = TempGrids[ButtonID].N + 4;
             }
             ButtonImageList[ButtonID].sprite = QiangHuaImg;
             spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost, true);
@@ -227,11 +199,11 @@ public class GridEffectCS : MonoBehaviour
                 processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
                 AudioManager.Instance.PlaySfx("upgrade");
                 ++TempGrids[ButtonID].N;
-                TempGrids[ButtonID].Cost = 2 * TempGrids[ButtonID].N + 4;
+                TempGrids[ButtonID].Cost = TempGrids[ButtonID].N + 4;
 
             }
             TempGrids[ButtonID].level++;
-            if (TempGrids[ButtonID].gridType.Equals(GridType.XueMeng) || TempGrids[ButtonID].gridType.Equals(GridType.QiQi) || TempGrids[ButtonID].gridType.Equals(GridType.TaiYi) || TempGrids[ButtonID].gridType.Equals(GridType.LingShu))
+            if (GridManager.havePowGrids.Contains(TempGrids[ButtonID].gridType))
             {
                 TempGrids[ButtonID].CurrentEffect = string.Format(TempGrids[ButtonID].EffectTemplate, TempGrids[ButtonID].ComputePow(TempGrids[ButtonID].level));
             }
@@ -276,7 +248,7 @@ public class GridEffectCS : MonoBehaviour
         {
             foreach (var grids in GridManager.AllActiveGrids)
             {
-                if (grids.Key != GridType.XuTai && grids.Key != GridType.XueMeng)
+                if (grids.Key != GridType.XuTai && grids.Key != GridType.QiQi)
                 {
                     OtherTotal += grids.Value.probability;
                 }
@@ -286,7 +258,7 @@ public class GridEffectCS : MonoBehaviour
                 // 总概率没超限，对虚台和血盟概率压缩
                 List<GridSO> prevTotalProb = new List<GridSO>() {
             GridManager.AllActiveGrids[GridType.XuTai],
-            GridManager.AllActiveGrids[GridType.XueMeng]
+            GridManager.AllActiveGrids[GridType.QiQi]
             };
                 ComputeGaiLv(OtherTotal, prevTotalProb);
             }
