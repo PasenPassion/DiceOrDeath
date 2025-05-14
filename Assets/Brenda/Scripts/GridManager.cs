@@ -75,6 +75,6 @@ public class GridManager : MonoBehaviour
         AllGrids[GridType.YiShu].ResetValue(false, 1, 0.15f, 0, 2, "与骰子接触时获得1金币 上限为5", 10, 5);
         AllGrids[GridType.YongDao].ResetValue(false, 1, 0.15f, 0, 2, "本周中骰子每向右移动一次 地块分数+5", 10, 0f);
         AllGrids[GridType.ChuJia].ResetValue(false, 1, 0.15f, 0, 2, "本周中每与骰子接触一次 地块分数*1.35", 10, 5f);
-        AllGrids[GridType.TaiQi].ResetValue(false, 1, 0.15f, 0, 2, "与骰子接触时直接得25分\r\n强化价格为4固定不变", 10, 25f);
+        AllGrids[GridType.TaiQi].ResetValue(false, 1, 0.15f, 0, 2, "与骰子接触时直接得15分\r\n强化价格为4固定不变", 10, 25f);
     }
 }

@@ -26,7 +26,7 @@ public class GridGailvCS : MonoBehaviour
     {
         processManager = ProcessManager.Instance;
         targetToHide = FindObjectOfType<GridGailvCS>().gameObject;
-        spendMoney = clickCount * 3 + 1;
+        spendMoney = clickCount + 2;
         spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
         spendMoneyAndUpdateText(IncreaseCostText, spendMoney);
     }
@@ -154,10 +154,10 @@ public class GridGailvCS : MonoBehaviour
             processManager.ChangeCoinsNumber(-spendMoney);
             AudioManager.Instance.PlaySfx("minus_gailv");
             clickCount++;
-            spendMoney = clickCount * 3 + 1;
+            spendMoney = clickCount +2;
             spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
             spendMoneyAndUpdateText(IncreaseCostText, spendMoney);
-            AdjustFillAmount(ChooseOne, ChooseOne.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount - 0.04f);
+            AdjustFillAmount(ChooseOne, ChooseOne.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount - 0.03f);
         }
     }
 
@@ -172,10 +172,10 @@ public class GridGailvCS : MonoBehaviour
             processManager.ChangeCoinsNumber(-spendMoney);
             AudioManager.Instance.PlaySfx("add_gailv");
             clickCount++;
-            spendMoney = clickCount * 3 + 1;
+            spendMoney = clickCount +2;
             spendMoneyAndUpdateText(IncreaseCostText, spendMoney);
             spendMoneyAndUpdateText(DecreaseCostText, spendMoney);
-            AdjustFillAmount(ChooseOne, ChooseOne.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount + 0.04f);
+            AdjustFillAmount(ChooseOne, ChooseOne.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount + 0.03f);
         }
     }
 
@@ -233,38 +233,5 @@ public class GridGailvCS : MonoBehaviour
     {
         processManager.changeState(nextProcessState, ProcessState.None);
     }
-    /*void Update()
-    {
-        if (Input.GetMouseButtonDown(0)) // 鼠标左键
-        {
-            if (!IsPointerOverTargetUI())
-            {
-                if (targetToHide != null)
-                {
-                    targetToHide.SetActive(false);
-                    processManager.changeState(nextProcessState, ProcessState.None);
-                }
-            }
-        }
-    }
-    bool IsPointerOverTargetUI()
-    {
-        PointerEventData pointerData = new PointerEventData(EventSystem.current)
-        {
-            position = Input.mousePosition
-        };
-
-        var raycastResults = new System.Collections.Generic.List<RaycastResult>();
-        EventSystem.current.RaycastAll(pointerData, raycastResults);
-
-        foreach (var result in raycastResults)
-        {
-            if (result.gameObject.transform.IsChildOf(targetToHide.transform))
-            {
-                return true; // 点击到目标UI本身或其子物体
-            }
-        }
-        return false; // 没点到
-    }*/
-
+   
 }

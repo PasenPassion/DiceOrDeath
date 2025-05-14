@@ -81,10 +81,32 @@ public class GridEffectCS : MonoBehaviour
             while (TempGrids.Count < 3)
             {
                 int a = Random.Range(0, GridManager.AllGrids.Count);
-                if (!TempGrids.Contains(GridManager.AllGrids.ElementAt(a).Value))
+                var kvp = GridManager.AllGrids.ElementAt(a);
+                var key = kvp.Key;
+                var value = kvp.Value;
+
+                if (TempGrids.Contains(value)) continue;
+
+                // 已在 TempGrids 中包含 TaiYi 或 LingShu，且尝试添加互斥项，则跳过
+                if ((key == GridType.TaiYi && TempGrids.Any(g => g.gridType == GridType.LingShu)) ||
+                    (key == GridType.LingShu && TempGrids.Any(g => g.gridType == GridType.TaiYi)))
                 {
-                    TempGrids.Add(GridManager.AllGrids.ElementAt(a).Value);
+                    continue;
                 }
+
+                // 已经激活了 TaiYi，则不能再添加 LingShu
+                if (key == GridType.LingShu && GridManager.AllActiveGrids.ContainsKey(GridType.TaiYi))
+                {
+                    continue;
+                }
+
+                // 已经激活了 LingShu，则不能再添加 TaiYi
+                if (key == GridType.TaiYi && GridManager.AllActiveGrids.ContainsKey(GridType.LingShu))
+                {
+                    continue;
+                }
+
+                TempGrids.Add(value);
             }
             isFirst = false;
         }
@@ -103,18 +125,29 @@ public class GridEffectCS : MonoBehaviour
                 var key = kvp.Key;
                 var value = kvp.Value;
 
-                if (TempGrids.Contains(value)) continue; // 已经添加过，跳过
+                if (TempGrids.Contains(value)) continue;
 
-                // 已有 TaiYi 就不能添加 LingShu，反之亦然
-                if ((key == GridType.TaiYi && TempGrids.Contains(GridManager.AllGrids[GridType.LingShu])) ||
-                    (key == GridType.LingShu && TempGrids.Contains(GridManager.AllGrids[GridType.TaiYi])))
+                // 已在 TempGrids 中包含 TaiYi 或 LingShu，且尝试添加互斥项，则跳过
+                if ((key == GridType.TaiYi && TempGrids.Any(g => g.gridType == GridType.LingShu)) ||
+                    (key == GridType.LingShu && TempGrids.Any(g => g.gridType == GridType.TaiYi)))
                 {
-                    continue; // 跳过这次添加
+                    continue;
+                }
+
+                // 已经激活了 TaiYi，则不能再添加 LingShu
+                if (key == GridType.LingShu && GridManager.AllActiveGrids.ContainsKey(GridType.TaiYi))
+                {
+                    continue;
+                }
+
+                // 已经激活了 LingShu，则不能再添加 TaiYi
+                if (key == GridType.TaiYi && GridManager.AllActiveGrids.ContainsKey(GridType.LingShu))
+                {
+                    continue;
                 }
 
                 TempGrids.Add(value);
             }
-
             isFirst = false;
         }
         // 第四步：UI 更新等逻辑保持不变
@@ -169,6 +202,10 @@ public class GridEffectCS : MonoBehaviour
             if (!TempGrids[ButtonID].gridType.Equals(GridType.TaiQi))
             {
                 TempGrids[ButtonID].Cost = TempGrids[ButtonID].N + 4;
+            }
+            else if (TempGrids[ButtonID].gridType.Equals(GridType.TaiQi))
+            {
+                TempGrids[ButtonID].Cost = 4;
             }
             ButtonImageList[ButtonID].sprite = QiangHuaImg;
             spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost, true);

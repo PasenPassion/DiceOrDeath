@@ -26,7 +26,7 @@ MonoBehaviour:
   a: 0
   b: 0
   c: 5
-  d: 5
+  d: 0
   GridScore: 0
   EffectTemplate: "\u672C\u5468\u4E2D\u9AB0\u5B50\u6BCF\u5411\u53F3\u79FB\u52A8\u4E00\u6B21
     \u5730\u5757\u5206\u6570+{0}"

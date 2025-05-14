@@ -19,14 +19,14 @@ MonoBehaviour:
   probability: 0.15
   touchCount: 0
   N: 2
-  CurrentEffect: "\u4E0E\u9AB0\u5B50\u63A5\u89E6\u65F6\u76F4\u63A5\u5F9725\u5206\r\n\u5F3A\u5316\u4EF7\u683C\u4E3A4\u56FA\u5B9A\u4E0D\u53D8"
+  CurrentEffect: "\u4E0E\u9AB0\u5B50\u63A5\u89E6\u65F6\u76F4\u63A5\u5F9715\u5206\r\n\u5F3A\u5316\u4EF7\u683C\u4E3A4\u56FA\u5B9A\u4E0D\u53D8"
   Cost: 10
   IntType: 10
-  a: 25
+  a: 15
   b: 0
-  c: 25
+  c: 15
   d: 0
-  GridScore: 50
+  GridScore: 25
   EffectTemplate: "\u4E0E\u9AB0\u5B50\u63A5\u89E6\u65F6\u76F4\u63A5\u5F97{0}\u5206
     \u5F3A\u5316\u4EF7\u683C\u4E3A4\u56FA\u5B9A\u4E0D\u53D8"
   sprite: {fileID: 21300000, guid: 34d536a1d235ca0469385b8ba73983d1, type: 3}
