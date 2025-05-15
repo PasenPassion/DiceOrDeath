@@ -19,15 +19,15 @@ public class EffectCalculation : MonoBehaviour
 
     [Tooltip("是否有下一面得分翻倍加成效果")]
     bool have_NextMultiply_Effect = false;
-    float NextMultiply_Value = 0;
+    float NextMultiply_Value = 2;
     bool isNextSide = false;
     [Tooltip("是否有得分翻倍加成效果")]
     bool have_Multiply_Effect = false;
-    float Multiply_Value = 0;
+    float Multiply_Value = 1.5f;
 
     [Tooltip("是否有格子底分加成效果")]
     bool have_AddGridValue = false;
-    float Add_Grid_Value = 0;
+    float Add_Grid_Value = 30;
 
     int max_GridAddCoins = 5;
     int current_GridAddCoins = 0;
@@ -117,6 +117,12 @@ public class EffectCalculation : MonoBehaviour
     /// <param name="coordinate"></param>
     public void EffectAfterMoveComplete(DiceBase dice, Vector2Int coordinate)
     {
+        // 先重置下一面总分加分效果buff，如果本面也有该效果会在后面赋值
+        if (have_NextMultiply_Effect && isNextSide)
+        {
+            isNextSide = false;
+            have_NextMultiply_Effect = false;
+        }
         //印章加金币
         var seal = dice.Seal;
         if (seal == Seal.CoinAdd2 && dice.AddCoinNum < max_DiceAddCoins)
@@ -127,7 +133,6 @@ public class EffectCalculation : MonoBehaviour
         //印章下一面加分
         else if (seal == Seal.NextMultiply3)
         {
-            NextMultiply_Value = 3;
             have_NextMultiply_Effect = true;
         }
 
@@ -151,12 +156,6 @@ public class EffectCalculation : MonoBehaviour
             processManager.currentScore *= 0.92f;
         }
 
-        // 重置下一面总分加分效果buff
-        if (have_NextMultiply_Effect && isNextSide)
-        {
-            isNextSide = false;
-            have_NextMultiply_Effect = false;
-        }
     }
     /// <summary>
     /// 计算单个骰子点数的效果
@@ -215,7 +214,6 @@ public class EffectCalculation : MonoBehaviour
             case DiceMaterial.ScoreMultiply2:
                 {
                     have_Multiply_Effect = true;
-                    Multiply_Value = 2;
                 }
                 break;
             case DiceMaterial.PointAdd2:
@@ -225,7 +223,6 @@ public class EffectCalculation : MonoBehaviour
                 break;
             case DiceMaterial.GridAdd40:
                 {
-                    Add_Grid_Value = 50;
                     have_AddGridValue = true;
                 }
                 break;
