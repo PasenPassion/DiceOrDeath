@@ -144,8 +144,8 @@ public class EffectCalculation : MonoBehaviour
         }
         if (gridType == GridType.YiShu && current_GridAddCoins < max_GridAddCoins)
         {
-            current_GridAddCoins += 2;
-            processManager.ChangeCoinsNumber(2);
+            current_GridAddCoins += 1;
+            processManager.ChangeCoinsNumber(1);
         }
 
         //肤渎祭地块效果扣总分
