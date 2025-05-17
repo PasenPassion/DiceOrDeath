@@ -219,8 +219,8 @@ public class GameSceneUI : MonoBehaviour
         //Color color = addColor;
         //color.a = 0;
         sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
-                             /* .Join(addText.transform.DOScale(1f, 0.2f))
-                              .Join(addText.DOColor(color, 0.3f))*/;
+                               /* .Join(addText.transform.DOScale(1f, 0.2f))
+                                .Join(addText.DOColor(color, 0.3f))*/;
         sequence.Append(totalText.transform.DOScale(1f, 0.2f));
         sequence.OnComplete(() =>
         {
@@ -398,5 +398,13 @@ public class GameSceneUI : MonoBehaviour
     public void AppearRightDice()
     {
         rightDiceMask.GetComponent<Animator>().SetTrigger("appear");
+    }
+    public void MoveCamera()
+    {
+        var camera = Camera.main;
+        Vector3 cameraPos = camera.transform.position;
+        var sequence = DOTween.Sequence();
+        sequence.Append(camera.transform.DOMove(new Vector3(18, cameraPos.y, -21), 4f));
+        sequence.Append(camera.transform.DOMove(cameraPos, 2f));
     }
 }

@@ -222,6 +222,7 @@ public class ProcessManager : MonoBehaviour
     }
     void GenerateMap(ProcessState nextState)
     {
+        UIManager.MoveCamera();
         UIManager.CloseTotalCoins();
         PlayGameSceneMusic();
         //UIManager.CloseTotalCoins();
