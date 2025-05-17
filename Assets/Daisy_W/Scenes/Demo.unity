@@ -1801,6 +1801,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2007143432}
     m_Modifications:
+    - target: {fileID: 1939941026536638360, guid: 0613d5f29d6b59a4583694b50a675019, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2920382706090593436, guid: 0613d5f29d6b59a4583694b50a675019, type: 3}
       propertyPath: m_Name
       value: DiceConstruction

@@ -294,9 +294,9 @@ public class ProcessManager : MonoBehaviour
 
         UIManager.LevelChangeAnim(lastDateDebuff);
         if (!isTuto)
-            TransitionManager.Instance.LoadScene("Demo", TransitionName, 1.5f);
+            TransitionManager.Instance.LoadScene("Demo", TransitionName, 2f);
         else
-            TransitionManager.Instance.LoadScene("Tutorial", TransitionName, 1.5f);
+            TransitionManager.Instance.LoadScene("Tutorial", TransitionName, 2f);
     }
     void GameOver()
     {

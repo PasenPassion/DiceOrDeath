@@ -219,8 +219,8 @@ public class GameSceneUI : MonoBehaviour
         //Color color = addColor;
         //color.a = 0;
         sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
-                            /* .Join(addText.transform.DOScale(1f, 0.2f))
-                             .Join(addText.DOColor(color, 0.3f))*/;
+                             /* .Join(addText.transform.DOScale(1f, 0.2f))
+                              .Join(addText.DOColor(color, 0.3f))*/;
         sequence.Append(totalText.transform.DOScale(1f, 0.2f));
         sequence.OnComplete(() =>
         {
@@ -240,7 +240,7 @@ public class GameSceneUI : MonoBehaviour
             gridScore.fontSize = 15;
         }
 
-        if(Mathf.Approximately(preScoreVec.y, Mathf.Floor(preScoreVec.y)))
+        if (Mathf.Approximately(preScoreVec.y, Mathf.Floor(preScoreVec.y)))
         {
             powerScore.text = preScoreVec.y.ToString("f0");
             powerScore.fontSize = 20;
@@ -313,29 +313,39 @@ public class GameSceneUI : MonoBehaviour
         levelChangeImage.transform.parent.gameObject.SetActive(true);
         levelChangeImage.sprite = changeLevelSprites[(processManager.currentLevel - 1) % 4];
 
+        var hardIcon = levelChangeImage.transform.GetChild(0).GetComponent<Image>();
+        var bossRoot = levelChangeImage.transform.GetChild(1);
+        var hard_chain = levelChangeImage.transform.parent.GetChild(1);
+        var boss_chain = levelChangeImage.transform.parent.GetChild(2);
+
         if (processManager.currentLevelInfo == levelInfo.Boss)
         {
-            var hardIcon = levelChangeImage.transform.GetChild(0).GetComponent<Image>();
             hardIcon.sprite = debuffIcons[(int)lastDateDebuff - 1];
             hardIcon.gameObject.SetActive(true);
 
-            var bossRoot = levelChangeImage.transform.GetChild(1);
             var bossIcon0 = bossRoot.GetChild(0).GetComponent<Image>();
             var bossIcon1 = bossRoot.GetChild(1).GetComponent<Image>();
             bossIcon0.sprite = debuffIcons[(int)processManager.currentDateDebuff - 1];
             bossIcon1.sprite = debuffIcons[(int)processManager.currentGridDiceDebuff - 1];
             bossRoot.gameObject.SetActive(true);
+
+            hard_chain.gameObject.SetActive(false);
+            boss_chain.GetComponent<Animator>().SetTrigger("split");
         }
         else if (processManager.currentLevelInfo == levelInfo.Hard)
         {
-            var hardIcon = levelChangeImage.transform.GetChild(0).GetComponent<Image>();
             hardIcon.sprite = debuffIcons[(int)processManager.currentDateDebuff - 1];
             hardIcon.gameObject.SetActive(true);
+
+            hard_chain.GetComponent<Animator>().SetTrigger("split");
         }
         else
         {
             levelChangeImage.transform.GetChild(0).gameObject.SetActive(false);
             levelChangeImage.transform.GetChild(1).gameObject.SetActive(false);
+
+            hard_chain.gameObject.SetActive(false);
+            boss_chain.gameObject.SetActive(false);
         }
     }
     public void ChangeCoins(int num)
