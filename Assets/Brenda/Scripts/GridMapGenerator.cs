@@ -115,7 +115,6 @@ public class GridMapGenerator : MonoBehaviour
                 SpawnPrefab(YeGongYanPrefab);
             }
             SpawnFinalPrefab();
-            GridUp(new Vector2Int(0, 0));
             OnGenerateComplete();
         }
     }
@@ -256,7 +255,7 @@ public class GridMapGenerator : MonoBehaviour
     {
         yield return null;  // µÈ´ýÒ»Ö¡
         gridDetail.Init();
-        processManager.changeState(gridMap.nextState, ProcessState.None);
+        //processManager.changeState(gridMap.nextState, ProcessState.None);
     }
 
 }

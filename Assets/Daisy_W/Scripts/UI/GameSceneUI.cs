@@ -399,6 +399,9 @@ public class GameSceneUI : MonoBehaviour
     {
         rightDiceMask.GetComponent<Animator>().SetTrigger("appear");
     }
+    /// <summary>
+    /// 开头生成地图时的相机动画
+    /// </summary>
     public void MoveCamera()
     {
         var camera = Camera.main;
@@ -406,5 +409,9 @@ public class GameSceneUI : MonoBehaviour
         var sequence = DOTween.Sequence();
         sequence.Append(camera.transform.DOMove(new Vector3(18, cameraPos.y, -21), 4f));
         sequence.Append(camera.transform.DOMove(cameraPos, 2f));
+        sequence.OnComplete(() =>
+        {
+            processManager.changeState(ProcessState.GameStart, ProcessState.None);
+        });
     }
 }

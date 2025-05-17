@@ -45,8 +45,8 @@ public class DiceManager : MonoBehaviour
     public Vector3 scoreVec = Vector3.zero;
     [Header("替换材质")]
     public Image image;
-    public float OriginIntensity=1.1f;
-    public Color red= new Color(0.4f,0.05f,0,1);
+    public float OriginIntensity = 1.1f;
+    public Color red = new Color(0.4f, 0.05f, 0, 1);
     public Color gold = new Color(0.54f, 0.48f, 0.36f, 1);
     //初始化骰子数据包，索引与子物体排序相同
     public static List<DiceSideData> DiceSideDatas = new List<DiceSideData>() {
@@ -175,6 +175,7 @@ public class DiceManager : MonoBehaviour
     }
     public void GameStart()
     {
+        gridMapGenerator.GridUp(new Vector2Int(0, 0));
         DiceRoot.gameObject.SetActive(true);
         //更换骰子面显示和数据
         for (int i = 0; i < DiceRoot.childCount; i++)
@@ -610,7 +611,7 @@ public class DiceManager : MonoBehaviour
             processManager.changeState(ProcessState.LevelCompletion, ProcessState.None);
         }
         //TODO:边缘泛光效果
-        else if (2<RemainingMoveSteps&& RemainingMoveSteps < 10)
+        else if (2 < RemainingMoveSteps && RemainingMoveSteps < 10)
         {
             image.transform.gameObject.SetActive(true);
             if (processManager.currentScore < processManager.levelTargetScore * 0.9f)
