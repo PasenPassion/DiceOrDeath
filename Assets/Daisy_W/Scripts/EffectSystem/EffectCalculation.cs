@@ -339,7 +339,7 @@ public class EffectCalculation : MonoBehaviour
     }
     Vector3 YiShu(int level)
     {
-        max_GridAddCoins = level + 4;
+        max_GridAddCoins = level + 2;
         float baseScore = level * 5 + (have_AddGridValue ? Add_Grid_Value : 0);
         float power = 1;
         float totalScore = baseScore;
