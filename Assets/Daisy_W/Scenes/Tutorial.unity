@@ -521,7 +521,6 @@ MonoBehaviour:
   red: {r: 0.4, g: 0.05, b: 0, a: 1}
   gold: {r: 0.54, g: 0.48, b: 0.36, a: 1}
   DiceRoot: {fileID: 2067287251}
-  RightDiceRoot: {fileID: 819460980727408271}
   materialSprites:
   - {fileID: 21300000, guid: 97d1204d628c4a0419a8fef0006da89f, type: 3}
   - {fileID: 21300000, guid: d5c6750e1a6b4ff4bb96800af87f016d, type: 3}
@@ -545,6 +544,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 779edddb3d8d60941bd39622bfee843e, type: 3}
   - {fileID: 21300000, guid: 19567a2d5281c8e48a9387048cba844b, type: 3}
   - {fileID: 21300000, guid: d94098efa1d78a546bd03109086212e3, type: 3}
+  RightDiceRoot: {fileID: 819460980727408271}
+  RightDiceOutline: {fileID: 819460980727408273}
+  Outlines:
+  - {fileID: 1870579163, guid: 564f4d72f44f39c4b808e7334ba80210, type: 3}
+  - {fileID: 1870579163, guid: 564f4d72f44f39c4b808e7334ba80210, type: 3}
   gridSize: 1.2
   canPrepare: 1
   preDir: {x: 0, y: 0}
@@ -1627,10 +1631,10 @@ MonoBehaviour:
   settleImage: {fileID: 1527529920}
   levelChangeImage: {fileID: 469281473}
   changeLevelSprites:
-  - {fileID: 21300000, guid: 969bf077341b5474e9c1fe008b83ecc8, type: 3}
-  - {fileID: 21300000, guid: 26e0732dca1cc4349a1148114ac4f2dd, type: 3}
-  - {fileID: 21300000, guid: 10b1c6e28614c9549a019dbda19a3795, type: 3}
-  - {fileID: 21300000, guid: c52490fca6ae7eb4089398672bb07515, type: 3}
+  - {fileID: 21300000, guid: 84b0f6ee24c24b348b608fababcb60b7, type: 3}
+  - {fileID: 21300000, guid: 518ea0010ef32434a83eea44817c2f3f, type: 3}
+  - {fileID: 21300000, guid: 60fedfd6150ba584488a2f75d996d3c3, type: 3}
+  - {fileID: 21300000, guid: cd1b947fc48d9e3498a77a8a7f2b9d9a, type: 3}
   diceDescriptionData: {fileID: 4900000, guid: f10a0501660a8b74687515b9560a8c78, type: 3}
   backgroundImage: {fileID: 242055668}
   returnPanel: {fileID: 460984558}
@@ -3595,6 +3599,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1939941026536638360, guid: 0613d5f29d6b59a4583694b50a675019, type: 3}
   m_PrefabInstance: {fileID: 819460980727408270}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &819460980727408273 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7519339601166753543, guid: 0613d5f29d6b59a4583694b50a675019, type: 3}
+  m_PrefabInstance: {fileID: 819460980727408270}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &1774881666974967000 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6731890195289100226, guid: 0613d5f29d6b59a4583694b50a675019, type: 3}

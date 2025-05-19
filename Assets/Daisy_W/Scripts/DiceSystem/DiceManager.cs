@@ -58,25 +58,33 @@ public class DiceManager : MonoBehaviour
             new DiceSideData() { index = 5, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
             };
 
-    [Header("骰子相关属性")]
+    [Header("骰子相关属性及图片")]
+    [Tooltip("骰子根物体")]
     public Transform DiceRoot;
-    public Transform RightDiceRoot;
     [Tooltip("反映各个面和物体的映射关系的字典")]
     public Dictionary<DiceSide, Transform> diceSides = new();
-    [Header("材质底片")]
+    [Tooltip("材质底片")]
     public List<Sprite> materialSprites;
-    [Header("骰子点数图片")]
+    [Tooltip("骰子点数图片")]
     public List<Sprite> pointSprites;
-    [Header("印章图片")]
+    [Tooltip("印章图片")]
     public List<Sprite> sealSprites;
-    [Header("左下角共用点数")]
+    [Tooltip("左下角共用点数")]
     public List<Sprite> coexistLeftSprites;
-    [Header("右上角共用点数")]
+    [Tooltip("右上角共用点数")]
     public List<Sprite> coexistRightSprites;
 
-    Vector2Int dicePos = new Vector2Int(0, 0);
-    public float gridSize = 1.2f;
+    [Header("右边骰子")]
+    [Tooltip("右侧骰子根物体")]
+    public Transform RightDiceRoot;
+    [Tooltip("右侧骰子描边")]
+    public Image RightDiceOutline;
+    [Tooltip("骰子描边框图片")]
+    public List<Sprite> Outlines;
+
     [Header("坐标和移动相关属性")]
+    [Tooltip("格子大小")]
+    public float gridSize = 1.2f;
     bool updatedDate = false;
     public bool canPrepare = true;
     bool isPrepared = false;
@@ -86,7 +94,7 @@ public class DiceManager : MonoBehaviour
     public int currentRightMoveSteps = 0;
     [Tooltip("当前前移步数")]
     public int currentLeftMoveSteps = 0;
-    [Header("当前总共移动步数")]
+    [Tooltip("当前总共移动步数")]
     public int currentTotalMoveSteps = 0;
 
     public Vector2Int currentPos = new Vector2Int(0, 0);//x表示行，y表示列
@@ -103,7 +111,7 @@ public class DiceManager : MonoBehaviour
     //List<Vector3> pendingMoveDirections = new();
 
     bool isRolling = false;
-    [Header("翻滚到随机度数相关属性")]
+    [Header("随机翻滚相关属性")]
     [SerializeField] int maxRandomRotateTimes = 3;
     [SerializeField] int currentRandomRotateTimes = 0;
     [SerializeField] int maxRolls = 20;
@@ -760,6 +768,7 @@ public class DiceManager : MonoBehaviour
         //    };
         if (isDisplay)
         {
+            RightDiceOutline.sprite = Outlines[0];
             //foreach (var side in frontSides)
             //{
             //    side.SetActive(false);
@@ -771,6 +780,7 @@ public class DiceManager : MonoBehaviour
         }
         else
         {
+            RightDiceOutline.sprite = Outlines[1];
             //foreach (var side in frontSides)
             //{
             //    side.SetActive(true);
