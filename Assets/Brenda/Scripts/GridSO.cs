@@ -12,33 +12,32 @@ public class GridSO : ScriptableObject
     public float probability = 0.15f;//格子触发概率
     public int touchCount = 0;//一关内格子被触碰次数
     public int N = 2;//单次构筑内点了几次升级
-    public string CurrentEffect;
     public int Cost;
     public int IntType;//类型的整数值（从1开始）
-    public float a;
-    public int b;
-    public float c;
-    public float d;
+    public float a;  //计算分数的level系数
+    public int b;    //计算分数
+    public float c;   //计算效果的level系数
+    public float d;   //计算效果
     public float GridScore;
+    public float nextScore;
+    public float EffectNum;
     public string EffectTemplate;
     public Sprite sprite;
-    public float ComputeGridScore(int level)
+    public void Compute(int level)
     {
-        return a * level + b ;
+        GridScore= a * level + b ;
+        EffectNum = c * level + d;
+        nextScore = a * (level + 1) + b;
     }
-    public float ComputePow(int level)
+    public void ResetValue(string Name,bool isActivated, int level, float probability, int touchCount, int N, string EffectTemplate, int Cost)
     {
-        return c * level + d;
-    }
-    public void ResetValue(bool isActivated, int level, float probability, int touchCount, int N, string CurrentEffect, int Cost, float GridScore)
-    {
+        this.Name = Name;
         this.isActivated = isActivated;
         this.level = level;
         this.probability = probability;
         this.touchCount = touchCount;
         this.N = N;
-        this.CurrentEffect = CurrentEffect;
+        this.EffectTemplate = EffectTemplate;
         this.Cost = Cost;
-        this.GridScore= GridScore;
     }
 }

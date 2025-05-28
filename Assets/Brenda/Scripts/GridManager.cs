@@ -46,15 +46,39 @@ public class GridManager : MonoBehaviour
             NeedCreateObj.Add(GridType.YongDao, Resources.Load<GameObject>("Prefabs/UI/YongDao"));
             NeedCreateObj.Add(GridType.ChuJia, Resources.Load<GameObject>("Prefabs/UI/ChuJia"));
             NeedCreateObj.Add(GridType.TaiQi, Resources.Load<GameObject>("Prefabs/UI/TaiQi"));
+            AllGrids[GridType.XuTai].Compute(1);
+            AllGrids[GridType.HolyMother].Compute(1);
+            AllGrids[GridType.QiQi].Compute(1);
+            AllGrids[GridType.TaiYi].Compute(1);
+            AllGrids[GridType.LingShu].Compute(1);
+            AllGrids[GridType.YiShu].Compute(1);
+            AllGrids[GridType.YongDao].Compute(1);
+            AllGrids[GridType.ChuJia].Compute(1);
+            AllGrids[GridType.TaiQi].Compute(1);
             if (!isXinShou)
             {
-                AllGrids[GridType.XuTai].ResetValue(true, 1, 0.15f, 0, 2, "没有特殊效果哦！", 6, 5);
+                AllGrids[GridType.XuTai].ResetValue(LanguageChange.GridNameStr[0], true, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[0], 6);
+                AllGrids[GridType.HolyMother].ResetValue(LanguageChange.GridNameStr[1], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[1], 10);
+                AllGrids[GridType.QiQi].ResetValue(LanguageChange.GridNameStr[2], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[2], 10);
+                AllGrids[GridType.TaiYi].ResetValue(LanguageChange.GridNameStr[3], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[3], 10);
+                AllGrids[GridType.LingShu].ResetValue(LanguageChange.GridNameStr[4], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[4], 10);
+                AllGrids[GridType.YiShu].ResetValue(LanguageChange.GridNameStr[5], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[5], 10);
+                AllGrids[GridType.YongDao].ResetValue(LanguageChange.GridNameStr[6], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[6], 10);
+                AllGrids[GridType.ChuJia].ResetValue(LanguageChange.GridNameStr[7], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[7], 10);
+                AllGrids[GridType.TaiQi].ResetValue(LanguageChange.GridNameStr[8], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[8], 10);
                 AllActiveGrids.Add(GridType.XuTai, AllGrids[GridType.XuTai]);
             }
             else
             {
-                AllGrids[GridType.XuTai].ResetValue(true, 1, 0.79f, 0, 2, "没有特殊效果哦！", 6, 5);
-                AllGrids[GridType.QiQi].ResetValue(true, 1, 0.21f, 0, 2, "与奇数点数接触时 骰子点数*1.8【1.5+0.3*等级】", 10, 10);
+                AllGrids[GridType.XuTai].ResetValue(LanguageChange.GridNameStr[0],true, 1, 0.79f, 0, 2, LanguageChange.GridDiscriptionStr[0], 6);
+                AllGrids[GridType.HolyMother].ResetValue(LanguageChange.GridNameStr[1], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[1], 10);
+                AllGrids[GridType.QiQi].ResetValue(LanguageChange.GridNameStr[2], true, 1, 0.21f, 0, 2, LanguageChange.GridDiscriptionStr[2], 10);
+                AllGrids[GridType.TaiYi].ResetValue(LanguageChange.GridNameStr[3], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[3], 10);
+                AllGrids[GridType.LingShu].ResetValue(LanguageChange.GridNameStr[4], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[4], 10);
+                AllGrids[GridType.YiShu].ResetValue(LanguageChange.GridNameStr[5], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[5], 10);
+                AllGrids[GridType.YongDao].ResetValue(LanguageChange.GridNameStr[6], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[6], 10);
+                AllGrids[GridType.ChuJia].ResetValue(LanguageChange.GridNameStr[7], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[7], 10);
+                AllGrids[GridType.TaiQi].ResetValue(LanguageChange.GridNameStr[8], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[8], 10);
                 AllActiveGrids.Add(GridType.XuTai, AllGrids[GridType.XuTai]);
                 AllActiveGrids.Add(GridType.QiQi, AllGrids[GridType.QiQi]);
             }
@@ -67,14 +91,14 @@ public class GridManager : MonoBehaviour
 
     public void ResetGridsValue()
     {
-        AllGrids[GridType.XuTai].ResetValue(true, 1, 0.15f, 0, 2, "没有特殊效果哦！", 6, 5);
-        AllGrids[GridType.HolyMother].ResetValue(false, 1, 0.15f, 0, 2, "得分时骰子点数*1.5【1.25+0.25*等级】", 10, 10);
-        AllGrids[GridType.QiQi].ResetValue(false, 1, 0.15f, 0, 2, "与奇数点数接触时 骰子点数*1.8【1.5+0.3*等级】", 10, 10);
-        AllGrids[GridType.TaiYi].ResetValue(false, 1, 0.15f, 0, 2, "与点数1接触时 骰子点数*4【3.6+0.4*等级】", 10, 10);
-        AllGrids[GridType.LingShu].ResetValue(false, 1, 0.15f, 0, 2, "与点数2接触时 骰子点数*2【1.65+0.35*等级】", 10, 10);
-        AllGrids[GridType.YiShu].ResetValue(false, 1, 0.15f, 0, 2, "与骰子接触时获得1金币 上限为3【2+等级】", 10, 5);
-        AllGrids[GridType.YongDao].ResetValue(false, 1, 0.15f, 0, 2, "本周中骰子每向右移动一次 地块分数+5【5*等级】", 10, 0f);
-        AllGrids[GridType.ChuJia].ResetValue(false, 1, 0.15f, 0, 2, "本周中每与骰子接触一次 地块分数*1.35", 10, 5f);
-        AllGrids[GridType.TaiQi].ResetValue(false, 1, 0.15f, 0, 2, "与骰子接触时直接得15分【15*等级】\r\n强化价格为4固定不变", 10, 25f);
+        AllGrids[GridType.XuTai].ResetValue("",true, 1, 0.15f, 0, 2, "", 6);
+        AllGrids[GridType.HolyMother].ResetValue("", false, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[GridType.QiQi].ResetValue("", false, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[GridType.TaiYi].ResetValue("", false, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[GridType.LingShu].ResetValue("", false, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[GridType.YiShu].ResetValue("", false, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[GridType.YongDao].ResetValue("", false, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[GridType.ChuJia].ResetValue("", false, 1, 0.15f, 0, 2, "", 10);
+        AllGrids[GridType.TaiQi].ResetValue("", false, 1, 0.15f, 0, 2, "", 10);
     }
 }

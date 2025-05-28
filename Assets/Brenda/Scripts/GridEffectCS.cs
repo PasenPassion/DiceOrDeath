@@ -153,31 +153,7 @@ public class GridEffectCS : MonoBehaviour
         // 第四步：UI 更新等逻辑保持不变
         for (int i = 0; i < GridImageList.Count; i++)
         {
-            GridImageList[i].sprite = TempGrids[i].sprite;
-            spendMoneyAndUpdateText(GridMoneyCostTextList[i], TempGrids[i].Cost, true);
-            if (GridManager.havePowGrids.Contains(TempGrids[i].gridType))
-            {
-                TempGrids[i].CurrentEffect = string.Format(TempGrids[i].EffectTemplate, TempGrids[i].ComputePow(TempGrids[i].level));
-            }
-            if (!TempGrids[i].isActivated)
-            {
-                ButtonImageList[i].sprite = BuyImg;
-            }
-            else
-            {
-                ButtonImageList[i].sprite = QiangHuaImg;
-            }
-            GridEffectTextList[i].text = TempGrids[i].CurrentEffect;
-            GridNameTextList[i].text = TempGrids[i].Name;
-            GridLevelTextList[i].text = TempGrids[i].level.ToString();
-            if (TempGrids[i].isActivated)
-                CurrentScoreText[i].text = TempGrids[i].ComputeGridScore(TempGrids[i].level).ToString();
-            else
-                CurrentScoreText[i].text = "0";
-            float nextScore = TempGrids[i].ComputeGridScore(TempGrids[i].level + 1);
-            if (!TempGrids[i].isActivated)
-                nextScore = TempGrids[i].ComputeGridScore(1);
-            AfterScoreText[i].text = nextScore.ToString();
+                Show(GridImageList[i], ButtonImageList[i],GridNameTextList[i], GridLevelTextList[i], GridMoneyCostTextList[i],CurrentScoreText[i], AfterScoreText[i], GridEffectTextList[i], TempGrids[i]);
         }
         ShuaXinCount++;
         spendMoneyAndUpdateText(ShuaXinMoneyCostText, ShuaXinCount + 1, true);
@@ -207,13 +183,6 @@ public class GridEffectCS : MonoBehaviour
             {
                 TempGrids[ButtonID].Cost = 4;
             }
-            ButtonImageList[ButtonID].sprite = QiangHuaImg;
-            spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost, true);
-            spendMoneyAndUpdateText(GridLevelTextList[ButtonID], TempGrids[ButtonID].level, false);
-            TempGrids[ButtonID].GridScore = TempGrids[ButtonID].ComputeGridScore(1);
-            float nextScore = TempGrids[ButtonID].ComputeGridScore(2);
-            CurrentScoreText[ButtonID].text = TempGrids[ButtonID].GridScore.ToString();
-            AfterScoreText[ButtonID].text = nextScore.ToString();
             TempGrids[ButtonID].isActivated = true;
         }
         else if (TempGrids[ButtonID].isActivated)
@@ -240,18 +209,38 @@ public class GridEffectCS : MonoBehaviour
 
             }
             TempGrids[ButtonID].level++;
-            if (GridManager.havePowGrids.Contains(TempGrids[ButtonID].gridType))
-            {
-                TempGrids[ButtonID].CurrentEffect = string.Format(TempGrids[ButtonID].EffectTemplate, TempGrids[ButtonID].ComputePow(TempGrids[ButtonID].level));
-            }
-            GridEffectTextList[ButtonID].text = TempGrids[ButtonID].CurrentEffect;
-            TempGrids[ButtonID].GridScore = TempGrids[ButtonID].ComputeGridScore(TempGrids[ButtonID].level);
-            float nextScore = TempGrids[ButtonID].ComputeGridScore(TempGrids[ButtonID].level + 1);
-            spendMoneyAndUpdateText(GridLevelTextList[ButtonID], TempGrids[ButtonID].level, false);
-            CurrentScoreText[ButtonID].text = TempGrids[ButtonID].GridScore.ToString();
-            AfterScoreText[ButtonID].text = nextScore.ToString();
-            spendMoneyAndUpdateText(GridMoneyCostTextList[ButtonID], TempGrids[ButtonID].Cost, true);
+            TempGrids[ButtonID].Compute(TempGrids[ButtonID].level);
         }
+        Show(GridImageList[ButtonID], ButtonImageList[ButtonID], GridNameTextList[ButtonID], GridLevelTextList[ButtonID], GridMoneyCostTextList[ButtonID], CurrentScoreText[ButtonID], AfterScoreText[ButtonID], GridEffectTextList[ButtonID], TempGrids[ButtonID]);
+    }
+    void Show(Image gridImg, Image buttonImg,TextMeshProUGUI name,TextMeshProUGUI level, TextMeshProUGUI cost,TextMeshProUGUI currentScore, TextMeshProUGUI nextScore, TextMeshProUGUI gridDiscription,GridSO grid)
+    {
+        gridImg.sprite = grid.sprite;
+        name.text = grid.Name;
+        spendMoneyAndUpdateText(level, grid.level, false);
+        spendMoneyAndUpdateText(cost, grid.Cost, true);
+        if (!grid.isActivated)
+        {
+            buttonImg.sprite = BuyImg;
+            currentScore.text = "0";
+            nextScore.text = grid.GridScore.ToString();
+        }
+        if (grid.isActivated)
+        {
+            buttonImg.sprite = QiangHuaImg;
+            
+            currentScore.text = grid.GridScore.ToString();
+            nextScore.text = grid.nextScore.ToString();
+        }
+        if (GridManager.havePowGrids.Contains(grid.gridType))
+        {
+            gridDiscription.text = string.Format(grid.EffectTemplate, grid.EffectNum);
+        }
+        if (!GridManager.havePowGrids.Contains(grid.gridType))
+        {
+            gridDiscription.text = grid.EffectTemplate;
+        }
+
     }
     void spendMoneyAndUpdateText(TextMeshProUGUI text, float cost, bool isMoney)
     {
