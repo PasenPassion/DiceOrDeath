@@ -772,14 +772,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 440d4785fb142634f95281e1d12e9025, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GridName: {fileID: 0}
   GridDiscription: {fileID: 0}
   GridDiscriptionList:
   - {fileID: 4900000, guid: 351b7bf1608845040aef50293b60e3fb, type: 3}
   - {fileID: 4900000, guid: 05019bba6317c574d84f47cf8a3a17ca, type: 3}
+  GridName: {fileID: 0}
   GridNameList:
   - {fileID: 4900000, guid: 29f2751bc305af544b6dfa4225d2aeb9, type: 3}
   - {fileID: 4900000, guid: 3d794b26e3e92ea4eacd0c797384d7b7, type: 3}
+  diceEffectDescriptionList:
+  - {fileID: 4900000, guid: f10a0501660a8b74687515b9560a8c78, type: 3}
+  - {fileID: 4900000, guid: 2d03b60661c4ee6418b579d17e8de130, type: 3}
+  debuffDescriptionList:
+  - {fileID: 4900000, guid: f36e95c3c01b476478ceb51a6e4ab538, type: 3}
+  - {fileID: 4900000, guid: c5517cef39dcfc14c946813ba8d154d8, type: 3}
+  effectCardDescriptionList:
+  - {fileID: 4900000, guid: 616aa1f8e9c8c4e40a118afcf3f81c98, type: 3}
+  - {fileID: 4900000, guid: 0644fa537d8f93c4e88d90c1e366a2ca, type: 3}
+  TutoList:
+  - {fileID: 4900000, guid: 6260a38ed7e00c64cbd62b4592577617, type: 3}
+  - {fileID: 4900000, guid: e39fc52223a7b554880fc35974780240, type: 3}
 --- !u!1 &809411605
 GameObject:
   m_ObjectHideFlags: 0
@@ -1447,8 +1459,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 717167104}
         m_TargetAssemblyTypeName: LanguageChange, Assembly-CSharp
-        m_MethodName: Change
-        m_Mode: 3
+        m_MethodName: ChangeChinese
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1655,8 +1667,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 717167104}
         m_TargetAssemblyTypeName: LanguageChange, Assembly-CSharp
-        m_MethodName: Change
-        m_Mode: 3
+        m_MethodName: ChangeEnglish
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine

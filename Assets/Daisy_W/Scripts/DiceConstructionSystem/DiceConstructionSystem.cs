@@ -13,6 +13,8 @@ public enum DiceEffectType
 }
 public enum DiceEffect
 {
+    NoMaterial,
+    NoSeal,
     ChangePoint1,
     ChangePoint2,
     ChangePoint3,
@@ -70,12 +72,13 @@ public class DiceConstructionSystem : MonoBehaviour
     public Button updateButton;
 
     public List<Sprite> effectSprite;
-    List<int> changePointIndexList = new List<int>() { 0, 1, 2, 3 };
-    List<int> coexistIndexList = new List<int>() { 4, 5, 6, 7 };
-    List<int> upgradeIndexList = new List<int>() { 8, 9, 10, 11, 12 };
+    [Tooltip("第一个升级效果的索引")]
+    int firstUpgradeIndex = 10;
+    List<int> changePointIndexList = new List<int>() { 2, 3, 4, 5 };
+    List<int> coexistIndexList = new List<int>() { 6, 7, 8, 9 };
+    List<int> upgradeIndexList = new List<int>() { 10, 11, 12, 13, 14 };
 
-    public TextAsset effectDescriptionText;
-    Dictionary<DiceEffect, string> effectDescription = new Dictionary<DiceEffect, string>();
+    static Dictionary<DiceEffect, string> effectDescription = new Dictionary<DiceEffect, string>();
     List<DiceEffectCard> randomEffectTypeList = new();
     int updateTimes = 1;
     ProcessState nextProcessState;
@@ -93,20 +96,28 @@ public class DiceConstructionSystem : MonoBehaviour
             }
         }
 
-        //读取效果描述文本，存入字典
-        foreach (string line in effectDescriptionText.text.Split('\n'))
-        {
-            string[] effectInfo = line.Split('|');
-            if (effectInfo.Length == 2)
-            {
-                DiceEffect effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), effectInfo[0]);
-                string description = effectInfo[1];
-                effectDescription.Add(effect, description);
-            }
-        }
+        LoadEffectCardText();
 
         diceDetailPanel.SetActive(false);
         effectPanel.SetActive(false);
+    }
+    void LoadEffectCardText()
+    {
+        if (effectDescription.Count == 0)
+        {
+            //读取效果描述文本，存入字典
+            string[] effectCardData = LanguageChange.effectCardDescription.text.Split('\n');
+            foreach (string line in effectCardData)
+            {
+                string[] effectInfo = line.Split('|');
+                if (effectInfo.Length == 2)
+                {
+                    DiceEffect effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), effectInfo[0]);
+                    string description = effectInfo[1];
+                    effectDescription.Add(effect, description);
+                }
+            }
+        }
     }
     public void IdentifyNextProcess(ProcessState state)
     {
@@ -206,18 +217,20 @@ public class DiceConstructionSystem : MonoBehaviour
 
         for (int i = 0; i < 3; i++)
         {
-            int effectIndex = temp[Random.Range(0, temp.Count)];
-            if (effectIndex < 8)
-                effectParent.GetChild(i).GetComponent<Image>().sprite = effectSprite[effectIndex];
+            //从2开始，前两个是无效果
+            int effectIndex = temp[Random.Range(2, temp.Count)];
+            if (effectIndex < firstUpgradeIndex)
+                effectParent.GetChild(i).GetComponent<Image>().sprite = effectSprite[effectIndex - 2];
             else
-                effectParent.GetChild(i).GetComponent<Image>().sprite = effectSprite[8];
+                effectParent.GetChild(i).GetComponent<Image>().sprite = effectSprite[firstUpgradeIndex - 2];//所有升级效果共享一个图标
+
             DiceEffect effect = (DiceEffect)effectIndex;
             //设置效果卡片属性
             randomEffectTypeList[i].effect = effect;
             if (changePointIndexList.Contains(effectIndex))
             {
                 randomEffectTypeList[i].effectType = DiceEffectType.ChangePoint;
-                if (effectIndex != 3)
+                if (effect != DiceEffect.ChangePoint4)
                     randomEffectTypeList[i].cost = 7;
                 else
                     randomEffectTypeList[i].cost = 10;
@@ -225,7 +238,7 @@ public class DiceConstructionSystem : MonoBehaviour
             else if (coexistIndexList.Contains(effectIndex))
             {
                 randomEffectTypeList[i].effectType = DiceEffectType.Coexist;
-                if (effectIndex != 7)
+                if (effect != DiceEffect.Coexist4)
                     randomEffectTypeList[i].cost = 9;
                 else
                     randomEffectTypeList[i].cost = 12;

@@ -1,3 +1,5 @@
+NoMaterial|无材质
+NoSeal|无印章
 ScoreMultiply2|材质：该面得分*1.5
 PointAdd2|材质：该面计分时点数底数+2
 GridAdd40|材质：得分时该面接触的地块底分+30

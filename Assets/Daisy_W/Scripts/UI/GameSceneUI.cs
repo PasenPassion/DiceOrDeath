@@ -64,7 +64,6 @@ public class GameSceneUI : MonoBehaviour
         { Debuff.YeGongYan, "夜宫魇" }
     };
     [Tooltip("debuff效果描述文本")]
-    public TextAsset debuffDescriptionData;
     static Dictionary<Debuff, string> debuffEffectDescription = new();
 
     [Header("结算界面图片")]
@@ -74,8 +73,7 @@ public class GameSceneUI : MonoBehaviour
     public Sprite[] changeLevelSprites;
 
 
-    [Header("骰子效果描述文本")]
-    public TextAsset diceDescriptionData;
+    [Tooltip("骰子效果描述文本")]
     public static Dictionary<DiceEffect, string> diceEffectDescription = new();
 
     [Header("背景图片")]
@@ -125,7 +123,8 @@ public class GameSceneUI : MonoBehaviour
     {
         if (diceEffectDescription.Count == 0)
         {
-            foreach (string line in diceDescriptionData.text.Split('\n'))
+            string[] diceData = LanguageChange.diceEffectDescriptionData.text.Split('\n');
+            foreach (string line in diceData)
             {
                 string[] effectInfo = line.Split('|');
                 if (effectInfo.Length == 2)
@@ -219,8 +218,8 @@ public class GameSceneUI : MonoBehaviour
         //Color color = addColor;
         //color.a = 0;
         sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
-                               /* .Join(addText.transform.DOScale(1f, 0.2f))
-                                .Join(addText.DOColor(color, 0.3f))*/;
+                                 /* .Join(addText.transform.DOScale(1f, 0.2f))
+                                  .Join(addText.DOColor(color, 0.3f))*/;
         sequence.Append(totalText.transform.DOScale(1f, 0.2f));
         sequence.OnComplete(() =>
         {
@@ -256,7 +255,8 @@ public class GameSceneUI : MonoBehaviour
     {
         if (debuffEffectDescription.Count == 0)
         {
-            foreach (string line in debuffDescriptionData.text.Split('\n'))
+            string[] debuffData = LanguageChange.debuffDescriptionData.text.Split('\n');
+            foreach (string line in debuffData)
             {
                 string[] effectInfo = line.Split('|');
                 if (effectInfo.Length == 2)

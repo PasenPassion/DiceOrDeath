@@ -187,7 +187,7 @@ public class EffectCalculation : MonoBehaviour
         //骰子点数*倍率
         diceScore *= gridScore.y;
         //result = gridScore.z;
-        
+
 
         //最后算骰子*格子得分
         result = diceScore * gridScore.z;
@@ -237,41 +237,43 @@ public class EffectCalculation : MonoBehaviour
         Vector3 result = Vector3.zero;
         var grid = GridManager.AllActiveGrids[gridType];
 
-        int level = grid.level;
+        //int level = grid.level;
         //var effect = grid.effectType;
-        int touchCount = grid.touchCount;
+        int touchCount = grid.touchCount + 1;//预备步时算分数，需要多算一次踩的次数
+        float gridScore = grid.GridScore;
+        float effectNum = grid.EffectNum;
 
         switch (gridType)
         {
             case GridType.XuTai:
-                result = XuTai(level);
+                result = XuTai(gridScore);
                 break;
             case GridType.HolyMother:
-                result = HolyMother(level, point);
+                result = HolyMother(gridScore, effectNum, point);
                 break;
             case GridType.QiQi:
-                result = QiQi(level, point);
+                result = QiQi(gridScore, effectNum, point);
                 break;
             //case GridType.XueMeng:
-            //    result = XueMeng(level, point);
+            //    result = XueMeng(gridScore,effectNum, point);
             //    break;
             case GridType.TaiYi:
-                result = TaiYi(level, point);
+                result = TaiYi(gridScore, effectNum, point);
                 break;
             case GridType.LingShu:
-                result = LingShu(level, point);
+                result = LingShu(gridScore, effectNum, point);
                 break;
             case GridType.YiShu:
-                result = YiShu(level);
+                result = YiShu(gridScore, effectNum);
                 break;
             case GridType.YongDao:
-                result = YongDao(level);
+                result = YongDao(gridScore, effectNum);
                 break;
             case GridType.ChuJia:
-                result = ChuJia(level, touchCount + 1);
+                result = ChuJia(gridScore, effectNum, touchCount);
                 break;
             case GridType.TaiQi:
-                result = TaiQi(level);
+                result = TaiQi(gridScore);
                 break;
             default:
                 break;
@@ -279,26 +281,26 @@ public class EffectCalculation : MonoBehaviour
         return result;
     }
     #region 各种格子效果
-    Vector3 XuTai(int level)
+    Vector3 XuTai(float gridScore)
     {
-        float baseScore = level * 5 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = gridScore + (have_AddGridValue ? Add_Grid_Value : 0);
         float power = 1;
         float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
     }
-    Vector3 HolyMother(int level, int point)
+    Vector3 HolyMother(float gridScore, float Power, int point)
     {
-        float baseScore = level * 5 + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
-        float power = 1.25f + 0.25f * level;
+        float baseScore = gridScore + (have_AddGridValue ? Add_Grid_Value : 0);
+        float power = Power;
         float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
     }
-    Vector3 QiQi(int level, int point)
+    Vector3 QiQi(float gridScore, float Power, int point)
     {
-        float baseScore = level * 5 + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = gridScore + (have_AddGridValue ? Add_Grid_Value : 0);
         float power;
         if (point % 2 == 1)
-            power = 1.5f + 0.3f * level;
+            power = Power;
         else
             power = 1;
         float totalScore = baseScore;
@@ -315,59 +317,59 @@ public class EffectCalculation : MonoBehaviour
     //    float totalScore = baseScore * power;
     //    return new Vector3(baseScore, power, totalScore);
     //}
-    Vector3 TaiYi(int level, int point)
+    Vector3 TaiYi(float gridScore, float Power, int point)
     {
-        float baseScore = level * 5 + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = gridScore + (have_AddGridValue ? Add_Grid_Value : 0);
         float power;
         if (point == 1)
-            power = 3.6f + 0.4f * level;
+            power = Power;
         else
             power = 1;
         float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
     }
-    Vector3 LingShu(int level, int point)
+    Vector3 LingShu(float gridScore, float Power, int point)
     {
-        float baseScore = level * 5 + 5 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = gridScore + (have_AddGridValue ? Add_Grid_Value : 0);
         float power;
         if (point == 2)
-            power = 1.65f + 0.35f * level;
+            power = Power;
         else
             power = 1;
         float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
     }
-    Vector3 YiShu(int level)
+    Vector3 YiShu(float gridScore, float maxAddCoins)
     {
-        max_GridAddCoins = level + 2;
-        float baseScore = level * 5 + (have_AddGridValue ? Add_Grid_Value : 0);
+        max_GridAddCoins = (int)maxAddCoins;
+        float baseScore = gridScore + (have_AddGridValue ? Add_Grid_Value : 0);
         float power = 1;
         float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
     }
-    Vector3 YongDao(int level)
+    Vector3 YongDao(float gridScore, float addScore)
     {
-        float baseScore = (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = gridScore + (have_AddGridValue ? Add_Grid_Value : 0);
 
         int steps = diceManager.currentRightMoveSteps;
         if (diceManager.preDir == Vector2.right)
             steps++;
-        baseScore += steps * 5 * level;
+        baseScore += steps * addScore;
 
         float power = 1;
         float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
     }
-    Vector3 ChuJia(int level, int touchCount)
+    Vector3 ChuJia(float gridScore, float effectNum, int touchCount)
     {
-        float baseScore = (level * 5f + 5) * Mathf.Pow(1.35f, touchCount) + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = gridScore * Mathf.Pow(effectNum, touchCount) + (have_AddGridValue ? Add_Grid_Value : 0);
         float power = 1;
         float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);
     }
-    Vector3 TaiQi(int level)
+    Vector3 TaiQi(float gridScore)
     {
-        float baseScore = level * 15 + (have_AddGridValue ? Add_Grid_Value : 0);
+        float baseScore = gridScore + (have_AddGridValue ? Add_Grid_Value : 0);
         float power = 1;
         float totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);

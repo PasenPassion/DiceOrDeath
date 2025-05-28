@@ -20,13 +20,13 @@ public enum PointAddMode
 }
 public enum Seal
 {
-    None,
+    NoSeal,
     CoinAdd2,
     NextMultiply3
 }
 public enum DiceMaterial
 {
-    None,
+    NoMaterial,
     ScoreMultiply2,
     PointAdd2,
     GridAdd40
@@ -44,7 +44,9 @@ public class DiceBase : MonoBehaviour
     [SerializeField] int addCoinNum = 0;//通过印章已经获得的金币数量
     private DiceManager diceManager;
 
-    public void Initialize(DiceManager diceManager, DiceSide side, int index, List<int> points, PointAddMode addMode, DiceMaterial material = DiceMaterial.None, Seal seal = Seal.None)
+    public void Initialize(DiceManager diceManager, DiceSide side, 
+        int index, List<int> points, PointAddMode addMode, 
+        DiceMaterial material = DiceMaterial.NoMaterial, Seal seal = Seal.NoSeal)
     {
         this.diceManager = diceManager;
         currentSide = side;

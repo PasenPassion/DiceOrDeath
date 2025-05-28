@@ -50,12 +50,12 @@ public class DiceManager : MonoBehaviour
     public Color gold = new Color(0.54f, 0.48f, 0.36f, 1);
     //初始化骰子数据包，索引与子物体排序相同
     public static List<DiceSideData> DiceSideDatas = new List<DiceSideData>() {
-            new DiceSideData() { index = 0, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 1, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 2, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 3, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 4, points = new List<int>() { 3 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 5, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 0, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.NoMaterial, seal = Seal.NoSeal },
+            new DiceSideData() { index = 1, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.NoMaterial, seal = Seal.NoSeal },
+            new DiceSideData() { index = 2, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.NoMaterial, seal = Seal.NoSeal },
+            new DiceSideData() { index = 3, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.NoMaterial, seal = Seal.NoSeal },
+            new DiceSideData() { index = 4, points = new List<int>() { 3 }, addMode = PointAddMode.None, material = DiceMaterial.NoMaterial, seal = Seal.NoSeal },
+            new DiceSideData() { index = 5, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.NoMaterial, seal = Seal.NoSeal },
             };
 
     [Header("骰子相关属性及图片")]
@@ -239,7 +239,7 @@ public class DiceManager : MonoBehaviour
         side.GetChild(0).GetComponent<SpriteRenderer>().sprite = pointSprites[point0 - 1];
         //印章
         var seal = dice.Seal;
-        if (seal != Seal.None)
+        if (seal != Seal.NoSeal)
         {
             side.GetChild(1).gameObject.SetActive(true);
             side.GetChild(1).GetComponent<SpriteRenderer>().sprite = sealSprites[(int)seal - 1];
@@ -618,7 +618,6 @@ public class DiceManager : MonoBehaviour
             gridDetail.HideDetail();
             processManager.changeState(ProcessState.LevelCompletion, ProcessState.None);
         }
-        //TODO:边缘泛光效果
         else if (2 < RemainingMoveSteps && RemainingMoveSteps < 10)
         {
             image.transform.gameObject.SetActive(true);
@@ -794,12 +793,12 @@ public class DiceManager : MonoBehaviour
     public void ResetDiceData()
     {
         DiceSideDatas = new List<DiceSideData>() {
-            new DiceSideData() { index = 0, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 1, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 2, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 3, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 4, points = new List<int>() { 3 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
-            new DiceSideData() { index = 5, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.None, seal = Seal.None },
+            new DiceSideData() { index = 0, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.NoMaterial, seal = Seal.NoSeal },
+            new DiceSideData() { index = 1, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.NoMaterial, seal = Seal.NoSeal },
+            new DiceSideData() { index = 2, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.NoMaterial, seal = Seal.NoSeal },
+            new DiceSideData() { index = 3, points = new List<int>() { 2 }, addMode = PointAddMode.None, material = DiceMaterial.NoMaterial, seal = Seal.NoSeal },
+            new DiceSideData() { index = 4, points = new List<int>() { 3 }, addMode = PointAddMode.None, material = DiceMaterial.NoMaterial, seal = Seal.NoSeal },
+            new DiceSideData() { index = 5, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.NoMaterial, seal = Seal.NoSeal },
         };
     }
 }

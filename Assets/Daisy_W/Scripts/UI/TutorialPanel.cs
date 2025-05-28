@@ -10,7 +10,6 @@ public class TutorialPanel : MonoBehaviour
     TutorialProcessManager tutorialProcessManager;
     [Header("教程")]
     public Animator hightlightGridAnim;
-    public TextAsset TutoTextData;
     string[] tutoLines = new string[0];
     public TextMeshProUGUI TutorialText;
     public TextMeshProUGUI TiShi;
@@ -39,10 +38,7 @@ public class TutorialPanel : MonoBehaviour
     }
     void LoadTutorialData()
     {
-        if (TutoTextData != null)
-        {
-            tutoLines = TutoTextData.text.Split('\n');
-        }
+        tutoLines = LanguageChange.TutoData.text.Split('\n');
     }
     /// <summary>
     /// 显示教程文字
@@ -109,7 +105,7 @@ public class TutorialPanel : MonoBehaviour
         {
             diceManager.canPrepare = false;
         }
-        else if ((textIndex == 4 || textIndex == 13|| textIndex == 16) && limitDiceMove)
+        else if ((textIndex == 4 || textIndex == 13 || textIndex == 16) && limitDiceMove)
         {
             diceManager.canPrepare = true;
         }

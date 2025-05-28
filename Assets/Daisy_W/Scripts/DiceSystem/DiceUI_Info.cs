@@ -43,7 +43,8 @@ public class DiceUI_Info : MonoBehaviour
         var points = dice.Points;
         DiceMaterial material = dice.Material;
         Seal seal = dice.Seal;
-        string str = "点数:";
+        var lan = LanguageChange.currentLanguage;
+        string str = lan == Language.Chinese ? "点数:" : "Points:";
         if (points.Count > 1)
         {
             pointText.transform.parent.gameObject.SetActive(true);
@@ -64,30 +65,30 @@ public class DiceUI_Info : MonoBehaviour
 
         DiceEffect effect;
 
-        if (material != DiceMaterial.None)
-        {
-            materialText.transform.parent.gameObject.SetActive(true);
-            effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), material.ToString());
-            materialText.text = GameSceneUI.diceEffectDescription[effect];
-        }
-        else
-        {
-            materialText.text = "无材质";
-            //materialText.transform.parent.gameObject.SetActive(false);
-        }
+        //if (material != DiceMaterial.None)
+        //{
+        materialText.transform.parent.gameObject.SetActive(true);
+        effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), material.ToString());
+        materialText.text = GameSceneUI.diceEffectDescription[effect];
+        //}
+        //else
+        //{
+        //    materialText.text = "无材质";
+        //    //materialText.transform.parent.gameObject.SetActive(false);
+        //}
 
 
-        if (seal != Seal.None)
-        {
-            sealText.transform.parent.gameObject.SetActive(true);
-            effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), seal.ToString());
-            sealText.text = GameSceneUI.diceEffectDescription[effect];
-        }
-        else
-        {
-            sealText.text = "无印章";
-            //sealText.transform.parent.gameObject.SetActive(false);
-        }
+        //if (seal != Seal.NoSeal)
+        //{
+        sealText.transform.parent.gameObject.SetActive(true);
+        effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), seal.ToString());
+        sealText.text = GameSceneUI.diceEffectDescription[effect];
+        //}
+        //else
+        //{
+        //    sealText.text = "无印章";
+        //    //sealText.transform.parent.gameObject.SetActive(false);
+        //}
     }
     public void UpdateSprite()
     {
@@ -123,7 +124,7 @@ public class DiceUI_Info : MonoBehaviour
         materialImage.sprite = diceManager.materialSprites[(int)material];
         //印章
         var seal = dice.Seal;
-        if (seal != Seal.None)
+        if (seal != Seal.NoSeal)
         {
             sealImage.gameObject.SetActive(true);
             sealImage.sprite = diceManager.sealSprites[(int)seal - 1];

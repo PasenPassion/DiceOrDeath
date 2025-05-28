@@ -68,7 +68,7 @@ public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     //    }
     //    str += '\n';
 
-    //    if (seal != Seal.None)
+    //    if (seal != Seal.NoSeal)
     //    {
     //        effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), seal.ToString());
     //        str += GameSceneUI.diceEffectDescription[effect];
@@ -117,7 +117,7 @@ public class DiceSideInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         transform.GetChild(0).GetComponent<Image>().sprite = diceManager.pointSprites[point0 - 1];
         //ำกีย
         var seal = dice.Seal;
-        if (seal != Seal.None)
+        if (seal != Seal.NoSeal)
         {
             transform.GetChild(1).gameObject.SetActive(true);
             transform.GetChild(1).GetComponent<Image>().sprite = diceManager.sealSprites[(int)seal - 1];
