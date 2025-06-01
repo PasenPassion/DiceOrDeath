@@ -8,6 +8,7 @@ using UnityEngine.UI;
 public class mainScene : MonoBehaviour
 {
     public GameObject TutoWindow;
+    public GameObject SettingWindow;
     public string TransitionName;
     public string gameSceneName;
     public string TutoSceneName;
@@ -52,6 +53,11 @@ public class mainScene : MonoBehaviour
         {
             button.transform.DOScale(originalScale, 0.5f);
         }
+    }
+    public void OpenSetting()
+    {
+        SettingWindow.SetActive(true);
+        SettingWindow.GetComponent<Animator>().Play("appear");
     }
     public void ExitGame()
     {

@@ -1,0 +1,7 @@
+MenuName|开始游戏,继续游戏,设置,退出游戏
+MainSetting|音乐音效,语言/中文,制作人名单
+Return|返回
+MakerPosition|策划,美术,程序
+Designer|Yisi
+Artist|马路鳄,瓜瓜,清溪引
+Programmer|Daisy,Brenda
