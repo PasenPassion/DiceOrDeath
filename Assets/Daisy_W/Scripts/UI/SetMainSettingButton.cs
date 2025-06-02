@@ -12,6 +12,7 @@ public class SetMainSettingButton : MonoBehaviour, IPointerEnterHandler, IPointe
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        AudioManager.Instance.PlaySfx("enter_button");
         settingWindow.EnterButton(img);
     }
 
@@ -29,6 +30,7 @@ public class SetMainSettingButton : MonoBehaviour, IPointerEnterHandler, IPointe
     }
     public void ClickTrigger()
     {
+        AudioManager.Instance.PlaySfx("click");
         if (index != 1)
             settingWindow.OpenWindow(index);
         else

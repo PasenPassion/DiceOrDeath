@@ -1,0 +1,10 @@
+None|None
+ChiLun|Score ×80% on weekdays
+AnXi|Score ×50% on weekends
+DuShenJiJia|Score ×75% on odd-numbered dates
+HuiYueLianJia|Score ×65% on even-numbered dates
+GuShenShiTaiLv|Score ×80% when Points are odd
+ShuangShengKuiNongZhou|Score ×80% when Points are even
+JinShu|Score ×60% when Points = 3
+FuDuJi|Spawning Altars. On contact: Offer 8% of total Score
+YeGongYan|Spawning Nightmares. On contact: Score ×44%

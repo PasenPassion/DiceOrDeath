@@ -1,0 +1,13 @@
+ChangePoint1|Change selected face to 1 point
+ChangePoint2|Change selected face to 2 points
+ChangePoint3|Change selected face to 3 points
+ChangePoint4|Change selected face to 4 points
+Coexist1|Merge 1 point with selected face
+Coexist2|Merge 2 points with selected face
+Coexist3|Merge 3 points with selected face
+Coexist4|Merge 4 points with selected face
+ScoreMultiply2|Change material: Score ×1.5 from this face
+PointAdd2|Change material: +2 base value when scoring
+GridAdd40|Change material: +30 base value to contacted tile
+CoinAdd2|Attach sigil: +1 coin on score (Max 5)
+NextMultiply3|Attach sigil: Next face scores ×2 upon landing

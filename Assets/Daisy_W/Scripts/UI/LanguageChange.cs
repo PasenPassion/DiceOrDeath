@@ -10,7 +10,7 @@ public enum Language
 public class LanguageChange : MonoBehaviour
 {
     public static Language currentLanguage = Language.Chinese;
-
+    public static bool isInit = false;
     public static TextAsset settingTextData;
     [Header("设置文本")]
     public List<TextAsset> settingTextList;
@@ -47,7 +47,15 @@ public class LanguageChange : MonoBehaviour
     public List<TextAsset> TutoList;
     void Awake()
     {
-        Change(Language.Chinese);
+        if (!isInit)
+        {
+            isInit = true;
+            Change(Language.Chinese);
+        }
+        else
+        {
+            ChangeMainSceneText();
+        }
     }
     public void Change(Language language)
     {
@@ -103,29 +111,61 @@ public class LanguageChange : MonoBehaviour
     }
     void ChangeMainSceneText()
     {
+        //菜单按钮
         for (int i = 0; i < menuButtonRoot.childCount; i++)
         {
             menuButtonRoot.GetChild(i).GetComponentInChildren<TextMeshProUGUI>().text = mainSceneLanguageDic["MenuName"][i];
         }
+
+        //设置按钮
         for (int i = 0; i < mainSettingButtonRoot.childCount; i++)
         {
             mainSettingButtonRoot.GetChild(i).GetComponentInChildren<TextMeshProUGUI>().text = mainSceneLanguageDic["MainSetting"][i];
+            //设置字体大小
+            string buttonName = mainSceneLanguageDic["MainSetting"][i];
+            if (buttonName == "Language/English")
+            {
+                mainSettingButtonRoot.GetChild(i).GetComponentInChildren<TextMeshProUGUI>().fontSize = 20;
+            }
+            else
+            {
+                mainSettingButtonRoot.GetChild(i).GetComponentInChildren<TextMeshProUGUI>().fontSize = 32;
+            }
         }
+
+        //返回按钮
         for (int i = 0; i < returnButtonList.Count; i++)
         {
             returnButtonList[i].GetComponentInChildren<TextMeshProUGUI>().text = mainSceneLanguageDic["Return"][0];
         }
-        //标题
-        Audio.GetChild(0).GetComponentInChildren<TextMeshProUGUI>().text = mainSceneLanguageDic["MainSetting"][0];
+        foreach (Transform child in returnButtonList)
+        {
+            child.GetComponentInChildren<TextMeshProUGUI>().text = mainSceneLanguageDic["Return"][0];
+        }
 
-        //标题
+        //音乐标题
+        Audio.GetChild(0).GetComponentInChildren<TextMeshProUGUI>().text = mainSceneLanguageDic["MainSetting"][0];
+        var audioCategory = Audio.GetChild(1);
+        for (int i = 0; i < audioCategory.childCount; i++)
+        {
+            var audioText = audioCategory.GetChild(i).GetChild(0).GetComponentInChildren<TextMeshProUGUI>();
+            audioText.text = mainSceneLanguageDic["Audio"][i];
+            //设置字体大小
+            audioText.fontSize = currentLanguage == Language.Chinese ? 22 : 15;
+        }
+
+        //制作人员标题
         Credits.GetChild(0).GetComponentInChildren<TextMeshProUGUI>().text = mainSceneLanguageDic["MainSetting"][2];
         Transform positions = Credits.GetChild(1);
         for (int i = 0; i < positions.childCount; i++)
         {
             //职位名称
             var position = positions.GetChild(i);
-            position.GetChild(0).GetComponentInChildren<TextMeshProUGUI>().text = mainSceneLanguageDic["MakerPosition"][i];
+            var posText = position.GetChild(0).GetComponentInChildren<TextMeshProUGUI>();
+            posText.text = mainSceneLanguageDic["MakerPosition"][i];
+            //设置职称的字体大小
+            posText.fontSize = currentLanguage == Language.Chinese ? 22 : 10;
+
             //制作人员名称
             switch (i)
             {

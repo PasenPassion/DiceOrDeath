@@ -1,6 +1,7 @@
 MenuName|Play,Continue,Settings,Quit
 MainSetting|Audio,Language/English,Credits
 Return|Return
+Audio|Music Volume,Game Volume
 MakerPosition|Designer,Artist,Programmer
 Designer|Yisi
 Artist|马路鳄,瓜瓜,清溪引

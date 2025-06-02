@@ -12,6 +12,10 @@ public class SettingWindow : MonoBehaviour
     public Sprite[] buttonSprites;
     Language[] languages;
     LanguageChange languageChange;
+    public float changeAmount = 0.08f;
+    public Image MusicSlider;
+    public Image SfxSlider;
+
     private void Start()
     {
         sonFrame = sonWindowRoot.transform.parent;
@@ -20,6 +24,10 @@ public class SettingWindow : MonoBehaviour
     }
     public void OpenWindow(int index)
     {
+        MusicSlider.fillAmount = AudioManager.Instance.musicSource.volume;
+        SfxSlider.fillAmount = AudioManager.Instance.sfxSource.volume;
+
+        AudioManager.Instance.PlaySfx("click");
         foreach (Transform child in sonWindowRoot)
         {
             child.gameObject.SetActive(false);
@@ -32,6 +40,7 @@ public class SettingWindow : MonoBehaviour
     }
     public void EnterButton(Image img)
     {
+        AudioManager.Instance.PlaySfx("enter_button");
         img.sprite = buttonSprites[1];
     }
     public void ExitButton(Image img)
@@ -40,6 +49,7 @@ public class SettingWindow : MonoBehaviour
     }
     public void CloseWindow()
     {
+        AudioManager.Instance.PlaySfx("click");
         sonFrame.DOScale(0, 0.5f).OnComplete(() =>
         {
             sonFrame.gameObject.SetActive(false);
@@ -47,6 +57,7 @@ public class SettingWindow : MonoBehaviour
     }
     public void ReturnToMenu()
     {
+        AudioManager.Instance.PlaySfx("click");
         var anim = GetComponent<Animator>();
         anim.Play("returnToMenu");
         var seq = DOTween.Sequence();
@@ -58,7 +69,24 @@ public class SettingWindow : MonoBehaviour
     }
     public void ChangeLanguage()
     {
+        AudioManager.Instance.PlaySfx("click");
         var newLanguage = (Language)(((int)LanguageChange.currentLanguage + 1) % languages.Length);
         languageChange.Change(newLanguage);
+    }
+    public void ChangeMusicVolume(bool isUp)
+    {
+        AudioManager.Instance.PlaySfx("click");
+        float newFill = MusicSlider.fillAmount + (isUp ? changeAmount : -changeAmount);
+        newFill = Mathf.Clamp01(newFill);//限制在0-1之间
+        MusicSlider.fillAmount = newFill;
+        AudioManager.Instance.MusicVolume(newFill);
+    }
+    public void ChangeSfxVolume(bool isUp)
+    {
+        AudioManager.Instance.PlaySfx("click");
+        float newFill = SfxSlider.fillAmount + (isUp ? changeAmount : -changeAmount);
+        newFill = Mathf.Clamp01(newFill);
+        SfxSlider.fillAmount = newFill;
+        AudioManager.Instance.SFXVolume(newFill);
     }
 }

@@ -1,0 +1,7 @@
+NoMaterial|Material: None
+NoSeal|Sigil: None
+ScoreMultiply2|Material: Score ×1.5 from this face
+PointAdd2|Material: +2 Dice Value when scoring
+GridAdd40|Material: +30 Base Value to contacted tile
+CoinAdd2|Sigil: Grants +1 coin on score (Max 5 stacks)
+NextMultiply3|Sigil: Next face scores ×2 upon landing

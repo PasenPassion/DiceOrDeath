@@ -218,8 +218,8 @@ public class GameSceneUI : MonoBehaviour
         //Color color = addColor;
         //color.a = 0;
         sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
-                                 /* .Join(addText.transform.DOScale(1f, 0.2f))
-                                  .Join(addText.DOColor(color, 0.3f))*/;
+                                   /* .Join(addText.transform.DOScale(1f, 0.2f))
+                                    .Join(addText.DOColor(color, 0.3f))*/;
         sequence.Append(totalText.transform.DOScale(1f, 0.2f));
         sequence.OnComplete(() =>
         {
@@ -273,7 +273,7 @@ public class GameSceneUI : MonoBehaviour
             dateDebuffIcon.transform.parent.gameObject.SetActive(true);
             dateDebuffIcon.sprite = debuffIcons[(int)debuff - 1];
             dateDebuffDetailText.transform.parent.gameObject.SetActive(true);
-            dateDebuffDetailText.text = DebuffName[debuff] + '\n' + debuffEffectDescription[debuff];
+            dateDebuffDetailText.text = /*DebuffName[debuff] + '\n' + */debuffEffectDescription[debuff];
         }
         else
         {
@@ -286,7 +286,7 @@ public class GameSceneUI : MonoBehaviour
             gridDiceDebuffIcon.transform.parent.gameObject.SetActive(true);
             gridDiceDebuffIcon.sprite = debuffIcons[(int)debuff - 1];
             gridDiceDebuffDetailText.transform.parent.gameObject.SetActive(true);
-            gridDiceDebuffDetailText.text = DebuffName[debuff] + '\n' + debuffEffectDescription[debuff];
+            gridDiceDebuffDetailText.text = /*DebuffName[debuff] + '\n' + */debuffEffectDescription[debuff];
         }
         else
         {
