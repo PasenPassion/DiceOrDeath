@@ -47,11 +47,10 @@ public class GridGailvCS : MonoBehaviour
             GridType gridType = kvp.Key;
             GridSO GridSO = kvp.Value;
 
-            if (GridManager.NeedCreateObj.TryGetValue(gridType, out GameObject prefab))
-            {
-                Vector3 spawnPosition = ImgParent.position - new Vector3(0f, i * JianGe, 0f);
-                GameObject instance = Instantiate(prefab, spawnPosition, Quaternion.identity, ImgParent);
-
+                GameObject instance = Instantiate(GridManager.prefab, ImgParent);
+                RectTransform rect = instance.GetComponent<RectTransform>();
+                rect.anchoredPosition = new Vector2(0f, -i * JianGe);
+            instance.transform.Find("GridImg").GetComponent<Image>().sprite = GridSO.sprite;
                 CreateObj.Add(instance);
                 ObjectToGridMap[instance] = GridSO;
 
@@ -62,7 +61,6 @@ public class GridGailvCS : MonoBehaviour
                 }
 
                 i++;
-            }
         }
 
         StartCoroutine(FillAmountAnimation());

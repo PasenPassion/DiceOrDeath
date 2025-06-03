@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1592258425801465993}
   - component: {fileID: 9209205700129890807}
   m_Layer: 5
-  m_Name: XueMeng
+  m_Name: GridPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -145,7 +145,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ac9e090a2619e2a4dbeb16af20f56792, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

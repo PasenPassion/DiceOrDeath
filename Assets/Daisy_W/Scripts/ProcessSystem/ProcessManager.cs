@@ -13,13 +13,16 @@ public enum GridType
     XuTai,//原生
     HolyMother,//圣母
     QiQi,//偏心
-    XueMeng,
     TaiYi,//专一
     LingShu,
     YiShu,//金币
     YongDao,//机制1
     ChuJia,//机制2
     TaiQi,//机制3
+    ShenDian,//神癫
+    GongJi,//共祭
+    WeiZhen,//伪娠
+    ZuiYe//罪业
 }
 //结算达标后先进入新关卡，在进入新关卡后出现构筑界面
 public enum ProcessState

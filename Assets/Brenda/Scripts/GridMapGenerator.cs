@@ -43,13 +43,16 @@ public class GridMapGenerator : MonoBehaviour
         IntToObj.Add(1, Resources.Load<GameObject>("Prefabs/Grids/XuTai"));
         IntToObj.Add(2, Resources.Load<GameObject>("Prefabs/Grids/HolyMother"));
         IntToObj.Add(3, Resources.Load<GameObject>("Prefabs/Grids/QiQi"));
-        IntToObj.Add(4, Resources.Load<GameObject>("Prefabs/Grids/XueMeng"));
-        IntToObj.Add(5, Resources.Load<GameObject>("Prefabs/Grids/TaiYi"));
-        IntToObj.Add(6, Resources.Load<GameObject>("Prefabs/Grids/LingShu"));
-        IntToObj.Add(7, Resources.Load<GameObject>("Prefabs/Grids/YiShu"));
-        IntToObj.Add(8, Resources.Load<GameObject>("Prefabs/Grids/YongDao"));
-        IntToObj.Add(9, Resources.Load<GameObject>("Prefabs/Grids/ChuJia"));
-        IntToObj.Add(10, Resources.Load<GameObject>("Prefabs/Grids/TaiQi"));
+        IntToObj.Add(4, Resources.Load<GameObject>("Prefabs/Grids/TaiYi"));
+        IntToObj.Add(5, Resources.Load<GameObject>("Prefabs/Grids/LingShu"));
+        IntToObj.Add(6, Resources.Load<GameObject>("Prefabs/Grids/YiShu"));
+        IntToObj.Add(7, Resources.Load<GameObject>("Prefabs/Grids/YongDao"));
+        IntToObj.Add(8, Resources.Load<GameObject>("Prefabs/Grids/ChuJia"));
+        IntToObj.Add(9, Resources.Load<GameObject>("Prefabs/Grids/TaiQi"));
+        IntToObj.Add(10, Resources.Load<GameObject>("Prefabs/Grids/ShenDian"));
+        IntToObj.Add(11, Resources.Load<GameObject>("Prefabs/Grids/GongJi"));
+        IntToObj.Add(12, Resources.Load<GameObject>("Prefabs/Grids/WeiZhen"));
+        IntToObj.Add(13, Resources.Load<GameObject>("Prefabs/Grids/ZuiYe"));
     }
     public void InstantiateGridObjects()
     {
@@ -222,13 +225,16 @@ public class GridMapGenerator : MonoBehaviour
             case 1: return GridType.XuTai;
             case 2: return GridType.HolyMother;
             case 3: return GridType.QiQi;
-            case 4: return GridType.XueMeng;
-            case 5: return GridType.TaiYi;
-            case 6: return GridType.LingShu;
-            case 7: return GridType.YiShu;
-            case 8: return GridType.YongDao;
-            case 9: return GridType.ChuJia;
-            case 10: return GridType.TaiQi;
+            case 4: return GridType.TaiYi;
+            case 5: return GridType.LingShu;
+            case 6: return GridType.YiShu;
+            case 7: return GridType.YongDao;
+            case 8: return GridType.ChuJia;
+            case 9: return GridType.TaiQi;
+            case 10: return GridType.ShenDian;
+            case 11: return GridType.GongJi;
+            case 12: return GridType.WeiZhen;
+            case 13: return GridType.ZuiYe;
             default: return GridType.XuTai;
         }
     }

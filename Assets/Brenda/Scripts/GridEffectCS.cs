@@ -4,10 +4,11 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static Unity.VisualScripting.Icons;
 
 public class GridEffectCS : MonoBehaviour
 {
-    public ProcessManager processManager;
+    ProcessManager processManager;
     ProcessState nextProcessState;
     public List<TextMeshProUGUI> CurrentScoreText;
     public List<TextMeshProUGUI> AfterScoreText;
@@ -34,7 +35,7 @@ public class GridEffectCS : MonoBehaviour
     bool isFirst;
     int ShuaXinCount = 0;
     float OtherTotal = 0;
-    
+    static string [] languageArray = { "购买","强化"};
     void Start()
     {
         processManager = ProcessManager.Instance;
@@ -52,10 +53,24 @@ public class GridEffectCS : MonoBehaviour
         ShuaXinCount = 0;
         isFirst = true;
         BuyGridList.Clear();
+        if (processManager.isNewGame)
+        {
+            switch (LanguageChange.currentLanguage)
+            {
+                case Language.Chinese:
+                    languageArray[0] = "购买";
+                    languageArray[1] = "强化";
+                    break;
+                case Language.English:
+                    languageArray[0] = "Buy";
+                    languageArray[1] = "Upgrade";
+                    break;
+            }
+        }
         foreach (GridSO gridso in GridManager.AllGrids.Values)
         {
             gridso.N = 1;
-            if (gridso.isActivated)
+            /*if (gridso.isActivated)
             {
                 if (gridso.gridType.Equals(GridType.TaiQi))
                 {
@@ -65,11 +80,7 @@ public class GridEffectCS : MonoBehaviour
                 {
                     gridso.Cost = gridso.N + 4;
                 }
-            }
-            else
-            {
-                gridso.Cost = 10;
-            }
+            }*/
         }
     }
     public void Display()
@@ -175,39 +186,19 @@ public class GridEffectCS : MonoBehaviour
 
             BuyGridList.Add(TempGrids[ButtonID]);
             GridManager.AllActiveGrids.Add(TempGrids[ButtonID].gridType, TempGrids[ButtonID]);
-            if (!TempGrids[ButtonID].gridType.Equals(GridType.TaiQi))
-            {
-                TempGrids[ButtonID].Cost = TempGrids[ButtonID].N + 4;
-            }
-            else if (TempGrids[ButtonID].gridType.Equals(GridType.TaiQi))
-            {
-                TempGrids[ButtonID].Cost = 4;
-            }
+            TempGrids[ButtonID].ComputeCost();
             TempGrids[ButtonID].isActivated = true;
         }
         else if (TempGrids[ButtonID].isActivated)
         {
-            if (TempGrids[ButtonID].gridType.Equals(GridType.TaiQi))
+            if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
             {
-                if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
-                {
-                    return;
-                }
-                processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
-                AudioManager.Instance.PlaySfx("upgrade");
+                return;
             }
-            else
-            {
-                if (!processManager.isEnoughCoins(TempGrids[ButtonID].Cost))
-                {
-                    return;
-                }
-                processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
-                AudioManager.Instance.PlaySfx("upgrade");
-                ++TempGrids[ButtonID].N;
-                TempGrids[ButtonID].Cost = TempGrids[ButtonID].N + 4;
-
-            }
+            processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
+            AudioManager.Instance.PlaySfx("upgrade");
+            TempGrids[ButtonID].N++;
+                TempGrids[ButtonID].ComputeCost();
             TempGrids[ButtonID].level++;
             TempGrids[ButtonID].Compute(TempGrids[ButtonID].level);
         }
@@ -217,18 +208,21 @@ public class GridEffectCS : MonoBehaviour
     {
         gridImg.sprite = grid.sprite;
         name.text = grid.Name;
-        spendMoneyAndUpdateText(level, grid.level, false);
-        spendMoneyAndUpdateText(cost, grid.Cost, true);
+        level.text = "Lv."+grid.level.ToString();
+        //spendMoneyAndUpdateText(level, grid.level, false);
+        //spendMoneyAndUpdateText(cost, grid.Cost, true);
+        
         if (!grid.isActivated)
         {
-            buttonImg.sprite = BuyImg;
+            //buttonImg.sprite = BuyImg;
+            cost.text = languageArray[0] + "<sprite=10>"+grid.Cost;
             currentScore.text = "0";
             nextScore.text = grid.GridScore.ToString();
         }
         if (grid.isActivated)
         {
-            buttonImg.sprite = QiangHuaImg;
-            
+            //buttonImg.sprite = QiangHuaImg;
+            cost.text = languageArray[1] + "<sprite=10>" + grid.Cost;
             currentScore.text = grid.GridScore.ToString();
             nextScore.text = grid.nextScore.ToString();
         }

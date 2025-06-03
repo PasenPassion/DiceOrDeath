@@ -12,7 +12,7 @@ public class GridSO : ScriptableObject
     public float probability = 0.15f;//格子触发概率
     public int touchCount = 0;//一关内格子被触碰次数
     public int N = 2;//单次构筑内点了几次升级
-    public int Cost;
+    public int Cost=10;
     public int IntType;//类型的整数值（从1开始）
     public float a;  //计算分数的level系数
     public int b;    //计算分数
@@ -29,7 +29,18 @@ public class GridSO : ScriptableObject
         EffectNum = c * level + d;
         nextScore = a * (level + 1) + b;
     }
-    public void ResetValue(string Name,bool isActivated, int level, float probability, int touchCount, int N, string EffectTemplate, int Cost)
+    public void ComputeCost()
+    {
+        if (this.gridType.Equals(GridType.TaiQi))
+        {
+            this.Cost = 4;
+        }
+        else 
+        {
+            this.Cost = this.N+4;
+        }
+    }
+    public void ResetValue(string Name,bool isActivated, int level, float probability, int touchCount, int N, string EffectTemplate)
     {
         this.Name = Name;
         this.isActivated = isActivated;
@@ -38,6 +49,5 @@ public class GridSO : ScriptableObject
         this.touchCount = touchCount;
         this.N = N;
         this.EffectTemplate = EffectTemplate;
-        this.Cost = Cost;
     }
 }

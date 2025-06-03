@@ -1,9 +1,13 @@
-XUTAI
-SHENGMU{0}
-QIQI{0}
-TAIYI{0}
-LINGSHU{0}
-YISHU{0}
-YONGDAO{0}
-CHUJIA
-TAIQI{0}
+No special effect
+On score: Dice Value *{0} [1.25 + 0.25*Level]
+Contact with odd value: Dice *{0} [1.5 + 0.3*Level]
+Contact with 1: Dice *{0} [3.6 + 0.4*Level]
+Contact with 2: Dice *{0} [1.65 + 0.35*Level]
+Dice contact: +1 coin (Max {0})[2+Level]
+Weekly per right move: Tile value +{0} [5*Level]
+Weekly per dice contact: Tile value *1.35
+Dice contact: Instant +{0} pts [15*Level] | Upgrade cost: 4 (fixed)
+SHENIAN{0}
+GONGJI{0}
+WEIZHEN{0}
+ZUIYE{0}

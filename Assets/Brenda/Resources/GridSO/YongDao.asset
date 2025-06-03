@@ -12,22 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3258e5d2cbf719d43bb9b555b1ffac1e, type: 3}
   m_Name: YongDao
   m_EditorClassIdentifier: 
-  gridType: 7
-  Name: "\u752C\u9053"
+  gridType: 6
+  Name: 
   isActivated: 0
   level: 1
   probability: 0.15
   touchCount: 0
   N: 2
-  CurrentEffect: "\u672C\u5468\u4E2D\u9AB0\u5B50\u6BCF\u5411\u53F3\u79FB\u52A8\u4E00\u6B21
-    \u5730\u5757\u5206\u6570+5\u30105*\u7B49\u7EA7\u3011"
   Cost: 10
-  IntType: 8
+  IntType: 7
   a: 0
   b: 0
   c: 5
   d: 0
   GridScore: 0
-  EffectTemplate: "\u672C\u5468\u4E2D\u9AB0\u5B50\u6BCF\u5411\u53F3\u79FB\u52A8\u4E00\u6B21
-    \u5730\u5757\u5206\u6570+{0}\u30105*\u7B49\u7EA7\u3011"
+  nextScore: 0
+  EffectNum: 5
+  EffectTemplate: 
   sprite: {fileID: 21300000, guid: 9c817ba07deabc740b5ffd7783b80355, type: 3}

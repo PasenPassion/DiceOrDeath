@@ -12,20 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3258e5d2cbf719d43bb9b555b1ffac1e, type: 3}
   m_Name: TaiYi
   m_EditorClassIdentifier: 
-  gridType: 4
-  Name: "\u80CE\u4EEA"
+  gridType: 3
+  Name: 
   isActivated: 0
   level: 1
   probability: 0.15
   touchCount: 0
   N: 2
-  CurrentEffect: "\u4E0E\u70B9\u65701\u63A5\u89E6\u65F6 \u9AB0\u5B50\u70B9\u6570*4\u30103.6+0.4*\u7B49\u7EA7\u3011"
   Cost: 10
-  IntType: 5
+  IntType: 4
   a: 5
   b: 5
   c: 0.4
   d: 3.6
   GridScore: 10
-  EffectTemplate: "\u4E0E\u70B9\u65701\u63A5\u89E6\u65F6 \u9AB0\u5B50\u70B9\u6570*{0}\u30103.6+0.4*\u7B49\u7EA7\u3011"
+  nextScore: 15
+  EffectNum: 4
+  EffectTemplate: 
   sprite: {fileID: 21300000, guid: 76fef090ab30a2d42b13b76483039175, type: 3}

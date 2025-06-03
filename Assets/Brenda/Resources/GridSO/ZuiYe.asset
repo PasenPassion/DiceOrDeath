@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3258e5d2cbf719d43bb9b555b1ffac1e, type: 3}
+  m_Name: ZuiYe
+  m_EditorClassIdentifier: 
+  gridType: 12
+  Name: 
+  isActivated: 0
+  level: 1
+  probability: 0.15
+  touchCount: 0
+  N: 2
+  Cost: 10
+  IntType: 13
+  a: 0
+  b: 0
+  c: 1
+  d: 14
+  GridScore: 0
+  nextScore: 0
+  EffectNum: 15
+  EffectTemplate: 
+  sprite: {fileID: 21300000, guid: ff2799a27f1a6a34aafd4e2a8e2e00e9, type: 3}
