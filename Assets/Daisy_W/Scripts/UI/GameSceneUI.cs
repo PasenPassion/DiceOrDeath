@@ -76,6 +76,9 @@ public class GameSceneUI : MonoBehaviour
     [Tooltip("骰子效果描述文本")]
     public static Dictionary<DiceEffect, string> diceEffectDescription = new();
 
+    [Tooltip("效果卡片描述文本")]
+    public static Dictionary<DiceEffect, string> effectCardDescription = new();
+
     [Header("背景图片")]
     public Image backgroundImage;
     //public Sprite[] backgroundSprites;
@@ -96,8 +99,12 @@ public class GameSceneUI : MonoBehaviour
         returnPanel.SetActive(false);
         //addScoreTextColor = addScoreText.color;
         //addCoinsTextColor = addCoinsText.color;
-        //读取效果描述文本，存入字典
-        LoadEffectData();
+        //读取文本，存入字典
+        if (LanguageChange.isChanged)
+        {
+            LanguageChange.isChanged = false;
+            LoadTextData();
+        }
     }
     private void Update()
     {
@@ -119,20 +126,41 @@ public class GameSceneUI : MonoBehaviour
     {
         returnPanel.SetActive(false);
     }
-    void LoadEffectData()
+    void LoadTextData()
     {
-        if (diceEffectDescription.Count == 0)
+        string[] diceData = LanguageChange.diceEffectDescriptionData.text.Split('\n');
+        foreach (string line in diceData)
         {
-            string[] diceData = LanguageChange.diceEffectDescriptionData.text.Split('\n');
-            foreach (string line in diceData)
+            string[] effectInfo = line.Split('|');
+            if (effectInfo.Length == 2)
             {
-                string[] effectInfo = line.Split('|');
-                if (effectInfo.Length == 2)
-                {
-                    DiceEffect effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), effectInfo[0]);
-                    string description = effectInfo[1];
-                    diceEffectDescription.Add(effect, description);
-                }
+                DiceEffect effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), effectInfo[0]);
+                string description = effectInfo[1];
+                diceEffectDescription.Add(effect, description);
+            }
+        }
+
+        string[] debuffData = LanguageChange.debuffDescriptionData.text.Split('\n');
+        foreach (string line in debuffData)
+        {
+            string[] effectInfo = line.Split('|');
+            if (effectInfo.Length == 2)
+            {
+                Debuff effect = (Debuff)System.Enum.Parse(typeof(Debuff), effectInfo[0]);
+                string description = effectInfo[1];
+                debuffEffectDescription.Add(effect, description);
+            }
+        }
+
+        string[] effectCardData = LanguageChange.effectCardDescription.text.Split('\n');
+        foreach (string line in effectCardData)
+        {
+            string[] effectInfo = line.Split('|');
+            if (effectInfo.Length == 2)
+            {
+                DiceEffect effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), effectInfo[0]);
+                string description = effectInfo[1];
+                effectCardDescription.Add(effect, description);
             }
         }
 
@@ -218,8 +246,8 @@ public class GameSceneUI : MonoBehaviour
         //Color color = addColor;
         //color.a = 0;
         sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
-                                   /* .Join(addText.transform.DOScale(1f, 0.2f))
-                                    .Join(addText.DOColor(color, 0.3f))*/;
+                                      /* .Join(addText.transform.DOScale(1f, 0.2f))
+                                       .Join(addText.DOColor(color, 0.3f))*/;
         sequence.Append(totalText.transform.DOScale(1f, 0.2f));
         sequence.OnComplete(() =>
         {
@@ -253,20 +281,6 @@ public class GameSceneUI : MonoBehaviour
     }
     public void ShowDebuff()
     {
-        if (debuffEffectDescription.Count == 0)
-        {
-            string[] debuffData = LanguageChange.debuffDescriptionData.text.Split('\n');
-            foreach (string line in debuffData)
-            {
-                string[] effectInfo = line.Split('|');
-                if (effectInfo.Length == 2)
-                {
-                    Debuff effect = (Debuff)System.Enum.Parse(typeof(Debuff), effectInfo[0]);
-                    string description = effectInfo[1];
-                    debuffEffectDescription.Add(effect, description);
-                }
-            }
-        }
         if (processManager.currentDateDebuff != Debuff.None)
         {
             Debuff debuff = processManager.currentDateDebuff;

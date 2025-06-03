@@ -595,8 +595,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   processManager: {fileID: 0}
   Frame: {fileID: 9218794544888492085}
-  ImgParent: {fileID: 0}
-  JianGe: 200
+  ImgParent: {fileID: 6340855244953168388}
+  JianGe: 70
   IncreaseCostText: {fileID: 1736705531958887383}
   DecreaseCostText: {fileID: 4327642308505722031}
 --- !u!1 &2691513655372714609

@@ -1,8 +1,12 @@
+EnterGame|Click anywhere to enter the game,
 MenuName|Play,Continue,Settings,Quit
 MainSetting|Audio,Language/English,Credits
-Return|Return
+Return|Return,
 Audio|Music Volume,Game Volume
 MakerPosition|Designer,Artist,Programmer
-Designer|Yisi
+Designer|Yisi,
 Artist|马路鳄,瓜瓜,清溪引
 Programmer|Daisy,Brenda
+Tutorial|Do you want to enter the tutorial?,Yes,No
+Point|Points: ,
+Cost|Cost: ,

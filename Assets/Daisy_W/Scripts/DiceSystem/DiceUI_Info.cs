@@ -43,8 +43,7 @@ public class DiceUI_Info : MonoBehaviour
         var points = dice.Points;
         DiceMaterial material = dice.Material;
         Seal seal = dice.Seal;
-        var lan = LanguageChange.currentLanguage;
-        string str = lan == Language.Chinese ? "µãÊý:" : "Points:";
+        string str = LanguageChange.mainSceneLanguageDic["Point"][0];
         if (points.Count > 1)
         {
             pointText.transform.parent.gameObject.SetActive(true);

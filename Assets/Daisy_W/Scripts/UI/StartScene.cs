@@ -39,7 +39,7 @@ public class StartScene : MonoBehaviour
             .SetSpeedBased(true)
             .SetLoops(-1, LoopType.Restart)
             .SetEase(Ease.Linear);
-        enterGame.text = LanguageChange.currentLanguage == Language.Chinese ? "点击任意位置进入游戏" : "Click anywhere to enter the game";
+        enterGame.text = LanguageChange.mainSceneLanguageDic["EnterGame"][0];
         enterGame.DOFade(0.1f, 0.8f).SetSpeedBased(true).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.Linear);
     }
     private void OnDisable()

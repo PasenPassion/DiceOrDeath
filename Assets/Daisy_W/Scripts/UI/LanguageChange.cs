@@ -10,6 +10,7 @@ public enum Language
 public class LanguageChange : MonoBehaviour
 {
     public static Language currentLanguage = Language.Chinese;
+    public static bool isChanged = false;
     public static bool isInit = false;
     public static TextAsset settingTextData;
     [Header("设置文本")]
@@ -20,6 +21,7 @@ public class LanguageChange : MonoBehaviour
     public List<Transform> returnButtonList;
     public Transform Audio;
     public Transform Credits;
+    public Transform TutoPanel;
 
     [Header("地块效果")]
     public TextAsset GridDiscription;
@@ -59,6 +61,7 @@ public class LanguageChange : MonoBehaviour
     }
     public void Change(Language language)
     {
+        isChanged = true;
         switch (language)
         {
             case Language.Chinese:
@@ -183,5 +186,12 @@ public class LanguageChange : MonoBehaviour
             }
         }
 
+        //教程文本
+        TutoPanel.GetComponentInChildren<TextMeshProUGUI>().text = mainSceneLanguageDic["Tutorial"][0];
+        var choices = TutoPanel.GetChild(1);
+        for (int i = 0; i < choices.childCount; i++)
+        {
+            choices.GetChild(i).GetComponentInChildren<TextMeshProUGUI>().text = mainSceneLanguageDic["Tutorial"][i + 1];
+        }
     }
 }

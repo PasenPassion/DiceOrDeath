@@ -1,7 +1,7 @@
 NoMaterial|无材质
 NoSeal|无印章
-ScoreMultiply2|材质：该面得分*1.5
+ScoreMultiply2|材质：该面得分×1.5
 PointAdd2|材质：该面计分时点数底数+2
 GridAdd40|材质：得分时该面接触的地块底分+30
 CoinAdd2|印章：该面得分时金币+1（上限为5）
-NextMultiply3|印章：着地时使下一面得分*2
+NextMultiply3|印章：着地时使下一面得分×2

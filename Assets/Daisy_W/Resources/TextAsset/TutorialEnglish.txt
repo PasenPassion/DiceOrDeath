@@ -10,7 +10,7 @@ Each tile has unique effects. Hover your mouse here to examine.
 This tile's effect: 
 Watch your die's face value—it matters.
 Scoring formula when die meets tile
-This is the formula for calculating the score: Tile Value × Die Value
+This is the formula for calculating the score: Tile Value× Dice Value
 Try rolling now.
 Press W to reroll if you need different numbers.
 (3 rerolls per game)

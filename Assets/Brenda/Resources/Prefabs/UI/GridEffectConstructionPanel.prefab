@@ -199,8 +199,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: <sprite=10><sprite=6>
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+  m_sharedMaterial: {fileID: 995438641575886168, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -570,36 +570,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CurrentScoreText:
   - {fileID: 6233084242722574396}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 3189599061823207654}
+  - {fileID: 9077732785209002725}
   AfterScoreText:
   - {fileID: 975367095252440593}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8595917439421923019}
+  - {fileID: 2806864017987783880}
   GridImageList:
   - {fileID: 238488995313693054}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8758566762996783524}
+  - {fileID: 2897363485230869415}
   ButtonImageList:
   - {fileID: 6406688086952786644}
   - {fileID: 0}
   - {fileID: 0}
   GridEffectTextList:
   - {fileID: 3005237590088717537}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 6014374512028023867}
+  - {fileID: 202230343518850616}
   GridNameTextList:
   - {fileID: 3033191978655215824}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 5826521444074035210}
+  - {fileID: 99880528908544521}
   GridLevelTextList:
-  - {fileID: 4532310118642911705}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1072436418133940367}
+  - {fileID: 8368226143079542869}
+  - {fileID: 2709135056207364694}
   GridMoneyCostTextList:
   - {fileID: 4273739885889261097}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 4723354218158450419}
+  - {fileID: 1168005769355171056}
   BuyImg: {fileID: 618397745, guid: 69805e599a6704a429d9460baf80129d, type: 3}
   QiangHuaImg: {fileID: -1399381707, guid: 1f607359977153b458f2105423357cc8, type: 3}
   ShuaXinMoneyCostText: {fileID: 5832599645808209906}
@@ -611,14 +611,50 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3584007016747459173}
     m_Modifications:
+    - target: {fileID: 2518980637256814018, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 2518980637256814018, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 995438641575886168, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 2518980637256814018, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
       propertyPath: m_text
       value: Buy<sprite=10>10
       objectReference: {fileID: 0}
+    - target: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 995438641575886168, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
     - target: {fileID: 3165405518473061757, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 8359451361713428920}
+    - target: {fileID: 3866208524874453242, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 3866208524874453242, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 995438641575886168, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 3894249774321759435, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 3894249774321759435, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 995438641575886168, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
     - target: {fileID: 4577199732999667950, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 94.3
@@ -742,6 +778,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1072436418133940367 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1364934545216494740, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+  m_PrefabInstance: {fileID: 2023021685721596955}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &3005237590088717537 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3866208524874453242, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
@@ -767,17 +814,6 @@ MonoBehaviour:
 --- !u!114 &4273739885889261097 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
-  m_PrefabInstance: {fileID: 2023021685721596955}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &4532310118642911705 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2518980637256814018, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
   m_PrefabInstance: {fileID: 2023021685721596955}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -821,6 +857,46 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3584007016747459173}
     m_Modifications:
+    - target: {fileID: 2518980637256814018, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 2518980637256814018, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 995438641575886168, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 3165405518473061757, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8359451361713428920}
+    - target: {fileID: 3165405518473061757, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3866208524874453242, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 3866208524874453242, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 995438641575886168, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 3894249774321759435, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 3894249774321759435, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 995438641575886168, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
     - target: {fileID: 4804995946425923546, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -910,11 +986,88 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+--- !u!114 &99880528908544521 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3894249774321759435, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+  m_PrefabInstance: {fileID: 3993003222171492034}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &202230343518850616 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3866208524874453242, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+  m_PrefabInstance: {fileID: 3993003222171492034}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1168005769355171056 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+  m_PrefabInstance: {fileID: 3993003222171492034}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2709135056207364694 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1364934545216494740, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+  m_PrefabInstance: {fileID: 3993003222171492034}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2806864017987783880 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1268331423186113034, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+  m_PrefabInstance: {fileID: 3993003222171492034}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2897363485230869415 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2259821831174894949, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+  m_PrefabInstance: {fileID: 3993003222171492034}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &8486814817933142296 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4804995946425923546, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
   m_PrefabInstance: {fileID: 3993003222171492034}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &9077732785209002725 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5373755986161521703, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+  m_PrefabInstance: {fileID: 3993003222171492034}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &7408652196808322241
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -923,6 +1076,46 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3584007016747459173}
     m_Modifications:
+    - target: {fileID: 2518980637256814018, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 2518980637256814018, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 995438641575886168, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 3165405518473061757, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8359451361713428920}
+    - target: {fileID: 3165405518473061757, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3866208524874453242, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 3866208524874453242, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 995438641575886168, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 3894249774321759435, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 3894249774321759435, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 995438641575886168, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
     - target: {fileID: 4804995946425923546, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1017,3 +1210,80 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4804995946425923546, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
   m_PrefabInstance: {fileID: 7408652196808322241}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3189599061823207654 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5373755986161521703, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+  m_PrefabInstance: {fileID: 7408652196808322241}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4723354218158450419 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+  m_PrefabInstance: {fileID: 7408652196808322241}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &5826521444074035210 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3894249774321759435, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+  m_PrefabInstance: {fileID: 7408652196808322241}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6014374512028023867 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3866208524874453242, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+  m_PrefabInstance: {fileID: 7408652196808322241}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8368226143079542869 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1364934545216494740, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+  m_PrefabInstance: {fileID: 7408652196808322241}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8595917439421923019 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1268331423186113034, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+  m_PrefabInstance: {fileID: 7408652196808322241}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8758566762996783524 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2259821831174894949, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+  m_PrefabInstance: {fileID: 7408652196808322241}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

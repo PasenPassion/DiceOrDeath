@@ -78,7 +78,6 @@ public class DiceConstructionSystem : MonoBehaviour
     List<int> coexistIndexList = new List<int>() { 6, 7, 8, 9 };
     List<int> upgradeIndexList = new List<int>() { 10, 11, 12, 13, 14 };
 
-    static Dictionary<DiceEffect, string> effectDescription = new Dictionary<DiceEffect, string>();
     List<DiceEffectCard> randomEffectTypeList = new();
     int updateTimes = 1;
     ProcessState nextProcessState;
@@ -96,28 +95,9 @@ public class DiceConstructionSystem : MonoBehaviour
             }
         }
 
-        LoadEffectCardText();
 
         diceDetailPanel.SetActive(false);
         effectPanel.SetActive(false);
-    }
-    void LoadEffectCardText()
-    {
-        if (effectDescription.Count == 0)
-        {
-            //读取效果描述文本，存入字典
-            string[] effectCardData = LanguageChange.effectCardDescription.text.Split('\n');
-            foreach (string line in effectCardData)
-            {
-                string[] effectInfo = line.Split('|');
-                if (effectInfo.Length == 2)
-                {
-                    DiceEffect effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), effectInfo[0]);
-                    string description = effectInfo[1];
-                    effectDescription.Add(effect, description);
-                }
-            }
-        }
     }
     public void IdentifyNextProcess(ProcessState state)
     {
@@ -248,7 +228,7 @@ public class DiceConstructionSystem : MonoBehaviour
                 randomEffectTypeList[i].effectType = DiceEffectType.Upgrade;
                 randomEffectTypeList[i].cost = 10;
             }
-            randomEffectTypeList[i].description = effectDescription[effect];
+            randomEffectTypeList[i].description = GameSceneUI.effectCardDescription[effect];
 
             temp.Remove(effectIndex);
 

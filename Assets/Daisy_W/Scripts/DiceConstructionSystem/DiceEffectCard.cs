@@ -103,7 +103,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         //}
         //else
         //    cost = 0;
-        detailText.text = "cost: " + cost + '\n' + "Ð§¹û:" + description;
+        detailText.text = LanguageChange.mainSceneLanguageDic["Cost"][0] + cost + '\n' + description;
     }
 
     public void OnPointerExit(PointerEventData eventData)

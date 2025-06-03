@@ -826,11 +826,11 @@ PlayerSettings:
   apiCompatibilityLevel: 6
   activeInputHandler: 0
   windowsGamepadBackendHint: 0
-  cloudProjectId: 22f60f98-1550-4d39-a1a8-5fe1d062986b
+  cloudProjectId: 4b01340d-00d8-4f39-922e-7863f3b7abbb
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: DiceOrDeath
-  organizationId: brendaaaaa
+  projectName: Dice_Birth
+  organizationId: yuwoweiwu
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}
