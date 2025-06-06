@@ -10,3 +10,4 @@ Programmer|Daisy,Brenda
 Tutorial|是否进入新手教程？,是,否
 Point|点数：,
 Cost|花费：,
+TutoSkip|点击屏幕以继续,

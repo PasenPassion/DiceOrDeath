@@ -399,7 +399,7 @@ public class DiceManager : MonoBehaviour
 
                 if (isTuto && currentPos.x == 1 && currentPos.y == 0)
                 {
-                    processManager.ShowDialog(7, 2);
+                    processManager.ShowDialog(7, 7);
                 }
             }
             else if (canPrepare)

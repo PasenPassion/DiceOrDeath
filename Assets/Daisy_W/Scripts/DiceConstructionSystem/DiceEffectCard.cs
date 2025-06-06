@@ -157,7 +157,7 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
             constructionSystem.SetUpdateButtonActive();
 
             highlightGrid.gameObject.SetActive(false);
-            Debug.Log("Add " + effect + " effect to " + targetUIWithMaxOverlap.name);
+            //Debug.Log("Add " + effect + " effect to " + targetUIWithMaxOverlap.name);
 
             ApplyEffectAndAnimate(targetUIWithMaxOverlap);
         }

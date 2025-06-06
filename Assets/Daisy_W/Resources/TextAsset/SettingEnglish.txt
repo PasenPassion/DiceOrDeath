@@ -10,3 +10,4 @@ Programmer|Daisy,Brenda
 Tutorial|Do you want to enter the tutorial?,Yes,No
 Point|Points: ,
 Cost|Cost: ,
+TutoSkip|Click on the screen to continue,

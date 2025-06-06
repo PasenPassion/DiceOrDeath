@@ -136,7 +136,10 @@ public class GameSceneUI : MonoBehaviour
             {
                 DiceEffect effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), effectInfo[0]);
                 string description = effectInfo[1];
-                diceEffectDescription.Add(effect, description);
+                if (diceEffectDescription.ContainsKey(effect))
+                    diceEffectDescription[effect] = description;
+                else
+                    diceEffectDescription.Add(effect, description);
             }
         }
 
@@ -148,7 +151,10 @@ public class GameSceneUI : MonoBehaviour
             {
                 Debuff effect = (Debuff)System.Enum.Parse(typeof(Debuff), effectInfo[0]);
                 string description = effectInfo[1];
-                debuffEffectDescription.Add(effect, description);
+                if (debuffEffectDescription.ContainsKey(effect))
+                    debuffEffectDescription[effect] = description;
+                else
+                    debuffEffectDescription.Add(effect, description);
             }
         }
 
@@ -160,7 +166,10 @@ public class GameSceneUI : MonoBehaviour
             {
                 DiceEffect effect = (DiceEffect)System.Enum.Parse(typeof(DiceEffect), effectInfo[0]);
                 string description = effectInfo[1];
-                effectCardDescription.Add(effect, description);
+                if (effectCardDescription.ContainsKey(effect))
+                    effectCardDescription[effect] = description;
+                else
+                    effectCardDescription.Add(effect, description);
             }
         }
 
@@ -246,8 +255,8 @@ public class GameSceneUI : MonoBehaviour
         //Color color = addColor;
         //color.a = 0;
         sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
-                                      /* .Join(addText.transform.DOScale(1f, 0.2f))
-                                       .Join(addText.DOColor(color, 0.3f))*/;
+                                           /* .Join(addText.transform.DOScale(1f, 0.2f))
+                                            .Join(addText.DOColor(color, 0.3f))*/;
         sequence.Append(totalText.transform.DOScale(1f, 0.2f));
         sequence.OnComplete(() =>
         {
@@ -334,7 +343,8 @@ public class GameSceneUI : MonoBehaviour
 
         if (processManager.currentLevelInfo == levelInfo.Boss)
         {
-            hardIcon.sprite = debuffIcons[(int)lastDateDebuff - 1];
+            if (lastDateDebuff != Debuff.None)
+                hardIcon.sprite = debuffIcons[(int)lastDateDebuff - 1];
             hardIcon.gameObject.SetActive(true);
 
             var bossIcon0 = bossRoot.GetChild(0).GetComponent<Image>();

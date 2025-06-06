@@ -12,28 +12,30 @@ public class TutorialPanel : MonoBehaviour
     public Animator hightlightGridAnim;
     string[] tutoLines = new string[0];
     public TextMeshProUGUI TutorialText;
-    public TextMeshProUGUI TiShi;
+    public TextMeshProUGUI SkipText;
     bool isTextFull = false;
     bool clickToFull = false;
     int textIndex = 0;
     int remainDialogCount = 0;
     public Image mouse;
     public List<Sprite> mouseSpriteList;
+    bool isExit = false;
 
     Coroutine showTextCoroutine;
     //某些对话需要限制骰子移动
     public static bool limitDiceMove = false;
     //防止误触地块强化和概率界面
-    List<int> AntiWrongClick = new()
-    {
-        18,21
-    };
+    //List<int> AntiWrongClick = new()
+    //{
+    //    18,21
+    //};
     private void Start()
     {
         diceManager = FindObjectOfType<DiceManager>();
         tutorialProcessManager = FindObjectOfType<TutorialProcessManager>();
-
-        LoadTutorialData();
+        SkipText.text = LanguageChange.mainSceneLanguageDic["TutoSkip"][0];
+        //if (LanguageChange.isChanged)
+        //    LoadTutorialData();
 
     }
     void LoadTutorialData()
@@ -49,14 +51,15 @@ public class TutorialPanel : MonoBehaviour
     public void DisplayTutorialText(int textIndex, int remainDialogCount)
     {
         gameObject.SetActive(true);
-        if (AntiWrongClick.Contains(textIndex))
-        {
-            transform.GetChild(0).gameObject.SetActive(true);
-        }
-        else
-        {
-            transform.GetChild(0).gameObject.SetActive(false);
-        }
+        isExit = false;
+        //if (AntiWrongClick.Contains(textIndex))
+        //{
+        //    transform.GetChild(0).gameObject.SetActive(true);
+        //}
+        //else
+        //{
+        //    transform.GetChild(0).gameObject.SetActive(false);
+        //}
         ShowHightlightGrid("None");
         this.textIndex = textIndex;
         this.remainDialogCount = remainDialogCount;
@@ -101,13 +104,26 @@ public class TutorialPanel : MonoBehaviour
         {
             ClickTuto();
         }
-        if ((textIndex == 0 || textIndex == 7 || textIndex == 14 || textIndex == 17) && limitDiceMove)
-        {
-            diceManager.canPrepare = false;
-        }
-        else if ((textIndex == 4 || textIndex == 13 || textIndex == 16) && limitDiceMove)
-        {
+        if (!isExit)
+            diceManager.canPrepare = false;//教程中禁止骰子移动
+        else
             diceManager.canPrepare = true;
+        //if ((textIndex == 0 || textIndex == 7 || textIndex == 14 || textIndex == 17) && limitDiceMove)
+        //{
+        //    diceManager.canPrepare = false;
+        //}
+        //else if ((textIndex == 4) && limitDiceMove)
+        //{
+        //    diceManager.canPrepare = true;
+        //}
+        //显示qiqi地块详情
+        if (textIndex == 9)
+        {
+            FindObjectOfType<GridDetail>().ShowDetail(1);
+        }
+        else if (textIndex == 10)
+        {
+            FindObjectOfType<GridDetail>().HideDetail();
         }
     }
     public void ClickTuto()
@@ -115,7 +131,17 @@ public class TutorialPanel : MonoBehaviour
         if (isTextFull && remainDialogCount == 0)
         {
             ExitTutorialText();
-
+            ////解决骰子移动限制
+            //if ((textIndex == 13 || textIndex == 16) && limitDiceMove)
+            //{
+            //    diceManager.canPrepare = true;
+            //}
+            ////显示完终点后，恢复骰子移动限制
+            //else if (textIndex == 17 && limitDiceMove)
+            //{
+            //    diceManager.canPrepare = true;
+            //    limitDiceMove = false;
+            //}
         }
         else if (!isTextFull)
         {
@@ -132,13 +158,8 @@ public class TutorialPanel : MonoBehaviour
     }
     void ExitTutorialText()
     {
+        isExit = true;
         gameObject.SetActive(false);
-        //显示完终点后，恢复骰子移动限制
-        if (textIndex == 17 && limitDiceMove)
-        {
-            diceManager.canPrepare = true;
-            limitDiceMove = false;
-        }
     }
     void ShowHightlightGrid(string stateName)
     {

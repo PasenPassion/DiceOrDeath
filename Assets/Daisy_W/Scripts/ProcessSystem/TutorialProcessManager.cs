@@ -26,10 +26,12 @@ public class TutorialProcessManager : ProcessManager
     {
         tutorialPanel = FindObjectOfType<TutorialPanel>();
         tutorialPanel.gameObject.SetActive(false);
-        if (dialogIndex == 26)
-        {
-            Destroy(tutorialPanel.gameObject);
-        }
+        //教程显示完毕后销毁
+        //if (dialogIndex >= LanguageChange.TutoData.text.Split('\n').Length - 1)
+        //{
+        //    Debug.Log("Tutorial Finished");
+        //    Destroy(tutorialPanel.gameObject);
+        //}
 
         base.ChangeLevel(scene, mode);
 
@@ -40,7 +42,7 @@ public class TutorialProcessManager : ProcessManager
         }
         else
             GridManager.isXinShouFirstTime = false;
-        
+
     }
 
     #region 状态切换函数覆写
@@ -87,8 +89,9 @@ public class TutorialProcessManager : ProcessManager
     #endregion
     public override void ShowDialog(int index, int dialogCount)
     {
-        //if (index >= dialogIndex)
         tutorialPanel.DisplayTutorialText(index, dialogCount);
-        dialogIndex = index + dialogCount - 1;
+        int newIndex = index + dialogCount - 1;
+        if (dialogIndex < newIndex)
+            dialogIndex = newIndex;//记录最新序号
     }
 }

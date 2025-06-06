@@ -142,7 +142,7 @@ public class ProcessManager : MonoBehaviour
 
     public void changeState(ProcessState state, ProcessState nextState)
     {
-        Debug.Log($"change {state}");
+        //Debug.Log($"change {state}");
         switch (state)
         {
             case ProcessState.GridEffectConstruction:
