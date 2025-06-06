@@ -15,7 +15,7 @@ public class TutorialPanel : MonoBehaviour
     public TextMeshProUGUI SkipText;
     bool isTextFull = false;
     bool clickToFull = false;
-    int textIndex = 0;
+    public int textIndex = 0;
     int remainDialogCount = 0;
     public Image mouse;
     public List<Sprite> mouseSpriteList;

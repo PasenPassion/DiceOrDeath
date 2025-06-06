@@ -22,7 +22,7 @@ public class GridDetail : MonoBehaviour
     TextMeshProUGUI showGridDetailText;
     Image gridImg;
     public GameObject Detail;
-    //bool isFirst = true;
+    bool isFirst = true;
     private void Start()
     {
         gridMapGenerator = FindObjectOfType<GridMapGenerator>();
@@ -46,15 +46,16 @@ public class GridDetail : MonoBehaviour
     }
     public void ShowDetail(int ButtonID)
     {
-        //if (GridManager.isXinShou && isFirst)
-        //{
-        //    var tuto = FindObjectOfType<TutorialProcessManager>();
-        //    //if (tuto.dialogIndex == 8)
-        //    //{
-        //    tuto.ShowDialog(9, 1);
-        //    isFirst = false;
-        //    //}
-        //}
+        var tutoPanel = FindObjectOfType<TutorialPanel>();
+        if (GridManager.isXinShou && isFirst && tutoPanel != null)
+        {
+            var tuto = FindObjectOfType<TutorialProcessManager>();
+            if (tutoPanel.textIndex == 8)
+            {
+                tuto.ShowDialog(9, 5);
+                isFirst = false;
+            }
+        }
         if (ButtonID > GridManager.AllActiveGrids.Count - 1) return;
         GridType gridType = GridType.XuTai;
         foreach (var kvp in findIntTypeDic)

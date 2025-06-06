@@ -813,7 +813,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7519339601166753543, guid: 0613d5f29d6b59a4583694b50a675019, type: 3}
   m_PrefabInstance: {fileID: 1855185225}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1855185227}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
@@ -2458,6 +2458,7 @@ MonoBehaviour:
   diceDetailPanel: {fileID: 0}
   upUI: {fileID: 673376375}
   rightDiceMask: {fileID: 1450553022}
+  rightDiceOutline: {fileID: 1855185227}
 --- !u!4 &679144418
 Transform:
   m_ObjectHideFlags: 0
@@ -5738,6 +5739,11 @@ PrefabInstance:
 --- !u!224 &1855185226 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6731890195289100226, guid: 0613d5f29d6b59a4583694b50a675019, type: 3}
+  m_PrefabInstance: {fileID: 1855185225}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1855185227 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7470932091481845329, guid: 0613d5f29d6b59a4583694b50a675019, type: 3}
   m_PrefabInstance: {fileID: 1855185225}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1878776708

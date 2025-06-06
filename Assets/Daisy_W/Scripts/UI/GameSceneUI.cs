@@ -92,6 +92,7 @@ public class GameSceneUI : MonoBehaviour
 
     [Header("右侧骰子遮罩")]
     public GameObject rightDiceMask;
+    public GameObject rightDiceOutline;
     void Start()
     {
         processManager = ProcessManager.Instance;
@@ -255,8 +256,8 @@ public class GameSceneUI : MonoBehaviour
         //Color color = addColor;
         //color.a = 0;
         sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
-                                           /* .Join(addText.transform.DOScale(1f, 0.2f))
-                                            .Join(addText.DOColor(color, 0.3f))*/;
+                                            /* .Join(addText.transform.DOScale(1f, 0.2f))
+                                             .Join(addText.DOColor(color, 0.3f))*/;
         sequence.Append(totalText.transform.DOScale(1f, 0.2f));
         sequence.OnComplete(() =>
         {
@@ -422,6 +423,7 @@ public class GameSceneUI : MonoBehaviour
     public void AppearRightDice()
     {
         rightDiceMask.GetComponent<Animator>().SetTrigger("appear");
+        rightDiceOutline.GetComponent<Image>().raycastTarget = false;
     }
     /// <summary>
     /// 开头生成地图时的相机动画
