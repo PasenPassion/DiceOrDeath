@@ -83,8 +83,8 @@ public class GameSceneUI : MonoBehaviour
     public Image backgroundImage;
     //public Sprite[] backgroundSprites;
 
-    [Header("返回界面")]
-    public GameObject returnPanel;
+    [Header("设置界面")]
+    public GameObject settingPanel;
     public GameObject diceDetailPanel;
 
     [Header("上侧UI")]
@@ -97,7 +97,7 @@ public class GameSceneUI : MonoBehaviour
     {
         processManager = ProcessManager.Instance;
         diceDetailPanel = FindObjectOfType<DiceConstructionSystem>().diceDetailPanel;
-        returnPanel.SetActive(false);
+        settingPanel.SetActive(false);
         //addScoreTextColor = addScoreText.color;
         //addCoinsTextColor = addCoinsText.color;
         //读取文本，存入字典
@@ -110,22 +110,33 @@ public class GameSceneUI : MonoBehaviour
     private void Update()
     {
         //出现返回主界面弹窗
-        if (Input.GetKeyDown(KeyCode.Escape) && !diceDetailPanel.activeSelf)
+        if (Input.GetKeyDown(KeyCode.Escape))
         {
-            ShowReturnPanel();
+            if (!settingPanel.activeSelf && !diceDetailPanel.activeSelf)
+            {
+                ShowSettingPanel();
+            }
+            else if (settingPanel.activeSelf)
+            {
+                HideSettingPanel();
+            }
         }
     }
-    public void ShowReturnPanel()
+    public void ShowSettingPanel()
     {
-        returnPanel.SetActive(true);
+        settingPanel.SetActive(true);
+        settingPanel.GetComponent<Animator>().Play("appear");
     }
-    public void returnMainScene()
+    public void HideSettingPanel()
     {
-        processManager.EndProcess();
-    }
-    public void HideReturnPanel()
-    {
-        returnPanel.SetActive(false);
+        var anim = settingPanel.GetComponent<Animator>();
+        anim.Play("returnToMenu");
+        var seq = DOTween.Sequence();
+        seq.SetDelay(0.75f);
+        seq.OnComplete(() =>
+        {
+            settingPanel.gameObject.SetActive(false);
+        });
     }
     void LoadTextData()
     {
@@ -256,8 +267,8 @@ public class GameSceneUI : MonoBehaviour
         //Color color = addColor;
         //color.a = 0;
         sequence.Append(totalText.transform.DOScale(1.05f, 0.2f))
-                                            /* .Join(addText.transform.DOScale(1f, 0.2f))
-                                             .Join(addText.DOColor(color, 0.3f))*/;
+                                                /* .Join(addText.transform.DOScale(1f, 0.2f))
+                                                 .Join(addText.DOColor(color, 0.3f))*/;
         sequence.Append(totalText.transform.DOScale(1f, 0.2f));
         sequence.OnComplete(() =>
         {

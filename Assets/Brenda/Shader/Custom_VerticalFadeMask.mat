@@ -40,7 +40,7 @@ Material:
     - _AlphaOscRange: 0.54
     - _CenterFadeRange: 0.864
     - _FadePower: 1
-    - _GlowIntensity: 1.225
+    - _GlowIntensity: 1.1
     - _MaxAlpha: 1
     - _NoiseStrength: 0.1
     - _Up: 0.02

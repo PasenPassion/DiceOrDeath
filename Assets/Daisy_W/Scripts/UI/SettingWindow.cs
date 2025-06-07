@@ -64,7 +64,7 @@ public class SettingWindow : MonoBehaviour
         seq.SetDelay(1f);
         seq.OnComplete(() =>
         {
-            transform.gameObject.SetActive(false);
+            gameObject.SetActive(false);
         });
     }
     public void ChangeLanguage()

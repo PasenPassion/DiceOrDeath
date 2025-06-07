@@ -1,6 +1,7 @@
 EnterGame|点击任意位置进入游戏,
 MenuName|开始游戏,继续游戏,设置,退出
-MainSetting|音乐音效,语言/中文,制作人名单
+MainSetting|音乐音效,Language/中文,制作人名单
+GameSetting|音乐音效,重新开始,返回主菜单,返回游戏
 Return|返回,
 Audio|音乐 音量,音效 音量
 MakerPosition|策划,美术,程序

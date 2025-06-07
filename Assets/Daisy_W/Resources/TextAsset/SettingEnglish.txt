@@ -1,6 +1,7 @@
 EnterGame|Click anywhere to enter the game,
 MenuName|Play,Continue,Settings,Quit
 MainSetting|Audio,Language/English,Credits
+GameSetting|Audio,Restart,Return to Main Menu,Resume
 Return|Return,
 Audio|Music Volume,Game Volume
 MakerPosition|Designer,Artist,Programmer

@@ -115,6 +115,7 @@ public class ProcessManager : MonoBehaviour
     float settleTime = 0f;
     //bool isWin = false;
     public bool isNewGame = true;//是否是新流程
+    bool isReplay = false;
     #endregion
     private void Awake()
     {
@@ -309,14 +310,7 @@ public class ProcessManager : MonoBehaviour
         //    settleTime *= 2f;//胜利动画是失败动画的两倍时间
         EndProcess();
     }
-    public void EndProcess()
-    {
-        SceneManager.sceneLoaded -= ChangeLevel;
 
-        TransitionManager.Instance.LoadScene("main", TransitionName, settleTime);//返回主界面
-        Destroy(gameObject);
-        ResetData();
-    }
     #endregion
     #region 金币相关函数
     public bool isEnoughCoins(int cost)
@@ -383,9 +377,16 @@ public class ProcessManager : MonoBehaviour
     }
     void SetNewLevelInfo()
     {
-        SetTargetScore();
-        currentLevel++;
-        GetCurrentLevelInfo();
+        if (!isReplay)
+        {
+            SetTargetScore();
+            currentLevel++;
+            GetCurrentLevelInfo();
+        }
+        else
+        {
+            isReplay = false;
+        }
         currentDate = 1;
         currentScore = 0;
     }
@@ -521,5 +522,31 @@ public class ProcessManager : MonoBehaviour
     public virtual void ShowDialog(int index, int dialogCount)
     {
 
+    }
+    public void EndProcess()
+    {
+        SceneManager.sceneLoaded -= ChangeLevel;
+
+        TransitionManager.Instance.LoadScene("main", TransitionName, settleTime);//返回主界面
+        Destroy(gameObject);
+        ResetData();
+    }
+    public void Relplay()
+    {
+        if (currentLevel == 1)
+        {
+            SceneManager.sceneLoaded -= ChangeLevel;
+
+            Destroy(gameObject);
+            ResetData();
+        }
+        else
+        {
+            isReplay = true;
+        }
+        if (!isTuto)
+            TransitionManager.Instance.LoadScene("Demo", TransitionName, 0f);
+        else
+            TransitionManager.Instance.LoadScene("Tutorial", TransitionName, 0f);
     }
 }
