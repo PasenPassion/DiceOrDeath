@@ -86,12 +86,6 @@ public class GameSceneSetting : MonoBehaviour
         AudioManager.Instance.PlaySfx("click");
         var anim = GetComponent<Animator>();
         anim.Play("returnToMenu");
-        var seq = DOTween.Sequence();
-        seq.SetDelay(0.75f);
-        seq.OnComplete(() =>
-        {
-            gameObject.SetActive(false);
-        });
     }
     void ChangeText()
     {
@@ -121,5 +115,9 @@ public class GameSceneSetting : MonoBehaviour
             //设置字体大小
             audioText.fontSize = LanguageChange.currentLanguage == Language.Chinese ? 22 : 15;
         }
+    }
+    public void CloseSetting()
+    {
+        gameObject.SetActive(false);
     }
 }

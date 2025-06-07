@@ -131,12 +131,6 @@ public class GameSceneUI : MonoBehaviour
     {
         var anim = settingPanel.GetComponent<Animator>();
         anim.Play("returnToMenu");
-        var seq = DOTween.Sequence();
-        seq.SetDelay(0.75f);
-        seq.OnComplete(() =>
-        {
-            settingPanel.gameObject.SetActive(false);
-        });
     }
     void LoadTextData()
     {
