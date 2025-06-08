@@ -22,6 +22,7 @@ public class GridGailvCS : MonoBehaviour
     int clickCount = 1;
     public TextMeshProUGUI IncreaseCostText;
     public TextMeshProUGUI DecreaseCostText;
+    GameObject ZuiYeObject = null;
     void Start()
     {
         processManager = ProcessManager.Instance;
@@ -38,29 +39,50 @@ public class GridGailvCS : MonoBehaviour
     }
     void Create()
     {
-        int count = GridManager.AllActiveGrids.Count;
-        if (count == 0) return;
+        CreateObj.Clear();
+        ObjectToGridMap.Clear();
+        ZuiYeObject = null;
+
+        var activeGrids = GridManager.AllActiveGrids.ToList();
+        if (activeGrids.Count == 0) return;
+
+        // 将ZuiYe分离出来
+        var normalGrids = activeGrids.Where(kvp => kvp.Key != GridType.ZuiYe).ToList();
+        var zuiYeGrid = activeGrids.FirstOrDefault(kvp => kvp.Key == GridType.ZuiYe);
 
         int i = 0;
-        foreach (var kvp in GridManager.AllActiveGrids)
+
+        // 普通格子先实例化
+        foreach (var kvp in normalGrids)
         {
-            GridType gridType = kvp.Key;
-            GridSO GridSO = kvp.Value;
+            GridSO gridSO = kvp.Value;
+            GameObject instance = Instantiate(GridManager.prefab, ImgParent);
+            RectTransform rect = instance.GetComponent<RectTransform>();
+            rect.anchoredPosition = new Vector2(0f, -i * JianGe);
+            instance.transform.Find("GridImg").GetComponent<Image>().sprite = gridSO.sprite;
+            CreateObj.Add(instance);
+            ObjectToGridMap[instance] = gridSO;
 
-                GameObject instance = Instantiate(GridManager.prefab, ImgParent);
-                RectTransform rect = instance.GetComponent<RectTransform>();
-                rect.anchoredPosition = new Vector2(0f, -i * JianGe);
-            instance.transform.Find("GridImg").GetComponent<Image>().sprite = GridSO.sprite;
-                CreateObj.Add(instance);
-                ObjectToGridMap[instance] = GridSO;
+            var img = instance.transform.Find("FillAmount").GetComponent<Image>();
+            img.fillAmount = 0f;
 
-                Image img = instance.transform.Find("FillAmount").gameObject.GetComponent<Image>();
-                if (img != null)
-                {
-                    img.fillAmount = 0f; // 初始化为 0
-                }
+            i++;
+        }
 
-                i++;
+        // 如果有醉夜格子，最后一个再实例化它
+        if (!zuiYeGrid.Equals(default(KeyValuePair<GridType, GridSO>)))
+        {
+            GridSO gridSO = zuiYeGrid.Value;
+            GameObject instance = Instantiate(GridManager.prefab, ImgParent);
+            RectTransform rect = instance.GetComponent<RectTransform>();
+            rect.anchoredPosition = new Vector2(0f, -i * JianGe);
+            instance.transform.Find("GridImg").GetComponent<Image>().sprite = gridSO.sprite;
+            CreateObj.Add(instance);
+            ObjectToGridMap[instance] = gridSO;
+            ZuiYeObject = instance; // 标记为醉夜对象
+
+            var img = instance.transform.Find("FillAmount").GetComponent<Image>();
+            img.fillAmount = 0f; // 永远为0
         }
 
         StartCoroutine(FillAmountAnimation());
@@ -104,10 +126,14 @@ public class GridGailvCS : MonoBehaviour
     }
     void Choose()
     {
-        int a = UnityEngine.Random.Range(0, CreateObj.Count);
-        ChooseOne = CreateObj[a];
+        List<GameObject> selectable = CreateObj.Where(obj => obj != ZuiYeObject).ToList();
+        if (selectable.Count == 0) return;
+
+        int a = UnityEngine.Random.Range(0, selectable.Count);
+        ChooseOne = selectable[a];
         StartRollAnimation(3, 0.05f, 0.3f);
     }
+
     public void StartRollAnimation(int loops, float initialStayTime, float finalStayTime)
     {
         StartCoroutine(RollToChooseOne(loops, initialStayTime, finalStayTime));
@@ -192,41 +218,54 @@ public class GridGailvCS : MonoBehaviour
     {
         if (CreateObj.Count <= 1) return;
 
-        float totalFill = CreateObj.Sum(obj => obj.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount);
-        float delta = newAmount - target.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount;
+        float delta = newAmount - target.transform.Find("FillAmount").GetComponent<Image>().fillAmount;
         float availableShare = -delta;
 
-        target.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount = Mathf.Clamp(newAmount, 0f, 1f);
+        target.transform.Find("FillAmount").GetComponent<Image>().fillAmount = Mathf.Clamp(newAmount, 0f, 1f);
 
-        List<GameObject> otherObjects = CreateObj.Where(obj => obj != target).ToList();
+        // 排除 ZuiYe
+        List<GameObject> otherObjects = CreateObj.Where(obj => obj != target && obj != ZuiYeObject).ToList();
         if (otherObjects.Count > 0)
         {
             float sharePerObject = availableShare / otherObjects.Count;
 
             foreach (GameObject obj in otherObjects)
             {
-                float newFill = obj.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount + sharePerObject;
-                obj.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount = Mathf.Clamp(newFill, 0f, 1f);
+                float newFill = obj.transform.Find("FillAmount").GetComponent<Image>().fillAmount + sharePerObject;
+                obj.transform.Find("FillAmount").GetComponent<Image>().fillAmount = Mathf.Clamp(newFill, 0f, 1f);
             }
         }
 
         NormalizeFillAmounts();
     }
-
     void NormalizeFillAmounts()
     {
-        float total = CreateObj.Sum(obj => obj.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount);
+        float total = CreateObj
+            .Where(obj => obj != ZuiYeObject)
+            .Sum(obj => obj.transform.Find("FillAmount").GetComponent<Image>().fillAmount);
+
         if (total == 0) return;
 
         foreach (GameObject obj in CreateObj)
         {
-            obj.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount /= total;
-            if (ObjectToGridMap.TryGetValue(obj, out GridSO GridSO))
+            if (obj == ZuiYeObject)
             {
-                GridSO.probability = obj.transform.Find("FillAmount").gameObject.GetComponent<Image>().fillAmount;
+                obj.transform.Find("FillAmount").GetComponent<Image>().fillAmount = 0f;
+                if (ObjectToGridMap.TryGetValue(obj, out GridSO zuiyeGrid))
+                    zuiyeGrid.probability = 0f;
+                continue;
+            }
+
+            var fillImg = obj.transform.Find("FillAmount").GetComponent<Image>();
+            fillImg.fillAmount /= total;
+
+            if (ObjectToGridMap.TryGetValue(obj, out GridSO gridSO))
+            {
+                gridSO.probability = fillImg.fillAmount;
             }
         }
     }
+
     public void NextState()
     {
         processManager.changeState(nextProcessState, ProcessState.None);

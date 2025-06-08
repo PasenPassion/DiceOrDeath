@@ -40,10 +40,10 @@ public class GridManager : MonoBehaviour
             AllGrids.Add(GridType.YongDao, Resources.Load("GridSO/YongDao") as GridSO);
             AllGrids.Add(GridType.ChuJia, Resources.Load("GridSO/ChuJia") as GridSO);
             AllGrids.Add(GridType.TaiQi, Resources.Load("GridSO/TaiQi") as GridSO);
-            AllGrids.Add(GridType.ShenDian, Resources.Load("GridSO/ShenDian") as GridSO);
-            AllGrids.Add(GridType.GongJi, Resources.Load("GridSO/GongJi") as GridSO);
-            AllGrids.Add(GridType.WeiZhen, Resources.Load("GridSO/WeiZhen") as GridSO);
-            AllGrids.Add(GridType.ZuiYe, Resources.Load("GridSO/ZuiYe") as GridSO);
+           //AllGrids.Add(GridType.ShenDian, Resources.Load("GridSO/ShenDian") as GridSO);
+            //AllGrids.Add(GridType.GongJi, Resources.Load("GridSO/GongJi") as GridSO);
+            //AllGrids.Add(GridType.WeiZhen, Resources.Load("GridSO/WeiZhen") as GridSO);
+            //AllGrids.Add(GridType.ZuiYe, Resources.Load("GridSO/ZuiYe") as GridSO);
             AllGrids[GridType.XuTai].Compute(1);
             AllGrids[GridType.HolyMother].Compute(1);
             AllGrids[GridType.QiQi].Compute(1);
@@ -53,10 +53,10 @@ public class GridManager : MonoBehaviour
             AllGrids[GridType.YongDao].Compute(1);
             AllGrids[GridType.ChuJia].Compute(1);
             AllGrids[GridType.TaiQi].Compute(1);
-            AllGrids[GridType.ShenDian].Compute(1);
-            AllGrids[GridType.GongJi].Compute(1);
-            AllGrids[GridType.WeiZhen].Compute(1);
-            AllGrids[GridType.ZuiYe].Compute(1);
+           // AllGrids[GridType.ShenDian].Compute(1);
+            //AllGrids[GridType.GongJi].Compute(1);
+            //AllGrids[GridType.WeiZhen].Compute(1);
+            //AllGrids[GridType.ZuiYe].Compute(1);
             AllGrids[GridType.HolyMother].ResetValue(LanguageChange.GridNameStr[1], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[1]);
             AllGrids[GridType.TaiYi].ResetValue(LanguageChange.GridNameStr[3], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[3]);
             AllGrids[GridType.LingShu].ResetValue(LanguageChange.GridNameStr[4], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[4]);
@@ -64,20 +64,23 @@ public class GridManager : MonoBehaviour
             AllGrids[GridType.YongDao].ResetValue(LanguageChange.GridNameStr[6], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[6]);
             AllGrids[GridType.ChuJia].ResetValue(LanguageChange.GridNameStr[7], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[7]);
             AllGrids[GridType.TaiQi].ResetValue(LanguageChange.GridNameStr[8], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[8]);
-            AllGrids[GridType.ShenDian].ResetValue(LanguageChange.GridNameStr[9], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[9]);
-            AllGrids[GridType.GongJi].ResetValue(LanguageChange.GridNameStr[10], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[10]);
-            AllGrids[GridType.WeiZhen].ResetValue(LanguageChange.GridNameStr[11], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[11]);
-            AllGrids[GridType.ZuiYe].ResetValue(LanguageChange.GridNameStr[12], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[12]);
+            //AllGrids[GridType.ShenDian].ResetValue(LanguageChange.GridNameStr[9], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[9]);
+            //AllGrids[GridType.GongJi].ResetValue(LanguageChange.GridNameStr[10], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[10]);
+           // AllGrids[GridType.WeiZhen].ResetValue(LanguageChange.GridNameStr[11], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[11]);
+            //AllGrids[GridType.ZuiYe].ResetValue(LanguageChange.GridNameStr[12], false, 1, 0f, 0, 2, LanguageChange.GridDiscriptionStr[12]);
             if (!isXinShou)
             {
                 AllGrids[GridType.XuTai].ResetValue(LanguageChange.GridNameStr[0], true, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[0]);
                 AllGrids[GridType.QiQi].ResetValue(LanguageChange.GridNameStr[2], false, 1, 0.15f, 0, 2, LanguageChange.GridDiscriptionStr[2]);
+                AllGrids[GridType.XuTai].ComputeCost();
                 AllActiveGrids.Add(GridType.XuTai, AllGrids[GridType.XuTai]);
             }
             else
             {
                 AllGrids[GridType.XuTai].ResetValue(LanguageChange.GridNameStr[0],true, 1, 0.79f, 0, 2, LanguageChange.GridDiscriptionStr[0]);
                 AllGrids[GridType.QiQi].ResetValue(LanguageChange.GridNameStr[2], true, 1, 0.21f, 0, 2, LanguageChange.GridDiscriptionStr[2]);
+                AllGrids[GridType.XuTai].ComputeCost();
+                AllGrids[GridType.QiQi].ComputeCost();
                 AllActiveGrids.Add(GridType.XuTai, AllGrids[GridType.XuTai]);
                 AllActiveGrids.Add(GridType.QiQi, AllGrids[GridType.QiQi]);
             }
@@ -100,9 +103,9 @@ public class GridManager : MonoBehaviour
         AllGrids[GridType.YongDao].ResetValue("", false, 1, 0.15f, 0, 2, "");
         AllGrids[GridType.ChuJia].ResetValue("", false, 1, 0.15f, 0, 2, "");
         AllGrids[GridType.TaiQi].ResetValue("", false, 1, 0.15f, 0, 2, "");
-        AllGrids[GridType.ShenDian].ResetValue("", false, 1, 0.15f, 0, 2, "");
-        AllGrids[GridType.GongJi].ResetValue("", false, 1, 0.15f, 0, 2, "");
-        AllGrids[GridType.WeiZhen].ResetValue("", false, 1, 0.15f, 0, 2, "");
-        AllGrids[GridType.ZuiYe].ResetValue("", false, 1, 0.15f, 0, 2, "");
+        //AllGrids[GridType.ShenDian].ResetValue("", false, 1, 0.15f, 0, 2, "");
+        //AllGrids[GridType.GongJi].ResetValue("", false, 1, 0.15f, 0, 2, "");
+        //AllGrids[GridType.WeiZhen].ResetValue("", false, 1, 0.15f, 0, 2, "");
+        //AllGrids[GridType.ZuiYe].ResetValue("", false, 1, 0f, 0, 2, "");
     }
 }

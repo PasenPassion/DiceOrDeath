@@ -37,7 +37,6 @@ public class GridMap : MonoBehaviour
             ReplaceOnesWithGridTypes();
             ShuffleGridTypes();
         }
-        PrintGrid();
         gridMapGenerator.InstantiateGridObjects();
     }
     public void XinShouGenerator()
@@ -131,9 +130,9 @@ public class GridMap : MonoBehaviour
             }
         }
     }
-
     void InitializeMapData()
     {
+        occupiedPositions.Clear();
         for (int i = 0; i < grid.GetLength(0); i++)
         {
             for (int j = 0; j < grid.GetLength(1); j++)
@@ -142,18 +141,48 @@ public class GridMap : MonoBehaviour
                     occupiedPositions.Add(new Vector2Int(i, j));
             }
         }
-        int Total = 0;
+
+        NeedCreate.Clear();
+        int totalFixedCount = 0;
+        int totalOccupied = occupiedPositions.Count;
+
+        // 1. 固定地块处理（例如 zuiye）
         foreach (var kvp in GridManager.AllActiveGrids)
         {
-            int GridCount = (int)(kvp.Value.probability * occupiedPositions.Count);
-            if (NeedCreate.ContainsKey(kvp.Value.IntType))
-                NeedCreate[kvp.Value.IntType] = GridCount;
-            else
-                NeedCreate.Add(kvp.Value.IntType, GridCount);
-            Total += GridCount;
-            NeedCreate[1] = occupiedPositions.Count - Total;
+            if (kvp.Value.IntType == 13) 
+            {
+                NeedCreate[kvp.Value.IntType] = 10;
+                totalFixedCount += 10;
+            }
         }
+
+        // 2. 概率性地块处理（排除已固定的）
+        int totalLeft = totalOccupied - totalFixedCount;
+        float totalProbability = GridManager.AllActiveGrids
+            .Where(kvp => kvp.Value.IntType != 13)
+            .Sum(kvp => kvp.Value.probability);
+
+        int runningTotal = 0;
+
+        foreach (var kvp in GridManager.AllActiveGrids)
+        {
+            int type = kvp.Value.IntType;
+            if (type == 13)
+                continue;
+
+            int count = Mathf.FloorToInt((kvp.Value.probability / totalProbability) * totalLeft);
+            NeedCreate[type] = count;
+            runningTotal += count;
+        }
+
+        // 3. 补齐剩余格子给普通地块（类型为 1）
+        int remaining = totalOccupied - (totalFixedCount + runningTotal);
+        if (NeedCreate.ContainsKey(1))
+            NeedCreate[1] += remaining;
+        else
+            NeedCreate[1] = remaining;
     }
+
     void ReplaceOnesWithGridTypes()
     {
         int Num = 0;

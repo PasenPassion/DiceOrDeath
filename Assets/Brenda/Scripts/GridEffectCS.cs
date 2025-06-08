@@ -15,8 +15,6 @@ public class GridEffectCS : MonoBehaviour
     List<GridSO> TempGrids = new List<GridSO>();
     [Header("地块图片")]
     public List<Image> GridImageList = new List<Image>();
-    [Header("按钮的切换图片（初始为购买")]
-    public List<Image> ButtonImageList = new List<Image>();
     [Header("地块效果名")]
     public List<TextMeshProUGUI> GridEffectTextList = new List<TextMeshProUGUI>();
     [Header("地块名")]
@@ -26,10 +24,6 @@ public class GridEffectCS : MonoBehaviour
     [Header("地块激活强化金币Text")]
     public List<TextMeshProUGUI> GridMoneyCostTextList = new List<TextMeshProUGUI>();
     List<GridSO> BuyGridList = new List<GridSO>();
-    [Header("购买图片")]
-    public Sprite BuyImg;
-    [Header("强化图片")]
-    public Sprite QiangHuaImg;
     [Header("刷新金币Text")]
     public TextMeshProUGUI ShuaXinMoneyCostText;
     bool isFirst;
@@ -69,18 +63,7 @@ public class GridEffectCS : MonoBehaviour
         }
         foreach (GridSO gridso in GridManager.AllGrids.Values)
         {
-            gridso.N = 1;
-            /*if (gridso.isActivated)
-            {
-                if (gridso.gridType.Equals(GridType.TaiQi))
-                {
-                    gridso.Cost = 4;
-                }
-                else
-                {
-                    gridso.Cost = gridso.N + 4;
-                }
-            }*/
+            gridso.N = 2;
         }
     }
     public void Display()
@@ -164,7 +147,7 @@ public class GridEffectCS : MonoBehaviour
         // 第四步：UI 更新等逻辑保持不变
         for (int i = 0; i < GridImageList.Count; i++)
         {
-                Show(GridImageList[i], ButtonImageList[i],GridNameTextList[i], GridLevelTextList[i], GridMoneyCostTextList[i],CurrentScoreText[i], AfterScoreText[i], GridEffectTextList[i], TempGrids[i]);
+                Show(GridImageList[i], GridNameTextList[i], GridLevelTextList[i], GridMoneyCostTextList[i],CurrentScoreText[i], AfterScoreText[i], GridEffectTextList[i], TempGrids[i]);
         }
         ShuaXinCount++;
         spendMoneyAndUpdateText(ShuaXinMoneyCostText, ShuaXinCount + 1, true);
@@ -198,30 +181,26 @@ public class GridEffectCS : MonoBehaviour
             processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
             AudioManager.Instance.PlaySfx("upgrade");
             TempGrids[ButtonID].N++;
-                TempGrids[ButtonID].ComputeCost();
+            TempGrids[ButtonID].ComputeCost();
             TempGrids[ButtonID].level++;
             TempGrids[ButtonID].Compute(TempGrids[ButtonID].level);
         }
-        Show(GridImageList[ButtonID], ButtonImageList[ButtonID], GridNameTextList[ButtonID], GridLevelTextList[ButtonID], GridMoneyCostTextList[ButtonID], CurrentScoreText[ButtonID], AfterScoreText[ButtonID], GridEffectTextList[ButtonID], TempGrids[ButtonID]);
+        Show(GridImageList[ButtonID], GridNameTextList[ButtonID], GridLevelTextList[ButtonID], GridMoneyCostTextList[ButtonID], CurrentScoreText[ButtonID], AfterScoreText[ButtonID], GridEffectTextList[ButtonID], TempGrids[ButtonID]);
     }
-    void Show(Image gridImg, Image buttonImg,TextMeshProUGUI name,TextMeshProUGUI level, TextMeshProUGUI cost,TextMeshProUGUI currentScore, TextMeshProUGUI nextScore, TextMeshProUGUI gridDiscription,GridSO grid)
+    void Show(Image gridImg, TextMeshProUGUI name,TextMeshProUGUI level, TextMeshProUGUI cost,TextMeshProUGUI currentScore, TextMeshProUGUI nextScore, TextMeshProUGUI gridDiscription,GridSO grid)
     {
         gridImg.sprite = grid.sprite;
         name.text = grid.Name;
         level.text = "Lv."+grid.level.ToString();
-        //spendMoneyAndUpdateText(level, grid.level, false);
-        //spendMoneyAndUpdateText(cost, grid.Cost, true);
-        
+
         if (!grid.isActivated)
         {
-            //buttonImg.sprite = BuyImg;
             cost.text = languageArray[0] + "<sprite=10>"+grid.Cost;
             currentScore.text = "0";
             nextScore.text = grid.GridScore.ToString();
         }
         if (grid.isActivated)
         {
-            //buttonImg.sprite = QiangHuaImg;
             cost.text = languageArray[1] + "<sprite=10>" + grid.Cost;
             currentScore.text = grid.GridScore.ToString();
             nextScore.text = grid.nextScore.ToString();
@@ -259,26 +238,29 @@ public class GridEffectCS : MonoBehaviour
             grid.probability = Mathf.Max(0f, originalProb - reduction);
         }
     }
-
     void Check()
     {
         OtherTotal = 0f;
+
+        // 定义：ZuiYe 类型地块不参与概率计算
+        bool hasZuiYe = GridManager.AllActiveGrids.ContainsKey(GridType.ZuiYe);
 
         if (GridManager.isXinShou)
         {
             foreach (var grids in GridManager.AllActiveGrids)
             {
-                if (grids.Key != GridType.XuTai && grids.Key != GridType.QiQi)
+                if (grids.Key != GridType.XuTai && grids.Key != GridType.QiQi && grids.Key != GridType.ZuiYe)
                 {
                     OtherTotal += grids.Value.probability;
                 }
             }
+
             if (OtherTotal <= 1f)
             {
                 // 总概率没超限，对虚台和血盟概率压缩
                 List<GridSO> prevTotalProb = new List<GridSO>() {
-            GridManager.AllActiveGrids[GridType.XuTai],
-            GridManager.AllActiveGrids[GridType.QiQi]
+                GridManager.AllActiveGrids[GridType.XuTai],
+                GridManager.AllActiveGrids[GridType.QiQi]
             };
                 ComputeGaiLv(OtherTotal, prevTotalProb);
             }
@@ -286,31 +268,33 @@ public class GridEffectCS : MonoBehaviour
             {
                 float exceed = OtherTotal - 1f;
                 var previousGrids = GridManager.AllActiveGrids
-                    .Where(pair => !BuyGridList.Contains(pair.Value))
+                    .Where(pair => !BuyGridList.Contains(pair.Value) && pair.Key != GridType.ZuiYe)
                     .Select(pair => pair.Value)
                     .ToList();
 
                 ComputeGaiLv(exceed, previousGrids);
             }
         }
-
         else
         {
             foreach (var grids in GridManager.AllActiveGrids)
             {
-                if (grids.Key != GridType.XuTai)
+                if (grids.Key != GridType.XuTai && grids.Key != GridType.ZuiYe)
                 {
                     OtherTotal += grids.Value.probability;
                 }
             }
+
             if (OtherTotal <= 1f)
-            { GridManager.AllActiveGrids[GridType.XuTai].probability = 1 - OtherTotal; }
+            {
+                GridManager.AllActiveGrids[GridType.XuTai].probability = 1 - OtherTotal;
+            }
             else
             {
                 float exceed = OtherTotal - 1f;
 
                 var previousGrids = GridManager.AllActiveGrids
-                    .Where(pair => !BuyGridList.Contains(pair.Value))
+                    .Where(pair => !BuyGridList.Contains(pair.Value) && pair.Key != GridType.ZuiYe)
                     .Select(pair => pair.Value)
                     .ToList();
 

@@ -67,7 +67,14 @@ public class GridDetail : MonoBehaviour
         }
         Vector3 pos = TextRightPos.position;
         Detail.transform.position = pos;
-        showGridDetailText.text = GridManager.AllActiveGrids[gridType].EffectTemplate;
+        if (GridManager.havePowGrids.Contains(gridType))
+        {
+            showGridDetailText.text = string.Format(GridManager.AllActiveGrids[gridType].EffectTemplate,GridManager.AllActiveGrids[gridType].EffectNum);
+        }
+        if (!GridManager.havePowGrids.Contains(gridType))
+        {
+            showGridDetailText.text = GridManager.AllActiveGrids[gridType].EffectTemplate;
+        }
         gridImg.sprite = GridManager.AllActiveGrids[gridType].sprite;
         Anima();
     }
@@ -100,7 +107,14 @@ public class GridDetail : MonoBehaviour
             //if (gridType == GridType.XuTai) { HideDetail(); return; }
             Vector3 pos = TextRightPos.position;
             Detail.transform.position = pos;
-            showGridDetailText.text = GridManager.AllActiveGrids[gridType].EffectTemplate;
+            if (GridManager.havePowGrids.Contains(gridType))
+            {
+                showGridDetailText.text = string.Format(GridManager.AllActiveGrids[gridType].EffectTemplate, GridManager.AllActiveGrids[gridType].EffectNum);
+            }
+            if (!GridManager.havePowGrids.Contains(gridType))
+            {
+                showGridDetailText.text = GridManager.AllActiveGrids[gridType].EffectTemplate;
+            }
             gridImg.sprite = GridManager.AllActiveGrids[gridType].sprite;
             Anima();
         }

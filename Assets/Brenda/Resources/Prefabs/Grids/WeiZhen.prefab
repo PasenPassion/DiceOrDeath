@@ -73,7 +73,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 4d85fcd048a1a6e4f966501f5d53f765, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 79122c8f582c4d646b9b5557fe4b6f3b, type: 3}
   m_Color: {r: 0.52156866, g: 0.39215687, b: 0.39215687, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -157,7 +157,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: ff2799a27f1a6a34aafd4e2a8e2e00e9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6d218d3976376b744b8fa8a716772daa, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -278,7 +278,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 4d85fcd048a1a6e4f966501f5d53f765, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 79122c8f582c4d646b9b5557fe4b6f3b, type: 3}
   m_Color: {r: 0.52156866, g: 0.39215687, b: 0.39215687, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -362,7 +362,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 4d85fcd048a1a6e4f966501f5d53f765, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 79122c8f582c4d646b9b5557fe4b6f3b, type: 3}
   m_Color: {r: 0.52156866, g: 0.39215687, b: 0.39215687, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -446,7 +446,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 4d85fcd048a1a6e4f966501f5d53f765, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 79122c8f582c4d646b9b5557fe4b6f3b, type: 3}
   m_Color: {r: 0.52156866, g: 0.39215687, b: 0.39215687, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -530,7 +530,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 4d85fcd048a1a6e4f966501f5d53f765, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 79122c8f582c4d646b9b5557fe4b6f3b, type: 3}
   m_Color: {r: 0.52156866, g: 0.39215687, b: 0.39215687, a: 1}
   m_FlipX: 0
   m_FlipY: 0

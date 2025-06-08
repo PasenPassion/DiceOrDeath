@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 69805e599a6704a429d9460baf80129d
+guid: 79122c8f582c4d646b9b5557fe4b6f3b
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -108,70 +108,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: "\u5FAE\u4FE1\u56FE\u7247_20250414144412_0"
-      rect:
-        serializedVersion: 2
-        x: 985
-        y: 1195
-        width: 162
-        height: 77
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 766d73a1d9738a949beeb899ad07e2fc
-      internalID: 618397745
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "\u5FAE\u4FE1\u56FE\u7247_20250414144412_1"
-      rect:
-        serializedVersion: 2
-        x: 1201
-        y: 1195
-        width: 160
-        height: 77
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9f1850d3adc71e74dac49ac9f75acd1f
-      internalID: 785648441
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "\u5FAE\u4FE1\u56FE\u7247_20250414144412_2"
-      rect:
-        serializedVersion: 2
-        x: 1418
-        y: 1196
-        width: 159
-        height: 76
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 81b3acb8efc29ba4395bafb3447b7123
-      internalID: -416317891
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     physicsShape: []
     bones: []
@@ -182,10 +119,7 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable:
-      "\u5FAE\u4FE1\u56FE\u7247_20250414144412_0": 618397745
-      "\u5FAE\u4FE1\u56FE\u7247_20250414144412_1": 785648441
-      "\u5FAE\u4FE1\u56FE\u7247_20250414144412_2": -416317891
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

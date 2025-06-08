@@ -29,4 +29,4 @@ MonoBehaviour:
   nextScore: 15
   EffectNum: 2
   EffectTemplate: 
-  sprite: {fileID: 21300000, guid: 9e4e613c0ee708040a4011dc21de011e, type: 3}
+  sprite: {fileID: 21300000, guid: 6d218d3976376b744b8fa8a716772daa, type: 3}

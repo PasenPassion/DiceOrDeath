@@ -49,5 +49,6 @@ public class GridSO : ScriptableObject
         this.touchCount = touchCount;
         this.N = N;
         this.EffectTemplate = EffectTemplate;
+        this.Cost = 10;
     }
 }
