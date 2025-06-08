@@ -4,7 +4,6 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static Unity.VisualScripting.Icons;
 
 public class GridEffectCS : MonoBehaviour
 {
@@ -29,7 +28,7 @@ public class GridEffectCS : MonoBehaviour
     bool isFirst;
     int ShuaXinCount = 0;
     float OtherTotal = 0;
-    static string [] languageArray = { "购买","强化"};
+    static string[] languageArray = { "购买", "强化" };
     void Start()
     {
         processManager = ProcessManager.Instance;
@@ -41,7 +40,7 @@ public class GridEffectCS : MonoBehaviour
         init();
         Display();
     }
-    
+
     public void init()
     {
         ShuaXinCount = 0;
@@ -147,13 +146,13 @@ public class GridEffectCS : MonoBehaviour
         // 第四步：UI 更新等逻辑保持不变
         for (int i = 0; i < GridImageList.Count; i++)
         {
-                Show(GridImageList[i], GridNameTextList[i], GridLevelTextList[i], GridMoneyCostTextList[i],CurrentScoreText[i], AfterScoreText[i], GridEffectTextList[i], TempGrids[i]);
+            Show(GridImageList[i], GridNameTextList[i], GridLevelTextList[i], GridMoneyCostTextList[i], CurrentScoreText[i], AfterScoreText[i], GridEffectTextList[i], TempGrids[i]);
         }
         ShuaXinCount++;
         spendMoneyAndUpdateText(ShuaXinMoneyCostText, ShuaXinCount + 1, true);
 
     }
-    
+
     public void Buy(int ButtonID)
     {
 
@@ -187,21 +186,25 @@ public class GridEffectCS : MonoBehaviour
         }
         Show(GridImageList[ButtonID], GridNameTextList[ButtonID], GridLevelTextList[ButtonID], GridMoneyCostTextList[ButtonID], CurrentScoreText[ButtonID], AfterScoreText[ButtonID], GridEffectTextList[ButtonID], TempGrids[ButtonID]);
     }
-    void Show(Image gridImg, TextMeshProUGUI name,TextMeshProUGUI level, TextMeshProUGUI cost,TextMeshProUGUI currentScore, TextMeshProUGUI nextScore, TextMeshProUGUI gridDiscription,GridSO grid)
+    void Show(Image gridImg, TextMeshProUGUI name, TextMeshProUGUI level, TextMeshProUGUI cost, TextMeshProUGUI currentScore, TextMeshProUGUI nextScore, TextMeshProUGUI gridDiscription, GridSO grid)
     {
         gridImg.sprite = grid.sprite;
         name.text = grid.Name;
-        level.text = "Lv."+grid.level.ToString();
+        level.text = "Lv." + grid.level.ToString();
 
         if (!grid.isActivated)
         {
-            cost.text = languageArray[0] + "<sprite=10>"+grid.Cost;
+            cost.text = languageArray[0] + " <sprite=10>" + grid.Cost;
             currentScore.text = "0";
             nextScore.text = grid.GridScore.ToString();
         }
         if (grid.isActivated)
         {
-            cost.text = languageArray[1] + "<sprite=10>" + grid.Cost;
+            if (languageArray[1] == "Upgrade")
+                cost.fontSize = 8;
+            else
+                cost.fontSize = 10;
+            cost.text = languageArray[1] + " <sprite=10>" + grid.Cost;
             currentScore.text = grid.GridScore.ToString();
             nextScore.text = grid.nextScore.ToString();
         }

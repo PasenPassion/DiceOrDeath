@@ -580,10 +580,6 @@ MonoBehaviour:
   - {fileID: 238488995313693054}
   - {fileID: 8758566762996783524}
   - {fileID: 2897363485230869415}
-  ButtonImageList:
-  - {fileID: 6406688086952786644}
-  - {fileID: 0}
-  - {fileID: 0}
   GridEffectTextList:
   - {fileID: 3005237590088717537}
   - {fileID: 6014374512028023867}
@@ -600,8 +596,6 @@ MonoBehaviour:
   - {fileID: 4273739885889261097}
   - {fileID: 4723354218158450419}
   - {fileID: 1168005769355171056}
-  BuyImg: {fileID: 618397745, guid: 69805e599a6704a429d9460baf80129d, type: 3}
-  QiangHuaImg: {fileID: -1399381707, guid: 1f607359977153b458f2105423357cc8, type: 3}
   ShuaXinMoneyCostText: {fileID: 5832599645808209906}
 --- !u!1001 &2023021685721596955
 PrefabInstance:
@@ -625,7 +619,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
       propertyPath: m_text
-      value: Buy<sprite=10>10
+      value: Buy <sprite=10>10
       objectReference: {fileID: 0}
     - target: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
       propertyPath: m_fontAsset
@@ -635,6 +629,10 @@ PrefabInstance:
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: 995438641575886168, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3165405518473061757, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -833,17 +831,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &6406688086952786644 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4970310839032954575, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
-  m_PrefabInstance: {fileID: 2023021685721596955}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!224 &6826878536346874817 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4804995946425923546, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
@@ -866,6 +853,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_text
+      value: Buy <sprite=10>10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
@@ -873,6 +864,10 @@ PrefabInstance:
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: 995438641575886168, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3165405518473061757, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1085,6 +1080,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_text
+      value: Buy <sprite=10>10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
@@ -1092,6 +1091,10 @@ PrefabInstance:
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: 995438641575886168, guid: c725ba34ce3fcee40af689f4dac46fb2, type: 2}
+    - target: {fileID: 2836256529261267506, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3165405518473061757, guid: 6621f0773980736499dc7b34cdd50840, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

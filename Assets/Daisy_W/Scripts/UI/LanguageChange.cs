@@ -125,8 +125,7 @@ public class LanguageChange : MonoBehaviour
         {
             mainSettingButtonRoot.GetChild(i).GetComponentInChildren<TextMeshProUGUI>().text = mainSceneLanguageDic["MainSetting"][i];
             //设置字体大小
-            string buttonName = mainSceneLanguageDic["MainSetting"][i];
-            if (buttonName == "Language/English")
+            if (i == 1)//Language
             {
                 mainSettingButtonRoot.GetChild(i).GetComponentInChildren<TextMeshProUGUI>().fontSize = 20;
             }

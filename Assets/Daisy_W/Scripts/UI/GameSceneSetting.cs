@@ -98,7 +98,7 @@ public class GameSceneSetting : MonoBehaviour
             string buttonName = LanguageChange.mainSceneLanguageDic["GameSetting"][i];
             if (buttonName == "Return to Main Menu")
             {
-                gameSettingButtonRoot.GetChild(i).GetComponentInChildren<TextMeshProUGUI>().fontSize = 20;
+                gameSettingButtonRoot.GetChild(i).GetComponentInChildren<TextMeshProUGUI>().fontSize = 16;
             }
             else
             {

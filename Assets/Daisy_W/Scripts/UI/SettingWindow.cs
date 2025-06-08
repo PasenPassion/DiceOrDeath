@@ -60,12 +60,6 @@ public class SettingWindow : MonoBehaviour
         AudioManager.Instance.PlaySfx("click");
         var anim = GetComponent<Animator>();
         anim.Play("returnToMenu");
-        var seq = DOTween.Sequence();
-        seq.SetDelay(1f);
-        seq.OnComplete(() =>
-        {
-            gameObject.SetActive(false);
-        });
     }
     public void ChangeLanguage()
     {
@@ -88,5 +82,9 @@ public class SettingWindow : MonoBehaviour
         newFill = Mathf.Clamp01(newFill);
         SfxSlider.fillAmount = newFill;
         AudioManager.Instance.SFXVolume(newFill);
+    }
+    public void CloseSetting()
+    {
+        gameObject.SetActive(false);
     }
 }
