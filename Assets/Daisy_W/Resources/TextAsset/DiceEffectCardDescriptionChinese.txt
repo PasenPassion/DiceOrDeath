@@ -11,3 +11,8 @@ PointAdd2|效果：改变材质：该面计分时点数底数+2
 GridAdd40|效果：改变材质：得分时该面接触的地块底分+30
 CoinAdd2|效果：附加印章：该面得分时金币+1（上限为5）
 NextMultiply3|效果：附加印章：着地时使下一面得分×2
+GradeAdd|效果：改变材质：得分时该面接触的地块等级+5
+TouchEndMultiply|效果：改变材质：该面恰好与终点接触时 总分*1.5
+GridScoreAddPermanently|效果：附加印章：接触时使地块底分永久+2
+GradeAddPermanently|效果：附加印章：得分时有1/5概率使地块等级永久+1
+Bounce|效果：附加印章：得分时有1/2概率使骰子原地弹跳，可多次累加

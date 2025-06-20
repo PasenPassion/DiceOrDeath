@@ -27,7 +27,12 @@ public enum DiceEffect
     PointAdd2,
     GridAdd40,
     CoinAdd2,
-    NextMultiply3
+    NextMultiply3,
+    GradeAdd,
+    TouchEndMultiply,
+    GridScoreAddPermanently,
+    GradeAddPermanently,
+    Bounce
 }
 #region 不同类型的骰子效果
 public enum ChangePointType
@@ -76,7 +81,7 @@ public class DiceConstructionSystem : MonoBehaviour
     int firstUpgradeIndex = 10;
     List<int> changePointIndexList = new List<int>() { 2, 3, 4, 5 };
     List<int> coexistIndexList = new List<int>() { 6, 7, 8, 9 };
-    List<int> upgradeIndexList = new List<int>() { 10, 11, 12, 13, 14 };
+    List<int> upgradeIndexList = new List<int>() { 10, 11, 12, 13, 14,15,16,17,18,19 };
 
     List<DiceEffectCard> randomEffectTypeList = new();
     int updateTimes = 1;

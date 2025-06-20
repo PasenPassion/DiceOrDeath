@@ -5,3 +5,8 @@ PointAdd2|Material: +2 Dice Value when scoring
 GridAdd40|Material: +30 Base Value to contacted tile
 CoinAdd2|Sigil: Grants +1 coin on score (Max 5 stacks)
 NextMultiply3|Sigil: Next face scores×2 upon landing
+GradeAdd|材质：得分时该面接触的地块等级+5
+TouchEndMultiply|材质：该面恰好与终点接触时 总分*1.5
+GridScoreAddPermanently|印章：接触时使地块底分永久+2
+GradeAddPermanently|印章：得分时有1/5概率使地块等级永久+1
+Bounce|印章：得分时有1/2概率使骰子原地弹跳，可多次累加

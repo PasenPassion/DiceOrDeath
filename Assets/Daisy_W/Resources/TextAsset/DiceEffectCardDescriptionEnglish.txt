@@ -11,3 +11,8 @@ PointAdd2|Effect: Change material: +2 base value when scoring
 GridAdd40|Effect: Change material: +30 base value to contacted tile
 CoinAdd2|Effect: Attach sigil: +1 coin on score (Max 5)
 NextMultiply3|Effect: Attach sigil: Next face scores×2 upon landing
+GradeAdd|效果：改变材质：得分时该面接触的地块等级+5
+TouchEndMultiply|效果：改变材质：该面恰好与终点接触时 总分*1.5
+GridScoreAddPermanently|效果：附加印章：接触时使地块底分永久+2
+GradeAddPermanently|效果：附加印章：得分时有1/5概率使地块等级永久+1
+Bounce|效果：附加印章：得分时有1/2概率使骰子原地弹跳，可多次累加

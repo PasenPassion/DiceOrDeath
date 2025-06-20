@@ -43,7 +43,6 @@ public enum ConstructionType
     Dice,
     GridEffect,//格子效果
     GridProbability//格子概率
-
 }
 [Tooltip("所有debuff效果，方便字典读取")]
 public enum Debuff

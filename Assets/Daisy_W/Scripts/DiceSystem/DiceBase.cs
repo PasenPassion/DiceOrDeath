@@ -22,14 +22,19 @@ public enum Seal
 {
     NoSeal,
     CoinAdd2,
-    NextMultiply3
+    NextMultiply3,
+    GridScoreAddPermanently,
+    GradeAddPermanently,
+    Bounce
 }
 public enum DiceMaterial
 {
     NoMaterial,
     ScoreMultiply2,
     PointAdd2,
-    GridAdd40
+    GridAdd40,
+    GradeAdd,
+    TouchEndMultiply
 }
 public class DiceBase : MonoBehaviour
 {

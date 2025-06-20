@@ -119,6 +119,20 @@ public class DiceManager : MonoBehaviour
     //初始翻滚时间和末尾翻滚时间，实现一个渐渐慢下来的翻滚效果
     [SerializeField] float initialRollTime = 0.02f;
     [SerializeField] Ease rollEase;
+
+    [Tooltip("自动移动")]
+    public bool isAutoMove = false;
+    public int autoMoveSteps = 0;
+    [Tooltip("shendian地块分数最后乘以的倍数")]
+    float ShenDianScoreMultiply = 1;
+    bool isWeiZhen = false;
+    [Tooltip("weizhen地块分数最后乘以的倍数")]
+    float WeiZhenScoreMultiply = 1;
+
+    [Tooltip("是否原地弹跳")]
+    public bool isBounce = false;
+    int maxBounceCount = 5;
+    int currentBounceCount = 0;
     #endregion
     public InputType CurrentInputType { get; set; }//当前操作
     void Awake()
@@ -359,80 +373,91 @@ public class DiceManager : MonoBehaviour
 
     void CheckInput()
     {
-        if (Input.GetKeyDown(KeyCode.A) && !isRolling)
+        //弹跳、自动移动和翻滚期间禁用移动和翻滚
+        if (!isBounce && !isAutoMove && !isRolling)
         {
-            if (isPrepared && preDir == Vector2.left && !isMoving)
+            if (Input.GetKeyDown(KeyCode.A))
             {
-                isPrepared = false;
-                preDir = Vector2.zero;
-                CurrentInputType = InputType.LeftMove;
-
-                if (isTuto && currentPos.x == 0 && currentPos.y == 0)
+                if (isPrepared && preDir == Vector2.left && !isMoving)
                 {
-                    processManager.ShowDialog(6, 1);
+                    isPrepared = false;
+                    preDir = Vector2.zero;
+
+                    if (isTuto && currentPos.x == 0 && currentPos.y == 0)
+                    {
+                        processManager.ShowDialog(6, 1);
+                    }
+                    CurrentInputType = InputType.LeftMove;
+                    return;
+                }
+                else if (canPrepare)
+                {
+                    //同方向不重复执行
+                    if (isPrepared && preDir == Vector2.left)
+                        return;
+                    if (preDir == Vector2.right)
+                        gridMapGenerator.GridDown(lastPreparedPos);
+                    isPrepared = true;
+                    preDir = Vector2.left;
+
+                    if (isTuto && currentPos.x == 0 && currentPos.y == 0)
+                    {
+                        processManager.ShowDialog(5, 1);
+                    }
+                    CurrentInputType = InputType.LeftPrepare;
+                    return;
                 }
             }
-            else if (canPrepare)
+            else if (Input.GetKeyDown(KeyCode.D))
             {
-                //同方向不重复执行
-                if (isPrepared && preDir == Vector2.left)
-                    return;
-                if (preDir == Vector2.right)
-                    gridMapGenerator.GridDown(lastPreparedPos);
-                isPrepared = true;
-                preDir = Vector2.left;
-                CurrentInputType = InputType.LeftPrepare;
-
-                if (isTuto && currentPos.x == 0 && currentPos.y == 0)
+                if (isPrepared && preDir == Vector2.right && !isMoving)
                 {
-                    processManager.ShowDialog(5, 1);
+                    isPrepared = false;
+                    preDir = Vector2.zero;
+
+                    if (isTuto && currentPos.x == 1 && currentPos.y == 0)
+                    {
+                        processManager.ShowDialog(7, 7);
+                    }
+                    CurrentInputType = InputType.RightMove;
+                    return;
                 }
+                else if (canPrepare)
+                {
+                    //新手教程第一步不能往右
+                    if (isTuto && currentPos.x == 0 && currentPos.y == 0)
+                        return;
+                    //同方向不重复执行
+                    if (isPrepared && preDir == Vector2.right)
+                        return;
+                    if (preDir == Vector2.left)
+                        gridMapGenerator.GridDown(lastPreparedPos);
+                    isPrepared = true;
+                    preDir = Vector2.right;
+                    CurrentInputType = InputType.RightPrepare;
+                    return;
+                }
+            }
+            else if (Input.GetKeyDown(KeyCode.W) && !isMoving)
+            {
+                CurrentInputType = InputType.RollDice;
+                return;
             }
         }
-        else if (Input.GetKeyDown(KeyCode.D) && !isRolling)
-        {
-            if (isPrepared && preDir == Vector2.right && !isMoving)
-            {
-                isPrepared = false;
-                preDir = Vector2.zero;
-                CurrentInputType = InputType.RightMove;
 
-                if (isTuto && currentPos.x == 1 && currentPos.y == 0)
-                {
-                    processManager.ShowDialog(7, 7);
-                }
-            }
-            else if (canPrepare)
-            {
-                //新手教程第一步不能往右
-                if (isTuto && currentPos.x == 0 && currentPos.y == 0)
-                    return;
-                //同方向不重复执行
-                if (isPrepared && preDir == Vector2.right)
-                    return;
-                if (preDir == Vector2.left)
-                    gridMapGenerator.GridDown(lastPreparedPos);
-                isPrepared = true;
-                preDir = Vector2.right;
-                CurrentInputType = InputType.RightPrepare;
-            }
-        }
-        else if (Input.GetKey(KeyCode.S))
+        if (Input.GetKey(KeyCode.S))
         {
             CurrentInputType = InputType.DisplayDiceBack;
+            return;
         }
         else if (Input.GetKeyUp(KeyCode.S))
         {
             CurrentInputType = InputType.DontDisplayDiceBack;
+            return;
         }
-        else if (Input.GetKeyDown(KeyCode.W) && !isMoving)
-        {
-            CurrentInputType = InputType.RollDice;
-        }
-        else
-        {
-            CurrentInputType = InputType.None;
-        }
+
+        CurrentInputType = InputType.None;
+
     }
     void Update()
     {
@@ -442,16 +467,18 @@ public class DiceManager : MonoBehaviour
             CheckInput();
         }
         //处理输入
-        if (CurrentInputType != InputType.None && !isRolling)
+        if (CurrentInputType != InputType.None)
         {
             //DisplayDiceBackOrNot(false);
             switch (CurrentInputType)
             {
                 case InputType.LeftPrepare:
                     PrepareMove(Vector3.back);
+                    CurrentInputType = InputType.None;
                     break;
                 case InputType.RightPrepare:
                     PrepareMove(Vector3.right);
+                    CurrentInputType = InputType.None;
                     break;
                 case InputType.LeftMove:
                     Move(Vector3.back);
@@ -479,9 +506,57 @@ public class DiceManager : MonoBehaviour
             }
 
         }
+        if (isAutoMove)
+        {
+            AutoMove();
+        }
     }
 
     #region 移动相关函数
+
+    void AutoMove()
+    {
+        //两种结束方式，剩余自动移动步数为0或移动到终点
+        if (/*!isPrepared && */!isMoving && !isBounce && autoMoveSteps > 0 && RemainingMoveSteps > 0)
+        {
+            Debug.Log("AutoMove");
+            List<Vector3> moveableDirections = GetCurrentMoveableDirections();
+            Vector3 direction = Vector3.zero;
+            int ran = Random.Range(0, moveableDirections.Count);
+            direction = moveableDirections[ran];
+            //isPrepared = true;
+            PrepareMove(direction);
+            //var seq = DOTween.Sequence();
+            //seq.AppendInterval(0.5f);
+            //seq.AppendCallback(() =>
+            //{
+            //    Move(direction);
+            //});
+
+            //if (isPrepared)
+            Move(direction);
+            //else
+            //    isAutoMove = false;//剩余步数不足
+            autoMoveSteps--;
+        }
+    }
+    //获取当前右边和下边可走的方向
+    List<Vector3> GetCurrentMoveableDirections()
+    {
+        List<Vector3> directions = new List<Vector3>();
+        directions.Add(Vector3.right);
+        directions.Add(Vector3.back);
+        foreach (var direction in directions)
+        {
+            Vector2Int targetPos = new Vector2Int(currentPos.x - (int)direction.z, currentPos.y + (int)direction.x);
+            if (!gridMapGenerator.HasTileAtPosition(targetPos))
+            {
+                directions.Remove(direction);
+            }
+        }
+        return directions;
+    }
+
     void PrepareMove(Vector3 direction)
     {
         Vector2Int targetPos = new Vector2Int(currentPos.x - (int)direction.z, currentPos.y + (int)direction.x);
@@ -501,12 +576,11 @@ public class DiceManager : MonoBehaviour
         lastPreparedPos = targetPos;
 
 
-        calculateScore(direction);
+        CalculateScore(direction);
     }
-    void calculateScore(Vector3 direction)
+    //通过移动方向获取目标点的预估分数
+    void CalculateScore(Vector3 direction)
     {
-        //计算预估分数
-
         Vector2Int targetPos = new Vector2Int(currentPos.x - (int)direction.z, currentPos.y + (int)direction.x);
 
         DiceBase dice = null;
@@ -514,10 +588,26 @@ public class DiceManager : MonoBehaviour
             dice = diceSides[DiceSide.Right].GetComponent<DiceBase>();
         else if (direction == Vector3.back)
             dice = diceSides[DiceSide.Front].GetComponent<DiceBase>();
-
+        CalculateScore(dice, targetPos);
+    }
+    //计算预估分数
+    void CalculateScore(DiceBase dice, Vector2Int targetPos)
+    {
         scoreVec = effectCalculation.CalculateFinalEffect(dice, targetPos);
+        //特殊地块
+        if (isAutoMove)
+        {
+            ShenDianScoreMultiply = GridManager.AllGrids[GridType.ShenDian].EffectNum;
+            scoreVec.z *= ShenDianScoreMultiply;
+        }
+        if (isWeiZhen)
+        {
+            isWeiZhen = false;
+            WeiZhenScoreMultiply = GridManager.AllGrids[GridType.WeiZhen].EffectNum;
+            scoreVec.z *= WeiZhenScoreMultiply;
+        }
         UIManager.updatePreScore(scoreVec);
-        if (scoreVec.z > 1000f)
+        if (scoreVec.z > processManager.levelTargetScore * 0.5f)
         {
             AudioManager.Instance.PlaySfx("score_explode");
         }
@@ -532,6 +622,14 @@ public class DiceManager : MonoBehaviour
 
         //动画
         MoveAnimation(direction);
+        Vector2Int targetPos = new Vector2Int(currentPos.x - (int)direction.z, currentPos.y + (int)direction.x);
+        if (gridMapGenerator.grids[targetPos] == GridType.WeiZhen)
+        {
+            isWeiZhen = true;
+            //todo:调用地块变换函数
+            //var type=gridMapGenerator.ChangeGrid(targetPos, GridType.WeiZhen);
+            CalculateScore(direction);
+        }
         //if (!isMoving)
         //{
         //    MoveAnimation(direction);
@@ -598,81 +696,6 @@ public class DiceManager : MonoBehaviour
             canPrepare = true;
         });
     }
-    void OnMoveComplete(Vector3 direction)
-    {
-        isMoving = false;
-        //拾取金币
-        gridMapGenerator.CheckAndCollectCoin(currentPos);
-        //更新影响下一次预选的效果
-        UpdatePreEffect();
-        //分数更新
-        float result = scoreVec.z;
-        processManager.currentScore += result;
-        AudioManager.Instance.PlaySfx("get_score");
-        UIManager.addScoreOrCoins(result, true);
-
-        //关卡结算
-        if (RemainingMoveSteps == 0)
-        {
-            //隐藏地块详情
-            gridDetail.HideDetail();
-            processManager.changeState(ProcessState.LevelCompletion, ProcessState.None);
-        }
-        else if (2 < RemainingMoveSteps && RemainingMoveSteps < 10)
-        {
-            image.transform.gameObject.SetActive(true);
-            if (processManager.currentScore < processManager.levelTargetScore * 0.9f)
-            {
-                image.GetComponent<Image>().material.SetColor("_Color", red);
-            }
-            else
-            {
-                image.GetComponent<Image>().material.SetColor("_Color", gold);
-            }
-            OriginIntensity += 0.125f;
-            image.GetComponent<Image>().material.SetFloat("_GlowIntensity", OriginIntensity);
-        }
-        //更新UI
-        UpdateRightDice();
-        gridDetail.ChangeFrame(currentPos + new Vector2Int(1, 0), currentPos + new Vector2Int(0, 1));
-        gridDetail.ResetUIBgScale();
-        //处理待处理的移动方向
-        //if (pendingMoveDirection != Vector3.zero)
-        //{
-        //    MoveAnimation(pendingMoveDirection);
-        //    pendingMoveDirection = Vector3.zero;
-        //}
-        //if (pendingMoveDirections.Count > 0)
-        //{
-        //    MoveAnimation(pendingMoveDirections[0]);
-        //    pendingMoveDirections.RemoveAt(0);
-        //}
-    }
-    void UpdatePreEffect()
-    {
-        //以日期是否更新为标志判断是否需要更新
-        if (!updatedDate)
-        {
-            RemainingMoveSteps--;
-            updateDate();
-            //移动后需要添加的效果
-            effectCalculation.EffectAfterMoveComplete(diceSides[DiceSide.Bottom].GetComponent<DiceBase>(), currentPos);
-            //更新地块接触次数
-            GridType gridType = gridMapGenerator.grids[currentPos];
-            var grid = GridManager.AllActiveGrids[gridType];
-            grid.touchCount++;
-        }
-    }
-    void updateDate()
-    {
-        //更新星期
-        currentTotalMoveSteps++;
-        if (currentTotalMoveSteps % 3 == 0)
-        {
-            processManager.ChangeDate();
-        }
-        updatedDate = true;
-    }
     void RollRight()
     {
         currentRightMoveSteps++;
@@ -715,6 +738,114 @@ public class DiceManager : MonoBehaviour
         currentPos.x++;
         SetLayer();
     }
+    void OnMoveComplete(Vector3 direction)
+    {
+        isMoving = false;
+
+        //拾取金币
+        gridMapGenerator.CheckAndCollectCoin(currentPos);
+        //更新影响下一次预选的效果
+        UpdatePreEffect();
+        //分数更新
+        UpdateCurrentScore();
+        //触发特殊效果（如弹跳）
+        var dice = diceSides[DiceSide.Bottom].GetComponent<DiceBase>();
+        if (dice.Seal == Seal.Bounce)
+        {
+            //触发首次弹跳
+            if (Random.Range(0, 2) == 0 && currentBounceCount < maxBounceCount)
+            {
+                isBounce = true;
+                Bounce();
+                currentBounceCount++;
+            }
+        }
+
+        if (autoMoveSteps == 0)
+            isAutoMove = false;
+        //关卡结算
+        if (RemainingMoveSteps == 0)
+        {
+            if (!isBounce)
+                LevelSettle();
+        }
+        else if (2 < RemainingMoveSteps && RemainingMoveSteps < 10)
+        {
+            image.transform.gameObject.SetActive(true);
+            if (processManager.currentScore < processManager.levelTargetScore * 0.9f)
+            {
+                image.GetComponent<Image>().material.SetColor("_Color", red);
+            }
+            else
+            {
+                image.GetComponent<Image>().material.SetColor("_Color", gold);
+            }
+            OriginIntensity += 0.125f;
+            image.GetComponent<Image>().material.SetFloat("_GlowIntensity", OriginIntensity);
+        }
+        //更新UI
+        UpdateRightDice();
+        gridDetail.ChangeFrame(currentPos + new Vector2Int(1, 0), currentPos + new Vector2Int(0, 1));
+        gridDetail.ResetUIBgScale();
+
+
+        //处理待处理的移动方向
+        //if (pendingMoveDirection != Vector3.zero)
+        //{
+        //    MoveAnimation(pendingMoveDirection);
+        //    pendingMoveDirection = Vector3.zero;
+        //}
+        //if (pendingMoveDirections.Count > 0)
+        //{
+        //    MoveAnimation(pendingMoveDirections[0]);
+        //    pendingMoveDirections.RemoveAt(0);
+        //}
+    }
+    void UpdatePreEffect()
+    {
+        //以日期是否更新为标志判断是否需要更新
+        if (!updatedDate)
+        {
+            RemainingMoveSteps--;
+            updateDate();
+            AfterTouchUpdate();
+        }
+    }
+    void AfterTouchUpdate()
+    {
+        //移动后需要添加的效果
+        effectCalculation.EffectAfterMoveComplete(diceSides[DiceSide.Bottom].GetComponent<DiceBase>(), currentPos);
+        //更新地块接触次数
+        GridType gridType = gridMapGenerator.grids[currentPos];
+        var grid = GridManager.AllActiveGrids[gridType];
+        grid.touchCount++;
+    }
+    void updateDate()
+    {
+        //更新星期
+        currentTotalMoveSteps++;
+        if (currentTotalMoveSteps % 3 == 0)
+        {
+            processManager.ChangeDate();
+        }
+        updatedDate = true;
+    }
+    //更新当前分数
+    void UpdateCurrentScore()
+    {
+        float result = scoreVec.z;
+        processManager.currentScore += result;
+        AudioManager.Instance.PlaySfx("get_score");
+        UIManager.addScoreOrCoins(result, true);
+    }
+    void LevelSettle()
+    {
+        isAutoMove = false;
+        //隐藏地块详情
+        gridDetail.HideDetail();
+        processManager.changeState(ProcessState.LevelCompletion, ProcessState.None);
+    }
+
     #endregion
 
     void ApplyRandomRotation()
@@ -752,9 +883,9 @@ public class DiceManager : MonoBehaviour
             if (isPrepared)
             {
                 if (preDir == Vector2.left)
-                    calculateScore(Vector3.back);
+                    CalculateScore(Vector3.back);
                 else if (preDir == Vector2.right)
-                    calculateScore(Vector3.right);
+                    CalculateScore(Vector3.right);
             }
         });
     }
@@ -800,5 +931,37 @@ public class DiceManager : MonoBehaviour
             new DiceSideData() { index = 4, points = new List<int>() { 3 }, addMode = PointAddMode.None, material = DiceMaterial.NoMaterial, seal = Seal.NoSeal },
             new DiceSideData() { index = 5, points = new List<int>() { 1 }, addMode = PointAddMode.None, material = DiceMaterial.NoMaterial, seal = Seal.NoSeal },
         };
+    }
+    void Bounce()
+    {
+        var seq = DOTween.Sequence();
+
+        seq.Append(DiceRoot.DOMoveY(1f, 0.5f).SetRelative());
+        seq.Append(DiceRoot.DOMoveY(-1f, 0.5f).SetRelative());
+        seq.OnComplete(() =>
+        {
+            //算分加分
+            var dice = diceSides[DiceSide.Bottom].GetComponent<DiceBase>();
+            //todo:如果碰到的是触发随机滚动的地块，那期间得分需要*3吗？
+            CalculateScore(dice, currentPos);
+            AfterTouchUpdate();
+            UpdateCurrentScore();
+            if (Random.Range(0, 2) == 0 && currentBounceCount < maxBounceCount)
+            {
+                //奖池还在累加
+                Bounce();
+                currentBounceCount++;
+            }
+            else
+            {
+                //结束弹跳
+                isBounce = false;
+                currentBounceCount = 0;
+                if (RemainingMoveSteps == 0)
+                {
+                    LevelSettle();
+                }
+            }
+        });
     }
 }

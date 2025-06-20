@@ -526,6 +526,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: d5c6750e1a6b4ff4bb96800af87f016d, type: 3}
   - {fileID: 21300000, guid: 235f0b981bbdea646b7d736fc9433c5a, type: 3}
   - {fileID: 21300000, guid: 95cbeb2c3b3223f44a3fae294ae0db2d, type: 3}
+  - {fileID: 21300000, guid: d976b2a6a38d2094389f94324a4153ca, type: 3}
+  - {fileID: 21300000, guid: 48d2cf13106b2b14d8921ba151ce9f38, type: 3}
   pointSprites:
   - {fileID: 21300000, guid: 5e746deb360d17241977dec4e98deb98, type: 3}
   - {fileID: 21300000, guid: 307635641232b1e42aecda4d355f5dd5, type: 3}
@@ -534,6 +536,9 @@ MonoBehaviour:
   sealSprites:
   - {fileID: 21300000, guid: 6c600c7a343391c4d8ec246b03582f98, type: 3}
   - {fileID: 21300000, guid: bc6b007e346c484459c209a4877430e7, type: 3}
+  - {fileID: 21300000, guid: 001f30d5c557f9845b7d39c3e828b8dc, type: 3}
+  - {fileID: 21300000, guid: 700a8b9309f8bf2498e0d5aa46f42c84, type: 3}
+  - {fileID: 21300000, guid: 04eb41edf6a52724698ade442b784e85, type: 3}
   coexistLeftSprites:
   - {fileID: 21300000, guid: a07059ec3bd80834188c746224f6fd13, type: 3}
   - {fileID: 21300000, guid: ff874adac7f97fe4d8e7da2e57d76f5a, type: 3}
@@ -550,6 +555,8 @@ MonoBehaviour:
   - {fileID: 1870579163, guid: 564f4d72f44f39c4b808e7334ba80210, type: 3}
   - {fileID: 1870579163, guid: 564f4d72f44f39c4b808e7334ba80210, type: 3}
   gridSize: 1.2
+  isAutoMove: 0
+  autoMoveSteps: 0
   canPrepare: 1
   preDir: {x: 0, y: 0}
   currentRightMoveSteps: 0
@@ -2138,6 +2145,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 293196746}
     m_Modifications:
+    - target: {fileID: 1581875268141345179, guid: 9487795c6ddbd544db07bd621001e3d8, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1581875268141345179, guid: 9487795c6ddbd544db07bd621001e3d8, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2754328558348465816, guid: 9487795c6ddbd544db07bd621001e3d8, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2216,6 +2231,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2754328558348465816, guid: 9487795c6ddbd544db07bd621001e3d8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3016945502417163166, guid: 9487795c6ddbd544db07bd621001e3d8, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3016945502417163166, guid: 9487795c6ddbd544db07bd621001e3d8, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6107302664425859213, guid: 9487795c6ddbd544db07bd621001e3d8, type: 3}
