@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Daisy_W/Scenes/Title.unity
+    guid: 6833cd77227dc2f42984d80612a433e1
+  - enabled: 1
     path: Assets/Daisy_W/Scenes/main.unity
     guid: 1511218a541d6bb45aa3b1dfb5f79ee5
   - enabled: 1

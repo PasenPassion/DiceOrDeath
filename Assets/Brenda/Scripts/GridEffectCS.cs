@@ -63,6 +63,7 @@ public class GridEffectCS : MonoBehaviour
         foreach (GridSO gridso in GridManager.AllGrids.Values)
         {
             gridso.N = 2;
+            gridso.ComputeCost();
         }
     }
     public void Display()
@@ -165,10 +166,8 @@ public class GridEffectCS : MonoBehaviour
             processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
             AudioManager.Instance.PlaySfx("inspire");
             OtherTotal += 0.15f;
-
             BuyGridList.Add(TempGrids[ButtonID]);
             GridManager.AllActiveGrids.Add(TempGrids[ButtonID].gridType, TempGrids[ButtonID]);
-            TempGrids[ButtonID].ComputeCost();
             TempGrids[ButtonID].isActivated = true;
         }
         else if (TempGrids[ButtonID].isActivated)
@@ -180,10 +179,10 @@ public class GridEffectCS : MonoBehaviour
             processManager.ChangeCoinsNumber(-TempGrids[ButtonID].Cost);
             AudioManager.Instance.PlaySfx("upgrade");
             TempGrids[ButtonID].N++;
-            TempGrids[ButtonID].ComputeCost();
             TempGrids[ButtonID].level++;
             TempGrids[ButtonID].Compute(TempGrids[ButtonID].level);
         }
+        TempGrids[ButtonID].ComputeCost();
         Show(GridImageList[ButtonID], GridNameTextList[ButtonID], GridLevelTextList[ButtonID], GridMoneyCostTextList[ButtonID], CurrentScoreText[ButtonID], AfterScoreText[ButtonID], GridEffectTextList[ButtonID], TempGrids[ButtonID]);
     }
     void Show(Image gridImg, TextMeshProUGUI name, TextMeshProUGUI level, TextMeshProUGUI cost, TextMeshProUGUI currentScore, TextMeshProUGUI nextScore, TextMeshProUGUI gridDiscription, GridSO grid)

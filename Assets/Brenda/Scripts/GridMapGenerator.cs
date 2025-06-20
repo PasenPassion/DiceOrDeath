@@ -263,5 +263,36 @@ public class GridMapGenerator : MonoBehaviour
         gridDetail.Init();
         //processManager.changeState(gridMap.nextState, ProcessState.None);
     }
+    public GridType ReplaceTileWithRandomOtherType(Vector2Int pos)
+    {
+        if (!grids.ContainsKey(pos))
+        {
+            Debug.LogWarning($"位置 {pos} 不存在于 grids 字典中");
+            return GridType.XuTai; // 或其他默认类型
+        }
 
+        GridType currentType = grids[pos];
+
+        // 获取所有不同于当前类型的其他类型（去重后）
+        HashSet<GridType> availableTypes = new HashSet<GridType>();
+
+        foreach (var type in grids.Values)
+        {
+            if (type != currentType)
+            {
+                availableTypes.Add(type);
+            }
+        }
+
+        GridType[] typeArray = new GridType[availableTypes.Count];
+        availableTypes.CopyTo(typeArray);
+        GridType newType = typeArray[Random.Range(0, typeArray.Length)];
+
+        // 替换
+        grids[pos] = newType;
+
+        Debug.Log($"替换坐标 {pos} 地块类型：{currentType} → {newType}");
+
+        return newType;
+    }
 }

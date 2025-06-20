@@ -24,7 +24,7 @@ MonoBehaviour:
   a: 5
   b: 5
   c: 0
-  d: 0
+  d: 1.35
   GridScore: 10
   nextScore: 15
   EffectNum: 0

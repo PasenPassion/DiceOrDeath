@@ -31,13 +31,27 @@ public class GridSO : ScriptableObject
     }
     public void ComputeCost()
     {
-        if (this.gridType.Equals(GridType.TaiQi))
+        if (!this.isActivated)
         {
-            this.Cost = 4;
+            if (this.gridType.Equals(GridType.XuTai))
+            {
+                this.Cost = 0;
+            }
+            else
+            {
+                this.Cost = 10;
+            }
         }
-        else 
+        else
         {
-            this.Cost = this.N+4;
+            if (this.gridType.Equals(GridType.TaiQi))
+            {
+                this.Cost = 4;
+            }
+            else
+            {
+                this.Cost = this.N + 4;
+            }
         }
     }
     public void ResetValue(string Name,bool isActivated, int level, float probability, int touchCount, int N, string EffectTemplate)
