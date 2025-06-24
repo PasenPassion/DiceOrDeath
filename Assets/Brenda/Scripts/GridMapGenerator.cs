@@ -30,7 +30,7 @@ public class GridMapGenerator : MonoBehaviour
     [SerializeField] private float upHeight = 0.4f;
     [SerializeField] private float duration = 1;
     public static Dictionary<int, GameObject> IntToObj = new Dictionary<int, GameObject>();
-
+    public int typeCount;
     int CoinNumber = 5;
     List<Vector2Int> selectedPositions = new List<Vector2Int>();
     public GameObject CoinPrefab;
@@ -254,6 +254,7 @@ public class GridMapGenerator : MonoBehaviour
     }
     void OnGenerateComplete()
     {
+        Debug.Log("typecount: "+typeCount);
         StartCoroutine(DelayedInit());
     }
 
@@ -290,7 +291,11 @@ public class GridMapGenerator : MonoBehaviour
 
         // 替换
         grids[pos] = newType;
-
+        GridMap.howManyGongJiHave--;
+        if (GridMap.howManyGongJiHave == 0)
+        {
+            typeCount = 0;
+        }
         Debug.Log($"替换坐标 {pos} 地块类型：{currentType} → {newType}");
 
         return newType;

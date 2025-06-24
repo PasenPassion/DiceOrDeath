@@ -23,6 +23,13 @@ public class GridSO : ScriptableObject
     public float EffectNum;
     public string EffectTemplate;
     public Sprite sprite;
+    public Vector2 TempCompute(int tmp)
+    {
+        float tmpGridScore = a * (level+tmp) + b;
+        float tmpEffectNum = c * (level + tmp) + d;
+        Vector2 tmpTempCompute = new Vector2(tmpGridScore, tmpEffectNum);
+        return tmpTempCompute;
+    }
     public void Compute(int level)
     {
         GridScore= a * level + b ;

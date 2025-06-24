@@ -17,6 +17,7 @@ public class GridMap : MonoBehaviour
     private List<Vector2Int> rectSizes = new List<Vector2Int> {
         new Vector2Int(3,3), new Vector2Int(3,4),new Vector2Int(2,4),new Vector2Int(2,3)
     };
+    public static int howManyGongJiHave;
     public void Start()
     {
         processManager = ProcessManager.Instance;
@@ -154,6 +155,7 @@ public class GridMap : MonoBehaviour
                 NeedCreate[kvp.Value.IntType] = 10;
                 totalFixedCount += 10;
             }
+            
         }
 
         // 2. 概率性地块处理（排除已固定的）
@@ -173,6 +175,10 @@ public class GridMap : MonoBehaviour
             int count = Mathf.FloorToInt((kvp.Value.probability / totalProbability) * totalLeft);
             NeedCreate[type] = count;
             runningTotal += count;
+            if (kvp.Value.IntType == 11)
+            {
+                howManyGongJiHave = NeedCreate[kvp.Value.IntType];
+            }
         }
 
         // 3. 补齐剩余格子给普通地块（类型为 1）
@@ -181,6 +187,7 @@ public class GridMap : MonoBehaviour
             NeedCreate[1] += remaining;
         else
             NeedCreate[1] = remaining;
+        gridMapGenerator.typeCount = NeedCreate.Count;
     }
 
     void ReplaceOnesWithGridTypes()
