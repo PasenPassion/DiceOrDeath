@@ -49,7 +49,7 @@ GameObject:
   - component: {fileID: 4315584034719817911}
   m_Layer: 0
   m_Name: Back
-  m_TagString: Untagged
+  m_TagString: Itself
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -133,7 +133,7 @@ GameObject:
   - component: {fileID: 3712647258624288168}
   m_Layer: 0
   m_Name: Down
-  m_TagString: Untagged
+  m_TagString: Itself
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -217,7 +217,7 @@ GameObject:
   - component: {fileID: 2770817747130030718}
   m_Layer: 0
   m_Name: Left
-  m_TagString: Untagged
+  m_TagString: Itself
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -301,7 +301,7 @@ GameObject:
   - component: {fileID: 2476312754715835447}
   m_Layer: 0
   m_Name: Front
-  m_TagString: Untagged
+  m_TagString: Itself
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -385,7 +385,7 @@ GameObject:
   - component: {fileID: 2617331482299954889}
   m_Layer: 0
   m_Name: Up
-  m_TagString: Untagged
+  m_TagString: Itself
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -469,7 +469,7 @@ GameObject:
   - component: {fileID: 2289699858743153111}
   m_Layer: 0
   m_Name: Right
-  m_TagString: Untagged
+  m_TagString: Itself
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

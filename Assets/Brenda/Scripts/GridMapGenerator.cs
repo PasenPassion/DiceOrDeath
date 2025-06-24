@@ -290,13 +290,15 @@ public class GridMapGenerator : MonoBehaviour
             oldHaveCoin = oldCard.haveCoin;
             oldDebuff = oldCard.debuff;
 
-            // 保留其子物体（非 tile 本体）
             foreach (Transform child in oldTile.transform)
             {
-                attachmentsToKeep.Add(child);
+                if (!child.CompareTag("Itself"))
+                {
+                    attachmentsToKeep.Add(child);
+                }
             }
 
-            // 解绑后销毁旧 tile
+            // 解绑需要保留的子物体
             foreach (var attachment in attachmentsToKeep)
             {
                 attachment.SetParent(null); // 临时解绑
@@ -309,7 +311,7 @@ public class GridMapGenerator : MonoBehaviour
         // -----------------------
         // 实例化新的 tile 本体
         // -----------------------
-        Vector3 position = new Vector3(pos.y * gridSpacing, yHeight, -pos.x * gridSpacing);
+        Vector3 position = new Vector3(pos.y * gridSpacing, yHeight+upHeight, -pos.x * gridSpacing);
         GameObject newObj = Instantiate(IntToObj[newTypeInt], position, Quaternion.identity, this.transform);
         newObj.transform.localScale = Vector3.one * minScale;
 

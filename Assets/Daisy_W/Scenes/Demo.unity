@@ -1450,7 +1450,7 @@ MonoBehaviour:
   currentDate: 1
   currentScore: 0
   levelTargetScore: 300
-  coins: 20
+  coins: 100
   currentGridDiceDebuff: 0
   currentDateDebuff: 0
   diceManager: {fileID: 0}
