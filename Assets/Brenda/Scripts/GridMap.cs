@@ -13,7 +13,7 @@ public class GridMap : MonoBehaviour
     private int xSteps, ySteps;
     int targetSteps = 21; // ×Ü²½Êý
     private bool isFirstTime = true;
-    private Dictionary<int, int> NeedCreate = new Dictionary<int, int>();
+    public Dictionary<int, int> NeedCreate = new Dictionary<int, int>();
     private List<Vector2Int> rectSizes = new List<Vector2Int> {
         new Vector2Int(3,3), new Vector2Int(3,4),new Vector2Int(2,4),new Vector2Int(2,3)
     };

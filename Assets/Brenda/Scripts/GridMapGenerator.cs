@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
+using System.Linq;
 public class GtidPostCard
 {
     public GameObject gameObject;
@@ -266,38 +267,81 @@ public class GridMapGenerator : MonoBehaviour
     }
     public GridType ReplaceTileWithRandomOtherType(Vector2Int pos)
     {
-        if (!grids.ContainsKey(pos))
+        int currentType = GridManager.AllActiveGrids[grids[pos]].IntType;
+
+        List<int> candidateTypes = gridMap.NeedCreate.Keys
+            .Where(type => type != currentType)
+            .ToList();
+
+        int newTypeInt = candidateTypes[Random.Range(0, candidateTypes.Count)];
+        GridType newType = GetNeedGridType(newTypeInt);
+
+        // -----------------------
+        // 获取原 GtidPostCard，保存信息
+        // -----------------------
+        GameObject oldTile = null;
+        bool oldHaveCoin = false;
+        Debuff oldDebuff = Debuff.None;
+        List<Transform> attachmentsToKeep = new List<Transform>();
+
+        if (tileInstances.TryGetValue(pos, out GtidPostCard oldCard))
         {
-            Debug.LogWarning($"位置 {pos} 不存在于 grids 字典中");
-            return GridType.XuTai; // 或其他默认类型
+            oldTile = oldCard.gameObject;
+            oldHaveCoin = oldCard.haveCoin;
+            oldDebuff = oldCard.debuff;
+
+            // 保留其子物体（非 tile 本体）
+            foreach (Transform child in oldTile.transform)
+            {
+                attachmentsToKeep.Add(child);
+            }
+
+            // 解绑后销毁旧 tile
+            foreach (var attachment in attachmentsToKeep)
+            {
+                attachment.SetParent(null); // 临时解绑
+            }
+
+            Destroy(oldTile);
+            tileInstances.Remove(pos);
         }
 
-        GridType currentType = grids[pos];
+        // -----------------------
+        // 实例化新的 tile 本体
+        // -----------------------
+        Vector3 position = new Vector3(pos.y * gridSpacing, yHeight, -pos.x * gridSpacing);
+        GameObject newObj = Instantiate(IntToObj[newTypeInt], position, Quaternion.identity, this.transform);
+        newObj.transform.localScale = Vector3.one * minScale;
 
-        // 获取所有不同于当前类型的其他类型（去重后）
-        HashSet<GridType> availableTypes = new HashSet<GridType>();
-
-        foreach (var type in grids.Values)
+        // 把保留的子物体 re-parent 到新 tile 上
+        foreach (var attachment in attachmentsToKeep)
         {
-            if (type != currentType)
+            attachment.SetParent(newObj.transform);
+        }
+
+        // -----------------------
+        // 更新数据结构
+        // -----------------------
+        GtidPostCard newCard = new GtidPostCard(newObj, newType, oldHaveCoin, oldDebuff);
+        tileInstances[pos] = newCard;
+        grids[pos] = newType;
+
+        StartCoroutine(ScaleUp(newObj.transform, gridMap.occupiedPositions.IndexOf(pos)));
+
+        // -----------------------
+        // 如果原 tile 是 GongJi 类型，维护计数
+        // -----------------------
+        if (currentType == 11)
+        {
+            GridMap.howManyGongJiHave--;
+            if (GridMap.howManyGongJiHave == 0)
             {
-                availableTypes.Add(type);
+                typeCount--;
             }
         }
 
-        GridType[] typeArray = new GridType[availableTypes.Count];
-        availableTypes.CopyTo(typeArray);
-        GridType newType = typeArray[Random.Range(0, typeArray.Length)];
-
-        // 替换
-        grids[pos] = newType;
-        GridMap.howManyGongJiHave--;
-        if (GridMap.howManyGongJiHave == 0)
-        {
-            typeCount = 0;
-        }
-        Debug.Log($"替换坐标 {pos} 地块类型：{currentType} → {newType}");
-
+        Debug.Log($"替换坐标 {pos} 地块类型：{currentType} → {newTypeInt}");
         return newType;
     }
+
 }
