@@ -217,19 +217,21 @@ public class EffectCalculation : MonoBehaviour
         }
         //算格子分数
         gridScore = CalculateGridScore(gridType, point);
-        ////先列出特殊情况
-        if (gridType == GridType.TaiQi)
+        //先列出特殊情况
+        if (gridType == GridType.TaiQi || (gridType == GridType.ZuiYe && gridScore.y == 0))
         {
             result = gridScore.z;
-            return new Vector3(gridScore.z, 1, result);
         }
-        //骰子点数*倍率
-        diceScore *= gridScore.y;
-        //result = gridScore.z;
+        else
+        {
+            //正常情况骰子点数*倍率
+            diceScore *= gridScore.y;
+            //result = gridScore.z;
 
 
-        //最后算骰子*格子得分
-        result = diceScore * gridScore.z;
+            //最后算骰子*格子得分
+            result = diceScore * gridScore.z;
+        }
 
         //计算日期debuff效果
         result = CalculateDateDebuff(result);
@@ -237,7 +239,11 @@ public class EffectCalculation : MonoBehaviour
         var grid = gridMapGenerator.tileInstances[coordinate];
         Debuff gridDebuff = grid.debuff;
         result = CalculateGridDiceDebuff(point, gridDebuff, result);
-
+        //特殊情况
+        if (gridType == GridType.TaiQi || (gridType == GridType.ZuiYe && gridScore.y == 0))
+        {
+            return new Vector3(gridScore.z, 1, result);
+        }
         return new Vector3(gridScore.z, diceScore, result);
     }
 
@@ -286,7 +292,7 @@ public class EffectCalculation : MonoBehaviour
         int touchCount = grid.touchCount + 1;//预备步时算分数，需要多算一次踩的次数
         float gridScore;
         float effectNum;
-        int gridTypeNum = gridMapGenerator.typeCount;
+        int gridTypeNum = gridMapGenerator.typeCount - 1;
         if (haveAddLevel)
         {
             var numVec = grid.TempCompute(Add_Level_Value);
@@ -458,7 +464,10 @@ public class EffectCalculation : MonoBehaviour
         float power = 1;
         float totalScore;
         if (touchCount % 3 == 0)
+        {
             totalScore = processManager.levelTargetScore * percent + baseScore;
+            power = 0;
+        }
         else
             totalScore = baseScore;
         return new Vector3(baseScore, power, totalScore);

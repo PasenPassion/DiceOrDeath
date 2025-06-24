@@ -563,12 +563,14 @@ public class DiceManager : MonoBehaviour
         List<Vector3> directions = new List<Vector3>();
         directions.Add(Vector3.right);
         directions.Add(Vector3.back);
-        foreach (var direction in directions)
+        //采用倒序遍历避免删除元素影响到未访问的元素
+        for (int i = directions.Count - 1; i >= 0; i--)
         {
+            Vector3 direction = directions[i];
             Vector2Int targetPos = new Vector2Int(currentPos.x - (int)direction.z, currentPos.y + (int)direction.x);
             if (!gridMapGenerator.HasTileAtPosition(targetPos))
             {
-                directions.Remove(direction);
+                directions.RemoveAt(i);
             }
         }
         return directions;
