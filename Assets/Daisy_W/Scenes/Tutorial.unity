@@ -536,9 +536,9 @@ MonoBehaviour:
   sealSprites:
   - {fileID: 21300000, guid: 6c600c7a343391c4d8ec246b03582f98, type: 3}
   - {fileID: 21300000, guid: bc6b007e346c484459c209a4877430e7, type: 3}
-  - {fileID: 21300000, guid: 001f30d5c557f9845b7d39c3e828b8dc, type: 3}
+  - {fileID: 21300000, guid: 9dd23ed08548a8b4a93131129a2e3118, type: 3}
   - {fileID: 21300000, guid: 700a8b9309f8bf2498e0d5aa46f42c84, type: 3}
-  - {fileID: 21300000, guid: 04eb41edf6a52724698ade442b784e85, type: 3}
+  - {fileID: 21300000, guid: f32c1b88cf8c9aa4fbbf0e784166d976, type: 3}
   coexistLeftSprites:
   - {fileID: 21300000, guid: a07059ec3bd80834188c746224f6fd13, type: 3}
   - {fileID: 21300000, guid: ff874adac7f97fe4d8e7da2e57d76f5a, type: 3}
@@ -555,8 +555,6 @@ MonoBehaviour:
   - {fileID: 1870579163, guid: 564f4d72f44f39c4b808e7334ba80210, type: 3}
   - {fileID: 1870579163, guid: 564f4d72f44f39c4b808e7334ba80210, type: 3}
   gridSize: 1.2
-  isAutoMove: 0
-  autoMoveSteps: 0
   canPrepare: 1
   preDir: {x: 0, y: 0}
   currentRightMoveSteps: 0
@@ -575,6 +573,10 @@ MonoBehaviour:
   minRolls: 20
   initialRollTime: 0.05
   rollEase: 6
+  isAutoMove: 0
+  remainingAutoMoveSteps: 0
+  maxAutoMoveSteps: 3
+  isBounce: 0
 --- !u!4 &312828044
 Transform:
   m_ObjectHideFlags: 0
@@ -1671,6 +1673,7 @@ MonoBehaviour:
   yHeight: -1.5
   upHeight: 0.4
   duration: 0.5
+  typeCount: 0
   CoinPrefab: {fileID: 3751406225670305728, guid: c379e7764eae4ff4585c42d762eaa6bb, type: 3}
   FuDuJiPrefab: {fileID: 2645750948149765706, guid: 536a5c11c0e5d1044a63f9d81b00aff7, type: 3}
   YeGongYanPrefab: {fileID: 5288212436177388579, guid: 6ad68d9009dd69f44a7c65908d71c19a, type: 3}

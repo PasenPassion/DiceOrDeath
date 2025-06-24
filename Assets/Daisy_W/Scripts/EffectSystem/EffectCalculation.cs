@@ -27,13 +27,16 @@ public class EffectCalculation : MonoBehaviour
 
     [Tooltip("是否有格子底分加成效果")]
     bool have_AddGridValue = false;
-    float Add_Grid_Value = 30;
+    float Add_Grid_Value = 0;
     bool haveAddLevel = false;
     int Add_Level_Value = 5;
 
     int max_GridAddCoins = 5;
+    int single_GridAddCoins = 1;
     int current_GridAddCoins = 0;
+
     int max_DiceAddCoins = 5;
+    int single_DiceAddCoins = 1;
 
     Dictionary<Vector2Int, GridType> grids;
 
@@ -62,6 +65,7 @@ public class EffectCalculation : MonoBehaviour
         float result = 0;
 
         have_AddGridValue = false;
+        Add_Grid_Value = 0;
         haveAddLevel = false;
         if (have_NextMultiply_Effect)
             isNextSide = true;
@@ -128,16 +132,24 @@ public class EffectCalculation : MonoBehaviour
         }
 
         var material = dice.Material;
+        var seal = dice.Seal;
+        GridType gridType = GridType.XuTai;
+        if (grids.ContainsKey(coordinate))
+        {
+            gridType = grids[coordinate];
+        }
+        var gridData = GridManager.AllGrids[gridType];
+
+        //材质效果
         if (material == DiceMaterial.TouchEndMultiply && diceManager.RemainingMoveSteps == 0)
         {
             processManager.currentScore *= 1.5f;
         }
         //印章效果
-        var seal = dice.Seal;
         if (seal == Seal.CoinAdd2 && dice.AddCoinNum < max_DiceAddCoins)
         {
-            dice.AddCoinNum += 1;
-            processManager.ChangeCoinsNumber(1);
+            dice.AddCoinNum += single_DiceAddCoins;
+            processManager.ChangeCoinsNumber(single_DiceAddCoins);
         }
         else if (seal == Seal.NextMultiply3)
         {
@@ -145,33 +157,28 @@ public class EffectCalculation : MonoBehaviour
         }
         else if (seal == Seal.GridScoreAddPermanently)
         {
-            var type = grids[coordinate];
-            GridManager.AllGrids[type].b += 2;
+            gridData.b += 2;
+            gridData.Compute(gridData.level);
         }
         else if (seal == Seal.GradeAddPermanently)
         {
             int ran = Random.Range(0, 5);
             if (ran == 0)
             {
-                var type = grids[coordinate];
-                GridManager.AllGrids[type].level += 1;
+                gridData.level++;
+                gridData.Compute(gridData.level);
             }
         }
-        else if(seal==Seal.Bounce)
+        else if (seal == Seal.Bounce)
         {
             diceManager.TriggerBounce();
         }
 
-        //金币地块加金币
-        GridType gridType = GridType.XuTai;
-        if (grids.ContainsKey(coordinate))
-        {
-            gridType = grids[coordinate];
-        }
+        //地块效果
         if (gridType == GridType.YiShu && current_GridAddCoins < max_GridAddCoins)
         {
-            current_GridAddCoins += 1;
-            processManager.ChangeCoinsNumber(1);
+            current_GridAddCoins += single_GridAddCoins;
+            processManager.ChangeCoinsNumber(single_GridAddCoins);
         }
         else if (gridType == GridType.ShenDian)
         {
@@ -181,8 +188,8 @@ public class EffectCalculation : MonoBehaviour
         }
 
         //肤渎祭地块效果扣总分
-        var grid = gridMapGenerator.tileInstances[coordinate];
-        Debuff gridDebuff = grid.debuff;
+        var gridInstance = gridMapGenerator.tileInstances[coordinate];
+        Debuff gridDebuff = gridInstance.debuff;
         if (gridDebuff == Debuff.FuDuJi && processManager.currentGridDiceDebuff == Debuff.FuDuJi)
         {
             processManager.currentScore *= 0.92f;
@@ -251,11 +258,19 @@ public class EffectCalculation : MonoBehaviour
                 break;
             case DiceMaterial.GridAdd40:
                 have_AddGridValue = true;
+                Add_Grid_Value = 30;
                 break;
             case DiceMaterial.GradeAdd:
                 haveAddLevel = true;
                 break;
             default:
+                break;
+        }
+        switch (seal)
+        {
+            case Seal.GridScoreAddPermanently:
+                have_AddGridValue = true;
+                Add_Grid_Value += 2;
                 break;
         }
         return result;
@@ -269,13 +284,14 @@ public class EffectCalculation : MonoBehaviour
         //int level = grid.level;
         //var effect = grid.effectType;
         int touchCount = grid.touchCount + 1;//预备步时算分数，需要多算一次踩的次数
-        float gridScore = 0;
-        float effectNum = 0;
-        //todo: 场上现存多少种其他类型的格子
-        int gridTypeNum = GridManager.AllActiveGrids.Count - 1;
+        float gridScore;
+        float effectNum;
+        int gridTypeNum = gridMapGenerator.typeCount;
         if (haveAddLevel)
         {
-            //todo: 格子等级加成(临时)
+            var numVec = grid.TempCompute(Add_Level_Value);
+            gridScore = numVec.x;
+            effectNum = numVec.y;
         }
         else
         {

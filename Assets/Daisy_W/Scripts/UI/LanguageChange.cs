@@ -52,7 +52,7 @@ public class LanguageChange : MonoBehaviour
         if (!isInit)
         {
             isInit = true;
-            Change(Language.English);
+            Change(Language.Chinese);
         }
         else
         {
