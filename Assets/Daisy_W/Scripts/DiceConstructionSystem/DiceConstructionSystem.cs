@@ -76,6 +76,7 @@ public class DiceConstructionSystem : MonoBehaviour
     public TextMeshProUGUI updateMoneyText;
     public Button updateButton;
 
+    public static Dictionary<DiceEffect, int> current_useTimes = new();//记录本关每个效果卡片当前已经使用的次数
     public List<Sprite> effectSprite;
     [Tooltip("第一个升级效果的索引")]
     int firstUpgradeIndex = 10;
@@ -100,7 +101,21 @@ public class DiceConstructionSystem : MonoBehaviour
             }
         }
 
-
+        //初始化和重置使用次数
+        if (current_useTimes.Count == 0)
+        {
+            foreach (DiceEffect effect in System.Enum.GetValues(typeof(DiceEffect)))
+            {
+                current_useTimes.Add(effect, 0);
+            }
+        }
+        else
+        {
+            foreach (DiceEffect effect in System.Enum.GetValues(typeof(DiceEffect)))
+            {
+                current_useTimes[effect] = 0;
+            }
+        }
         diceDetailPanel.SetActive(false);
         effectPanel.SetActive(false);
     }

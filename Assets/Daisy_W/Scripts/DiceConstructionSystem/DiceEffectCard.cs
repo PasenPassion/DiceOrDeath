@@ -13,22 +13,6 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
     Transform diceParent;
 
     int max_useTimes = 2;
-    static Dictionary<DiceEffect, int> current_useTimes = new()
-    {
-        { DiceEffect.ChangePoint1,0 },
-        { DiceEffect.ChangePoint2,0 },
-        { DiceEffect.ChangePoint3,0 },
-        { DiceEffect.ChangePoint4,0 },
-        { DiceEffect.Coexist1,0 },
-        { DiceEffect.Coexist2,0 },
-        { DiceEffect.Coexist3,0 },
-        { DiceEffect.Coexist4,0 },
-        { DiceEffect.ScoreMultiply2,0 },
-        { DiceEffect.PointAdd2,0 },
-        { DiceEffect.GridAdd40,0 },
-        { DiceEffect.CoinAdd2,0 },
-        { DiceEffect.NextMultiply3,0}
-    };
     public DiceEffect effect;
     public DiceEffectType effectType;
     public int cost;
@@ -41,7 +25,6 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
     Vector3 originalPosition;
     Vector3 originalScale;
     RectTransform rectTransform;
-
     private void Start()
     {
         constructionSystem = FindObjectOfType<DiceConstructionSystem>();
@@ -54,23 +37,6 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
     }
     public void SetOriginalData()
     {
-        //重置使用次数
-        current_useTimes = new()
-        {
-            { DiceEffect.ChangePoint1,0 },
-            { DiceEffect.ChangePoint2,0 },
-            { DiceEffect.ChangePoint3,0 },
-            { DiceEffect.ChangePoint4,0 },
-            { DiceEffect.Coexist1,0 },
-            { DiceEffect.Coexist2,0 },
-            { DiceEffect.Coexist3,0 },
-            { DiceEffect.Coexist4,0 },
-            { DiceEffect.ScoreMultiply2,0 },
-            { DiceEffect.PointAdd2,0 },
-            { DiceEffect.GridAdd40,0 },
-            { DiceEffect.CoinAdd2,0 },
-            { DiceEffect.NextMultiply3,0}
-        };
         originalPosition = transform.position;
         originalScale = transform.localScale;
     }
@@ -145,14 +111,14 @@ public class DiceEffectCard : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         {
             int index = targetUIWithMaxOverlap.GetSiblingIndex();
             //先判断钱是否充足和是否可以添加该效果，可使用次数是否超出限制
-            if (!processManager.isEnoughCoins(cost) || !CanAddEffect(index) || current_useTimes[effect] >= max_useTimes)
+            if (!processManager.isEnoughCoins(cost) || !CanAddEffect(index) || DiceConstructionSystem.current_useTimes[effect] >= max_useTimes)
             {
                 transform.DOMove(originalPosition, 0.4f);
                 highlightGrid.gameObject.SetActive(false);
                 return;
             }
             processManager.ChangeCoinsNumber(-cost);
-            current_useTimes[effect]++;
+            DiceConstructionSystem.current_useTimes[effect]++;
             //花完钱后更新刷新按钮的可交互性
             constructionSystem.SetUpdateButtonActive();
 

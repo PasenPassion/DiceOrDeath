@@ -122,7 +122,8 @@ public class DiceManager : MonoBehaviour
 
     [Tooltip("自动移动")]
     public bool isAutoMove = false;
-    public int autoMoveSteps = 0;
+    public int remainingAutoMoveSteps = 0;
+    public int maxAutoMoveSteps = 3;
     [Tooltip("shendian地块分数最后乘以的倍数")]
     float ShenDianScoreMultiply = 1;
     bool isWeiZhen = false;
@@ -133,6 +134,7 @@ public class DiceManager : MonoBehaviour
     public bool isBounce = false;
     int maxBounceCount = 5;
     int currentBounceCount = 0;
+    bool isGameOver = false;
     #endregion
     public InputType CurrentInputType { get; set; }//当前操作
     void Awake()
@@ -341,6 +343,21 @@ public class DiceManager : MonoBehaviour
             case DiceEffect.NextMultiply3:
                 diceSideScript.Seal = Seal.NextMultiply3;
                 break;
+            case DiceEffect.GradeAdd:
+                diceSideScript.Material = DiceMaterial.GradeAdd;
+                break;
+            case DiceEffect.TouchEndMultiply:
+                diceSideScript.Material = DiceMaterial.TouchEndMultiply;
+                break;
+            case DiceEffect.GridScoreAddPermanently:
+                diceSideScript.Seal = Seal.GridScoreAddPermanently;
+                break;
+            case DiceEffect.GradeAddPermanently:
+                diceSideScript.Seal = Seal.GradeAddPermanently;
+                break;
+            case DiceEffect.Bounce:
+                diceSideScript.Seal = Seal.Bounce;
+                break;
             default:
                 break;
         }
@@ -517,7 +534,7 @@ public class DiceManager : MonoBehaviour
     void AutoMove()
     {
         //两种结束方式，剩余自动移动步数为0或移动到终点
-        if (/*!isPrepared && */!isMoving && !isBounce && autoMoveSteps > 0 && RemainingMoveSteps > 0)
+        if (/*!isPrepared && */!isMoving && !isBounce && remainingAutoMoveSteps > 0 && RemainingMoveSteps > 0)
         {
             Debug.Log("AutoMove");
             List<Vector3> moveableDirections = GetCurrentMoveableDirections();
@@ -537,7 +554,7 @@ public class DiceManager : MonoBehaviour
             Move(direction);
             //else
             //    isAutoMove = false;//剩余步数不足
-            autoMoveSteps--;
+            remainingAutoMoveSteps--;
         }
     }
     //获取当前右边和下边可走的方向
@@ -598,7 +615,10 @@ public class DiceManager : MonoBehaviour
         if (isAutoMove)
         {
             ShenDianScoreMultiply = GridManager.AllGrids[GridType.ShenDian].EffectNum;
-            scoreVec.z *= ShenDianScoreMultiply;
+            //如果首次弹跳是在触发随机滚动的地块但还没开始随机滚动，弹跳期间得分不*3；如果首次弹跳处于随机滚动期间，则*3
+            //todo:目前有个特殊情况bug，当在随机滚动期间碰到触发随机滚动的地块，得分会不*3
+            if (!(isBounce && remainingAutoMoveSteps == maxAutoMoveSteps))
+                scoreVec.z *= ShenDianScoreMultiply;
         }
         if (isWeiZhen)
         {
@@ -619,17 +639,17 @@ public class DiceManager : MonoBehaviour
         //{
         //    return;
         //}
-
-        //动画
-        MoveAnimation(direction);
         Vector2Int targetPos = new Vector2Int(currentPos.x - (int)direction.z, currentPos.y + (int)direction.x);
         if (gridMapGenerator.grids[targetPos] == GridType.WeiZhen)
         {
             isWeiZhen = true;
-            //todo:调用地块变换函数
+            gridMapGenerator.ReplaceTileWithRandomOtherType(targetPos);
             //var type=gridMapGenerator.ChangeGrid(targetPos, GridType.WeiZhen);
             CalculateScore(direction);
         }
+        //动画
+        MoveAnimation(direction);
+
         //if (!isMoving)
         //{
         //    MoveAnimation(direction);
@@ -748,25 +768,13 @@ public class DiceManager : MonoBehaviour
         UpdatePreEffect();
         //分数更新
         UpdateCurrentScore();
-        //触发特殊效果（如弹跳）
-        var dice = diceSides[DiceSide.Bottom].GetComponent<DiceBase>();
-        if (dice.Seal == Seal.Bounce)
-        {
-            //触发首次弹跳
-            if (Random.Range(0, 2) == 0 && currentBounceCount < maxBounceCount)
-            {
-                isBounce = true;
-                Bounce();
-                currentBounceCount++;
-            }
-        }
 
-        if (autoMoveSteps == 0)
+        if (remainingAutoMoveSteps == 0)
             isAutoMove = false;
         //关卡结算
         if (RemainingMoveSteps == 0)
         {
-            if (!isBounce)
+            if (!isBounce && !isGameOver)
                 LevelSettle();
         }
         else if (2 < RemainingMoveSteps && RemainingMoveSteps < 10)
@@ -840,6 +848,7 @@ public class DiceManager : MonoBehaviour
     }
     void LevelSettle()
     {
+        isGameOver = true;
         isAutoMove = false;
         //隐藏地块详情
         gridDetail.HideDetail();
@@ -935,33 +944,39 @@ public class DiceManager : MonoBehaviour
     void Bounce()
     {
         var seq = DOTween.Sequence();
-
+        //todo:这里的弹跳效果还需要优化
         seq.Append(DiceRoot.DOMoveY(1f, 0.5f).SetRelative());
         seq.Append(DiceRoot.DOMoveY(-1f, 0.5f).SetRelative());
         seq.OnComplete(() =>
         {
             //算分加分
             var dice = diceSides[DiceSide.Bottom].GetComponent<DiceBase>();
-            //todo:如果碰到的是触发随机滚动的地块，那期间得分需要*3吗？
             CalculateScore(dice, currentPos);
             AfterTouchUpdate();
             UpdateCurrentScore();
-            if (Random.Range(0, 2) == 0 && currentBounceCount < maxBounceCount)
-            {
-                //奖池还在累加
-                Bounce();
-                currentBounceCount++;
-            }
-            else
-            {
-                //结束弹跳
-                isBounce = false;
-                currentBounceCount = 0;
-                if (RemainingMoveSteps == 0)
-                {
-                    LevelSettle();
-                }
-            }
         });
+    }
+    /// <summary>
+    /// 触发弹跳
+    /// </summary>
+    public void TriggerBounce()
+    {
+        if (Random.Range(0, 2) == 0 && currentBounceCount < maxBounceCount)
+        {
+            //奖池还在累加
+            Bounce();
+            currentBounceCount++;
+        }
+        else
+        {
+            //结束弹跳
+            isBounce = false;
+            currentBounceCount = 0;
+            //在最后一格弹跳导致暂时没结算的情况，需要在这结算
+            if (RemainingMoveSteps == 0 && !isGameOver)
+            {
+                LevelSettle();
+            }
+        }
     }
 }

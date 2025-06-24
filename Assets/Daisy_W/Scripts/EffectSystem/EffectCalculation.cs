@@ -157,6 +157,10 @@ public class EffectCalculation : MonoBehaviour
                 GridManager.AllGrids[type].level += 1;
             }
         }
+        else if(seal==Seal.Bounce)
+        {
+            diceManager.TriggerBounce();
+        }
 
         //金币地块加金币
         GridType gridType = GridType.XuTai;
@@ -171,9 +175,9 @@ public class EffectCalculation : MonoBehaviour
         }
         else if (gridType == GridType.ShenDian)
         {
-            //todo:在随机滚动期间又滚到了这个格子该咋算
+            //在随机滚动期间又滚到了这个格子，从新格子开始再自由移动三格，得分效果不会累积
             diceManager.isAutoMove = true;
-            diceManager.autoMoveSteps = 3;
+            diceManager.remainingAutoMoveSteps = diceManager.maxAutoMoveSteps;
         }
 
         //肤渎祭地块效果扣总分
