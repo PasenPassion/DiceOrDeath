@@ -542,6 +542,7 @@ public class ProcessManager : MonoBehaviour
         else
         {
             isReplay = true;
+            SetNewLevelInfo();
         }
         if (!isTuto)
             TransitionManager.Instance.LoadScene("Demo", TransitionName, 0f);

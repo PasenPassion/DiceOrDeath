@@ -218,29 +218,32 @@ public class EffectCalculation : MonoBehaviour
         //算格子分数
         gridScore = CalculateGridScore(gridType, point);
         //先列出特殊情况
-        if (gridType == GridType.TaiQi || (gridType == GridType.ZuiYe && gridScore.y == 0))
+        if (gridType == GridType.ZuiYe && gridScore.y == 0)
         {
+            //罪业第三次得分不算debuff效果直接return
+            result = gridScore.z;
+            return new Vector3(gridScore.z, 1, result);
+        }
+        else if (gridType == GridType.TaiQi)
+        {
+            //胎启要算debuff效果
             result = gridScore.z;
         }
         else
         {
             //正常情况骰子点数*倍率
             diceScore *= gridScore.y;
-            //result = gridScore.z;
-
-
-            //最后算骰子*格子得分
             result = diceScore * gridScore.z;
         }
 
-        //计算日期debuff效果
+        //计算debuff效果
         result = CalculateDateDebuff(result);
-        //计算地块骰子debuff效果
         var grid = gridMapGenerator.tileInstances[coordinate];
         Debuff gridDebuff = grid.debuff;
         result = CalculateGridDiceDebuff(point, gridDebuff, result);
+
         //特殊情况
-        if (gridType == GridType.TaiQi || (gridType == GridType.ZuiYe && gridScore.y == 0))
+        if (gridType == GridType.TaiQi)
         {
             return new Vector3(gridScore.z, 1, result);
         }

@@ -616,10 +616,14 @@ public class DiceManager : MonoBehaviour
         //特殊地块
         if (isAutoMove)
         {
+            var gridType = gridMapGenerator.grids[targetPos];
+            var touchCount = GridManager.AllGrids[gridType].touchCount + 1;
             ShenDianScoreMultiply = GridManager.AllGrids[GridType.ShenDian].EffectNum;
-            //如果首次弹跳是在触发随机滚动的地块但还没开始随机滚动，弹跳期间得分不*3；如果首次弹跳处于随机滚动期间，则*3
+            //如果首次弹跳是在触发随机滚动的地块但还没开始随机滚动，弹跳期间得分不能乘；如果首次弹跳处于随机滚动期间，则需要乘
+            //罪业第三次得分也不能乘
             //todo:目前有个特殊情况bug，当在随机滚动期间碰到触发随机滚动的地块，得分会不*3
-            if (!(isBounce && remainingAutoMoveSteps == maxAutoMoveSteps))
+            if (!((isBounce && remainingAutoMoveSteps == maxAutoMoveSteps)
+                || (gridType == GridType.ZuiYe && touchCount % 3 == 0)))
                 scoreVec.z *= ShenDianScoreMultiply;
         }
         if (isWeiZhen)
