@@ -951,12 +951,28 @@ public class DiceManager : MonoBehaviour
     {
         var seq = DOTween.Sequence();
         //todo:这里的弹跳效果还需要优化
-        seq.Append(DiceRoot.DOJump(
-        endValue: DiceRoot.position,   // 结束位置为当前的位置，表示来回
-        jumpPower: 1f,                 // 跳跃高度（上抛多高）
-        numJumps: 1,                   // 一次上抛下落
-        duration: 1f                   // 总时长
+        //seq.Append(DiceRoot.DOJump(
+        //endValue: DiceRoot.position,   // 结束位置为当前的位置，表示来回
+        //jumpPower: 1f,                 // 跳跃高度（上抛多高）
+        //numJumps: 1,                   // 一次上抛下落
+        //duration: 1f                   // 总时长
+        //));
+        Vector3 startPos = DiceRoot.position;
+        float height = 1.5f;
+        float duration = 1f;
+
+        seq.Append(DOTween.To(
+            () => 0f,
+            t =>
+            {
+                // 抛物线：Y = 4h * t * (1 - t)，t从0到1时，y从0到h再回到0
+                float yOffset = 4 * height * t * (1 - t);
+                DiceRoot.position = new Vector3(startPos.x, startPos.y + yOffset, startPos.z);
+            },
+            1f,
+            duration
         ));
+        seq.AppendInterval(0.2f);
         seq.OnComplete(() =>
         {
             //算分加分
