@@ -314,12 +314,8 @@ public class GridMapGenerator : MonoBehaviour
         Vector3 position = new Vector3(pos.y * gridSpacing, yHeight+upHeight, -pos.x * gridSpacing);
         GameObject newObj = Instantiate(IntToObj[newTypeInt], position, Quaternion.identity, this.transform);
         newObj.transform.localScale = Vector3.one * minScale;
-
         // 把保留的子物体 re-parent 到新 tile 上
-        foreach (var attachment in attachmentsToKeep)
-        {
-            attachment.SetParent(newObj.transform);
-        }
+        
 
         // -----------------------
         // 更新数据结构
@@ -327,8 +323,15 @@ public class GridMapGenerator : MonoBehaviour
         GtidPostCard newCard = new GtidPostCard(newObj, newType, oldHaveCoin, oldDebuff);
         tileInstances[pos] = newCard;
         grids[pos] = newType;
-
-        StartCoroutine(ScaleUp(newObj.transform, gridMap.occupiedPositions.IndexOf(pos)));
+        newObj.transform
+    .DOScale(Vector3.one * maxScale, duration)
+    .OnComplete(() =>
+    {
+        foreach (var attachment in attachmentsToKeep)
+        {
+            attachment.SetParent(newObj.transform);
+        }
+    });
 
         // -----------------------
         // 如果原 tile 是 GongJi 类型，维护计数
