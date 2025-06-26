@@ -468,7 +468,7 @@ public class EffectCalculation : MonoBehaviour
         float totalScore;
         if (touchCount % 3 == 0)
         {
-            totalScore = processManager.levelTargetScore * percent + baseScore;
+            totalScore = processManager.levelTargetScore * percent * 0.01f + baseScore;
             power = 0;
         }
         else
